@@ -4,6 +4,8 @@ The theme [Orisell](https://orisell.com) gives new stores. Copy it, make it your
 
 It is a complete theme, not a skeleton: home, product, collection, cart, checkout, customer account, blog, search and error pages are all there.
 
+Its templates are written in [Orilet, the Orisell template language](https://github.com/Orisell-Labs/theme-docs/blob/main/docs/03-template-language.md).
+
 ## Quick start
 
 **1. Get a copy.** Download or clone this repository. The theme is the `theme` folder; everything outside it is just for you.
