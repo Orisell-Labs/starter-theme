@@ -1,0 +1,41 @@
+{! schema !}
+{
+  "name": "Buttons",
+  "icon": "square-stack",
+  "category": "actions",
+  "settings": [
+    { "id": "label1", "type": "text", "label": "First button label", "default": "Shop now" },
+    { "id": "page1", "type": "select", "label": "First button goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "url1", "type": "url", "label": "First button custom link" },
+    { "id": "icon1", "type": "icon", "label": "First button icon", "default": "" },
+    { "id": "style1", "type": "select", "label": "First button style", "default": "solid", "options": ["solid", "outline", "soft"] },
+    { "id": "label2", "type": "text", "label": "Second button label", "default": "Learn more" },
+    { "id": "page2", "type": "select", "label": "Second button goes to", "default": "contact", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "url2", "type": "url", "label": "Second button custom link" },
+    { "id": "icon2", "type": "icon", "label": "Second button icon", "default": "" },
+    { "id": "style2", "type": "select", "label": "Second button style", "default": "outline", "options": ["solid", "outline", "soft"] },
+    { "id": "label3", "type": "text", "label": "Third button label", "info": "Leave empty for two buttons.", "default": "" },
+    { "id": "page3", "type": "select", "label": "Third button goes to", "default": "collections", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "url3", "type": "url", "label": "Third button custom link" },
+    { "id": "icon3", "type": "icon", "label": "Third button icon", "default": "" },
+    { "id": "style3", "type": "select", "label": "Third button style", "default": "soft", "options": ["solid", "outline", "soft"] },
+    { "id": "icon_position", "type": "select", "label": "Icon position", "default": "end", "options": ["start", "end"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] }
+  ],
+  "presets": [
+    { "name": "Two buttons" },
+    { "name": "Buttons with icons", "settings": { "icon1": "shopping-bag", "icon_position": "start", "icon2": "arrow-right" } },
+    { "name": "Three buttons", "settings": { "label3": "Contact us" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Buttons: up to three call-to-action buttons in a row that wrap on narrow screens (an empty label hides a button). Settings per button: label, page or custom link, icon, style; plus icon position and alignment. Style: assets/blocks.css (.btn-row). !}
+{! capture u1 !}{! render "href" target=block.settings.page1 url=block.settings.url1 !}{! end !}
+{! capture u2 !}{! render "href" target=block.settings.page2 url=block.settings.url2 !}{! end !}
+{! capture u3 !}{! render "href" target=block.settings.page3 url=block.settings.url3 !}{! end !}
+<div class="blk blk-buttons btn-row blk-align-{! block.settings.align !}">
+  {! render "button" label=block.settings.label1 url=u1 style=block.settings.style1 icon=block.settings.icon1 icon_end=(block.settings.icon_position == "end") !}
+  {! render "button" label=block.settings.label2 url=u2 style=block.settings.style2 icon=block.settings.icon2 icon_end=(block.settings.icon_position == "end") !}
+  {! render "button" label=block.settings.label3 url=u3 style=block.settings.style3 icon=block.settings.icon3 icon_end=(block.settings.icon_position == "end") !}
+</div>

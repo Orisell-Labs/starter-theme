@@ -1,0 +1,67 @@
+{! schema !}
+{
+  "name": "Blog posts",
+  "category": "blog",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["blog"],
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "info": "Leave empty to use the blog's title.", "default": "" },
+    { "id": "limit", "type": "range", "label": "Posts to show", "default": 12, "min": 1, "max": 24 },
+    { "id": "layout", "type": "select", "label": "Layout", "default": "grid", "options": ["grid", "list"] },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "3", "options": ["2", "3", "4"] },
+    { "id": "image_ratio", "type": "select", "label": "Image shape", "default": "landscape", "options": ["landscape", "square", "portrait"] },
+    { "id": "show_date", "type": "checkbox", "label": "Show date", "default": true },
+    { "id": "show_author", "type": "checkbox", "label": "Show author", "default": false },
+    { "id": "show_excerpt", "type": "checkbox", "label": "Show excerpt", "default": true },
+    { "id": "read_more", "type": "text", "label": "Read more text", "default": "Read more" },
+    { "id": "view_all_label", "type": "text", "label": "Link to the whole blog", "info": "Shown under the posts when this section is not on the blog page itself. Leave empty to hide it.", "default": "" },
+    { "id": "empty_text", "type": "text", "label": "No posts text", "default": "No posts yet. Check back soon." },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Blog list" },
+    { "name": "Two column blog", "settings": { "columns": "2" } },
+    { "name": "Featured posts", "settings": { "limit": 3, "heading": "From our journal", "eyebrow": "Stories", "view_all_label": "Read all stories", "show_author": false } },
+    { "name": "Article list", "settings": { "layout": "list", "limit": 6, "heading": "Latest articles" } }
+  ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-blog.css"]
+}
+{! endschema !}
+{! # Blog posts: the articles of a blog as a grid or a list. Needs the `blog` object, which the platform supplies on the blog page; on other pages (home
+   included) it is empty and the section draws nothing for visitors, only a hint in the editor. Settings: heading (defaults to the blog title; it is the
+   page's h1 on the blog page and an h2 elsewhere), limit, layout, columns, image shape, date / author / excerpt toggles, read-more text, a link to the
+   whole blog, background and spacing. Images are lazy with srcset and width/height. Style: assets/section-blog.css (.post-*). !}
+{! assign has_posts = blog.articles.size > 0 !}
+{! if has_posts or editing or template == "blog" !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container">
+    <header class="section-head">
+      {! if section.settings.eyebrow !}<p class="eyebrow">{! section.settings.eyebrow !}</p>{! end !}
+      {! if template == "blog" !}<h1>{! section.settings.heading | default(blog.title) !}</h1>{! else !}<h2>{! section.settings.heading | default(blog.title) !}</h2>{! end !}
+    </header>
+    {! if has_posts !}
+      <div class="grid cols-{! section.settings.columns !} posts posts-{! section.settings.layout !} post-r-{! section.settings.image_ratio !}">
+        {! for a in blog.articles | limit(section.settings.limit) !}
+          <article class="post">
+            {! if a.image !}<a class="post-media" href="{! base_url !}/blogs/{! blog.handle | url_encode !}/{! a.handle | url_encode !}{! url_query !}" tabindex="-1" aria-hidden="true"><img src="{! a.image | image_url(640, "webp") !}" srcset="{! a.image | img_srcset("webp", 320, 640, 960) !}" sizes="(min-width: 900px) 33vw, 100vw" alt="" width="640" height="427" loading="lazy" decoding="async"></a>{! end !}
+            <div class="post-body">
+              {! if section.settings.show_date and a.published_at !}<p class="eyebrow"><time datetime="{! a.published_at !}">{! a.published_at | date("long") !}</time>{! if section.settings.show_author and a.author !} · {! a.author !}{! end !}</p>{! elif section.settings.show_author and a.author !}<p class="eyebrow">{! a.author !}</p>{! end !}
+              <h3 class="post-title"><a href="{! base_url !}/blogs/{! blog.handle | url_encode !}/{! a.handle | url_encode !}{! url_query !}">{! a.title !}</a></h3>
+              {! if section.settings.show_excerpt and a.excerpt !}<p class="muted">{! a.excerpt | truncate(160) !}</p>{! end !}
+              <p><a class="post-more" href="{! base_url !}/blogs/{! blog.handle | url_encode !}/{! a.handle | url_encode !}{! url_query !}">{! section.settings.read_more !}<span class="visually-hidden">: {! a.title !}</span></a></p>
+            </div>
+          </article>
+        {! end !}
+      </div>
+      {! if section.settings.view_all_label and template != "blog" and blog.handle !}<p class="post-all"><a class="btn btn-outline" href="{! base_url !}/blogs/{! blog.handle | url_encode !}{! url_query !}">{! section.settings.view_all_label !}</a></p>{! end !}
+    {! else !}
+      <p class="empty">{! section.settings.empty_text !}</p>
+    {! end !}
+  </div>
+  <div class="container tree-extra">{! blocks !}</div>
+</section>
+{! end !}

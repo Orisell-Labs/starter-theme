@@ -1,0 +1,53 @@
+{! schema !}
+{
+  "name": "Image with text",
+  "category": "content",
+  "legacy": true,
+  "accepts": ["*"],
+  "max_blocks": 12,
+  "settings": [
+    { "id": "image", "type": "image", "label": "Image" },
+    { "id": "image_alt", "type": "text", "label": "Image description", "default": "" },
+    { "id": "image_position", "type": "select", "label": "Image position", "default": "start", "options": ["start", "end"] },
+    { "id": "image_width", "type": "select", "label": "Image width", "default": "half", "options": ["small", "half", "large"] },
+    { "id": "ratio", "type": "select", "label": "Image shape", "default": "landscape", "options": ["landscape", "square", "portrait", "natural"] },
+    { "id": "valign", "type": "select", "label": "Vertical alignment", "default": "center", "options": ["start", "center"] },
+    { "id": "card", "type": "checkbox", "label": "Put the text on a card that overlaps the image", "default": false },
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "About us" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Our story" },
+    { "id": "text", "type": "richtext", "label": "Text", "default": "" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Learn more" },
+    { "id": "button_page", "type": "select", "label": "Button goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "button_url", "type": "url", "label": "Button custom link" },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Image with text" },
+    { "name": "Text then image", "settings": { "image_position": "end", "heading": "Behind the scenes" } },
+    { "name": "Overlapping card", "settings": { "card": true, "image_width": "large", "heading": "Our story" } }
+  ],
+  "assets": ["section-image-with-text.css"]
+}
+{! endschema !}
+{! # Image with text (legacy typed section; new pages use the Image with text presets of the Custom section).
+   Settings: image (+ description), position (start/end), width (small/half/large), shape, vertical alignment, optional overlapping
+   text card, eyebrow, heading, richtext, one button, background and spacing; extra blocks go under the button.
+   The image is lazy-loaded with srcset and explicit width/height so the page does not jump while it loads.
+   Style: assets/section-image-with-text.css (.iwt-*). !}
+{! capture url1 !}{! render "href" target=section.settings.button_page url=section.settings.button_url !}{! end !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container iwt iwt-{! section.settings.image_position !} iwt-w-{! section.settings.image_width !} iwt-r-{! section.settings.ratio !} iwt-v-{! section.settings.valign !}{! if section.settings.card !} iwt-card{! end !}">
+    <div class="iwt-media">
+      {! if section.settings.image !}<img src="{! section.settings.image | image_url(900, "webp") !}" srcset="{! section.settings.image | img_srcset("webp", 480, 720, 900, 1200) !}" sizes="(min-width: 900px) 50vw, 100vw" alt="{! section.settings.image_alt !}" width="900" height="675" loading="lazy" decoding="async">{! else !}<div class="iwt-placeholder" aria-hidden="true"></div>{! end !}
+    </div>
+    <div class="iwt-body">
+      {! if section.settings.eyebrow !}<p class="eyebrow">{! section.settings.eyebrow !}</p>{! end !}
+      <h2>{! section.settings.heading !}</h2>
+      <div class="prose">{! section.settings.text | richtext !}</div>
+      {! if editing and not section.settings.text !}<p class="blk-c-empty">{! "marketing.builder.add_text" | t !}</p>{! end !}
+      {! render "button" label=section.settings.button_label url=url1 !}
+      {! blocks !}
+    </div>
+  </div>
+</section>

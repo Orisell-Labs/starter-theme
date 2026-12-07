@@ -1,0 +1,43 @@
+{! schema !}
+{
+  "name": "Rich text",
+  "category": "content",
+  "legacy": true,
+  "accepts": ["*"],
+  "max_blocks": 24,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Our story" },
+    { "id": "content", "type": "richtext", "label": "Content", "default": "" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "" },
+    { "id": "button_page", "type": "select", "label": "Button goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "button_url", "type": "url", "label": "Button custom link" },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "start", "options": ["start", "center"] },
+    { "id": "size", "type": "select", "label": "Text size", "default": "medium", "options": ["medium", "large"] },
+    { "id": "columns", "type": "select", "label": "Text columns on wide screens", "info": "Two columns suit long text; they only apply from 900px.", "default": "1", "options": ["1", "2"] },
+    { "id": "width", "type": "select", "label": "Width", "default": "narrow", "options": ["narrow", "wide"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Text block" },
+    { "name": "Centered statement", "settings": { "align": "center", "heading": "Our story", "bg": "surface" } },
+    { "name": "Text with button", "settings": { "button_label": "Shop the collection" } }
+  ],
+  "assets": ["section-rich-text.css"]
+}
+{! endschema !}
+{! # Rich text (legacy typed section; new pages use the Rich text preset of the Custom section). A heading, formatted text (sanitised: no scripts or
+   styles) and an optional button, with other blocks allowed below. Settings: eyebrow, heading, content, button (page or custom link), alignment,
+   text size, one or two text columns, width (narrow reading column or wide), background, spacing. Style: assets/section-rich-text.css (.rt-*). !}
+{! capture url1 !}{! render "href" target=section.settings.button_page url=section.settings.button_url !}{! end !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !} text-{! section.settings.align !}">
+  <div class="{! if section.settings.width == "wide" !}container{! else !}container-narrow{! end !}">
+    {! if section.settings.eyebrow !}<p class="eyebrow">{! section.settings.eyebrow !}</p>{! end !}
+    {! if section.settings.heading !}<h2>{! section.settings.heading !}</h2>{! end !}
+    <div class="prose rt-body rt-{! section.settings.size !} rt-cols-{! section.settings.columns !}">{! section.settings.content | richtext !}</div>
+    {! if editing and not section.settings.content !}<p class="blk-c-empty">{! "marketing.builder.add_text" | t !}</p>{! end !}
+    {! if section.settings.button_label !}<div class="btn-row rt-actions">{! render "button" label=section.settings.button_label url=url1 !}</div>{! end !}
+    {! blocks !}
+  </div>
+</section>

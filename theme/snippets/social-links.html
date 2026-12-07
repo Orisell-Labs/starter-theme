@@ -1,0 +1,13 @@
+{! # SOCIAL LINKS from Theme settings > Social (one URL per network; empty ones are skipped). Args: style ("icons" = round icon buttons, default; "text" = icon + name). Brand icons come from the active icon library. External links open in a new tab with rel=noopener. !}
+{! assign has_social = tokens.social_facebook or tokens.social_instagram or tokens.social_tiktok or tokens.social_youtube or tokens.social_x or tokens.social_whatsapp or tokens.social_pinterest or tokens.social_linkedin !}
+{! if has_social !}
+{! assign st = style | default("icons") !}
+<ul class="social social-{! st !}">
+  {! for n in "facebook,instagram,tiktok,youtube,x,whatsapp,pinterest,linkedin" | split(",") !}
+    {! assign key = "social_" + n !}{! assign link = tokens[key] !}
+    {! if link !}{! assign lk = "social." + n !}{! if n == "x" !}{! assign ic = "x-twitter" !}{! else !}{! assign ic = n !}{! end !}
+    <li><a href="{! link | safe_url !}" target="_blank" rel="noopener nofollow"><span aria-hidden="true">{! ic | icon(20) !}</span><span{! if st != "text" !} class="visually-hidden"{! end !}>{! lk | t !}</span></a></li>
+    {! end !}
+  {! end !}
+</ul>
+{! end !}

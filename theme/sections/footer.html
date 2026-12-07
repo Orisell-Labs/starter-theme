@@ -1,0 +1,118 @@
+{! schema !}
+{
+  "name": "Footer",
+  "category": "navigation",
+  "needs": ["menu", "menus"],
+  "settings": [
+    { "id": "bg", "type": "select", "label": "Background", "default": "surface", "options": ["surface", "default", "dark"] },
+    { "id": "show_logo", "type": "checkbox", "label": "Show the logo", "default": true },
+    { "id": "text", "type": "richtext", "label": "About text", "default": "<p>Thanks for stopping by.</p>" },
+    { "id": "show_social", "type": "checkbox", "label": "Show social links", "info": "Set the addresses in Theme settings > Social.", "default": true },
+    { "id": "social_style", "type": "select", "label": "Social links style", "default": "icons", "options": ["icons", "text"] },
+    { "id": "links_heading", "type": "text", "label": "First menu heading", "default": "Explore" },
+    { "id": "menu_handle", "type": "text", "label": "First menu", "info": "The menu to show, as named in Navigation. Leave empty for the main menu.", "default": "" },
+    { "id": "nav_label", "type": "text", "label": "First menu accessible name", "default": "Footer menu" },
+    { "id": "menu_2_heading", "type": "text", "label": "Second menu heading", "default": "" },
+    { "id": "menu_2", "type": "text", "label": "Second menu", "info": "Menu handle from Navigation. Leave empty to hide the column.", "default": "" },
+    { "id": "menu_3_heading", "type": "text", "label": "Third menu heading", "default": "" },
+    { "id": "menu_3", "type": "text", "label": "Third menu", "info": "Menu handle from Navigation. Leave empty to hide the column.", "default": "" },
+    { "id": "show_newsletter", "type": "checkbox", "label": "Show the newsletter form", "default": true },
+    { "id": "newsletter_heading", "type": "text", "label": "Newsletter heading", "default": "Stay in touch" },
+    { "id": "newsletter_text", "type": "text", "label": "Newsletter text", "default": "News about our products in your inbox." },
+    { "id": "newsletter_label", "type": "text", "label": "Email field label", "default": "Email address" },
+    { "id": "newsletter_placeholder", "type": "text", "label": "Email placeholder", "default": "you@example.com" },
+    { "id": "newsletter_button", "type": "text", "label": "Newsletter button", "default": "Subscribe" },
+    { "id": "newsletter_success", "type": "text", "label": "Message after subscribing", "default": "Thanks for subscribing!" },
+    { "id": "pay_auto", "type": "checkbox", "label": "Payment: show the methods my store accepts", "info": "Follows your payment settings. Turn off to tick the methods below by hand.", "default": true },
+    { "id": "pay_visa", "type": "checkbox", "label": "Payment: Visa", "default": false },
+    { "id": "pay_mastercard", "type": "checkbox", "label": "Payment: Mastercard", "default": false },
+    { "id": "pay_paypal", "type": "checkbox", "label": "Payment: PayPal", "default": false },
+    { "id": "pay_card", "type": "checkbox", "label": "Payment: other cards", "default": false },
+    { "id": "pay_cod", "type": "checkbox", "label": "Payment: cash on delivery", "default": false },
+    { "id": "pay_bank", "type": "checkbox", "label": "Payment: bank transfer", "default": false },
+    { "id": "pay_wallet", "type": "checkbox", "label": "Payment: mobile wallet", "default": false },
+    { "id": "show_copyright", "type": "checkbox", "label": "Show copyright line", "default": true },
+    { "id": "copyright", "type": "text", "label": "Copyright text", "default": "All rights reserved.", "info": "The year and store name are added in front." }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Footer link",
+      "settings": [
+        { "id": "label", "type": "text", "label": "Label", "default": "Link" },
+        { "id": "page", "type": "select", "label": "Page", "default": "home", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+        { "id": "url", "type": "url", "label": "Custom link", "info": "Overrides the page above." }
+      ]
+    }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 16,
+  "presets": [
+    { "name": "Footer with menus" },
+    { "name": "Footer with three menus", "settings": { "menu_2_heading": "Help", "menu_2": "footer", "menu_3_heading": "Company", "menu_3": "company" } }
+  ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-footer.css", "section-forms.css"]
+}
+{! endschema !}
+{! # SECTION: FOOTER. About text with logo and social links, up to three menu columns, a newsletter form, payment methods (by default the ones the store accepts right now, from store.payment_methods; or ticked by hand) and the copyright line. Styling in assets/section-footer.css. Social addresses live in Theme settings > Social so every social block on the site shares them. Menus are store menus by handle; "Footer link" blocks are added to the first column; any library block you add is drawn under the columns. The newsletter form posts to the platform with the CSRF field and shows errors and success in place. !}
+{! if section.settings.menu_handle !}{! assign ft_menu = menus[section.settings.menu_handle] !}{! else !}{! assign ft_menu = menu !}{! end !}
+{! assign ft_m2 = menus[section.settings.menu_2] !}
+{! assign ft_m3 = menus[section.settings.menu_3] !}
+{! assign ft_links = section.blocks | where("type", "link") !}
+{! assign ft_has_menu = ft_menu and ft_menu.items and ft_menu.items.size > 0 !}
+<footer class="site-footer ft ft-bg-{! section.settings.bg !}">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-about">
+        {! if section.settings.show_logo !}<a class="logo" href="{! base_url !}/{! url_query !}">{! assign ft_logo = tokens.logo !}{! if ft_logo !}<img src="{! ft_logo | image_url(360, "webp") !}" alt="{! store.name !}" height="40" style="block-size:2.5rem" loading="lazy" decoding="async">{! else !}{! store.name !}{! end !}</a>{! end !}
+        <div class="prose">{! section.settings.text | richtext !}</div>
+        {! if section.settings.show_social !}{! render "social-links" style=section.settings.social_style !}{! end !}
+      </div>
+      {! if ft_has_menu or ft_links.size > 0 !}
+      <nav class="ft-col" aria-label="{! section.settings.nav_label !}">
+        {! if section.settings.links_heading !}<h2 class="ft-h">{! section.settings.links_heading !}</h2>{! end !}
+        <ul>
+          {! if ft_has_menu !}{! for item in ft_menu.items | limit(12) !}<li><a href="{! item.href | safe_url !}"{! if item.new_tab !} target="_blank" rel="noopener"{! end !}>{! item.title ?? item.label !}</a></li>{! end !}{! end !}
+          {! for block in section.blocks !}
+            {! if block.type == "link" !}<li><a href="{! render "href" target=block.settings.page url=block.settings.url !}">{! block.settings.label !}</a></li>{! end !}
+          {! end !}
+        </ul>
+      </nav>
+      {! else !}
+      <nav class="ft-col" aria-label="{! section.settings.nav_label !}">
+        {! if section.settings.links_heading !}<h2 class="ft-h">{! section.settings.links_heading !}</h2>{! end !}
+        <ul>
+          <li><a href="{! render "href" target="collection" !}">{! "nav.shop" | t !}</a></li>
+          <li><a href="{! render "href" target="search" !}">{! "nav.search" | t !}</a></li>
+          <li><a href="{! render "href" target="contact" !}">{! "nav.contact" | t !}</a></li>
+        </ul>
+      </nav>
+      {! end !}
+      {! if section.settings.menu_2 !}{! render "footer-menu" items=ft_m2.items heading=section.settings.menu_2_heading id="ft-m2" !}{! end !}
+      {! if section.settings.menu_3 !}{! render "footer-menu" items=ft_m3.items heading=section.settings.menu_3_heading id="ft-m3" !}{! end !}
+      {! if section.settings.show_newsletter !}
+      <div class="ft-col ft-news">
+        <h2 class="ft-h">{! section.settings.newsletter_heading !}</h2>
+        <p class="muted small">{! section.settings.newsletter_text !}</p>
+        {! if forms.newsletter.success !}
+          <p class="alert alert-ok" role="status">{! forms.newsletter.message ?? section.settings.newsletter_success !}</p>
+        {! else !}
+          {! render "form-messages" form=forms.newsletter !}
+          <form class="newsletter-form" action="{! forms.newsletter.action !}" method="post">
+            {! forms.newsletter.csrf_field !}
+            <label class="visually-hidden" for="ft-nl-{! section.id !}">{! section.settings.newsletter_label !}</label>
+            <input id="ft-nl-{! section.id !}" type="email" name="email" value="{! forms.newsletter.values.email !}" placeholder="{! section.settings.newsletter_placeholder !}" autocomplete="email" required>
+            <button class="btn btn-solid" type="submit">{! section.settings.newsletter_button !}</button>
+          </form>
+        {! end !}
+      </div>
+      {! end !}
+    </div>
+    <div class="tree-extra">{! blocks !}</div>
+    <div class="ft-bottom">
+      {! if section.settings.show_copyright !}<p class="small muted">© {! "now" | date("%Y") !} {! store.name !}. {! section.settings.copyright !}</p>{! end !}
+      {! if section.settings.pay_auto !}{! render "payment-icons" methods=store.payment_methods !}{! else !}{! render "payment-icons" visa=section.settings.pay_visa mastercard=section.settings.pay_mastercard paypal=section.settings.pay_paypal card=section.settings.pay_card cod=section.settings.pay_cod bank=section.settings.pay_bank wallet=section.settings.pay_wallet !}{! end !}
+    </div>
+  </div>
+</footer>

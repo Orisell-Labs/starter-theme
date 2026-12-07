@@ -1,0 +1,72 @@
+{! schema !}
+{
+  "name": "Featured products",
+  "category": "products",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Featured products" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "collection", "type": "text", "label": "Collection handle", "info": "The handle of the collection to show, e.g. all or new-arrivals.", "default": "all" },
+    { "id": "limit", "type": "range", "label": "Products to show", "default": 4, "min": 1, "max": 12 },
+    { "id": "layout", "type": "select", "label": "Layout", "info": "Grid shows every product; Carousel scrolls sideways with arrows and swipe.", "default": "grid", "options": ["grid", "carousel"] },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "4", "options": ["3", "4", "5"] },
+    { "id": "image_ratio", "type": "select", "label": "Picture shape", "default": "square", "options": ["square", "portrait", "landscape"] },
+    { "id": "hover_image", "type": "checkbox", "label": "Show the second picture on hover", "default": true },
+    { "id": "show_vendor", "type": "checkbox", "label": "Show vendor", "default": false },
+    { "id": "show_rating", "type": "checkbox", "label": "Show rating", "default": true },
+    { "id": "quick_add", "type": "checkbox", "label": "Show Add button on products without options", "default": false },
+    { "id": "quick_label", "type": "text", "label": "Add button text", "default": "Add to cart" },
+    { "id": "sold_out_label", "type": "text", "label": "Sold out badge", "default": "Sold out" },
+    { "id": "empty_text", "type": "text", "label": "Text when there are no products", "default": "No products to show yet." },
+    { "id": "button_label", "type": "text", "label": "View all button label", "default": "View all" },
+    { "id": "button_url", "type": "url", "label": "View all custom link", "info": "Leave empty to link to the shop." },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Product grid" },
+    { "name": "Product carousel", "settings": { "heading": "Our products", "layout": "carousel", "limit": 8 } },
+    { "name": "Best sellers", "settings": { "heading": "Our picks", "limit": 8, "columns": "4" } },
+    { "name": "You may also like", "settings": { "heading": "You may also like", "limit": 4, "button_label": "" } }
+  ],
+  "assets": ["section-collection-card.css", "section-collection-products.js"]
+}
+{! endschema !}
+{! #
+  Featured products: a grid or a swipeable carousel of product cards from one collection (handle in the settings).
+  Data: collections_by_handle (the platform loads the catalogue once per page). Cards: snippets/catalog-card.html.
+  The carousel is plain CSS scroll-snap; assets/section-collection-products.js only adds the arrow buttons.
+  Customise: layout, columns, picture shape and which card details show are settings; colours come from tokens. !}
+{! set col = collections_by_handle[section.settings.collection] !}
+{! capture url1 !}{! render "href" target="collection" url=section.settings.button_url !}{! end !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}
+    {! if col and col.products.size > 0 !}
+      {! if section.settings.quick_add !}{! render "form-messages" form=forms.add_to_cart !}{! end !}
+      {! if section.settings.layout == "carousel" !}
+      <div class="cc-wrap cc-r-{! section.settings.image_ratio !}" data-cc-carousel>
+        <button class="cc-arrow is-prev" type="button" data-dir="-1" aria-label="{! "catalog.previous" | t !}">{! "chevron-left" | icon(20) !}</button>
+        <button class="cc-arrow is-next" type="button" data-dir="1" aria-label="{! "catalog.next" | t !}">{! "chevron-right" | icon(20) !}</button>
+        <div class="cc-track cols-{! section.settings.columns !}" data-cc-track role="region" tabindex="0" aria-label="{! section.settings.heading | default(col.title) !}">
+          {! for p in col.products | limit(section.settings.limit) !}
+            {! render "catalog-card" item=p sold_out_label=section.settings.sold_out_label show_vendor=section.settings.show_vendor show_rating=section.settings.show_rating hover=section.settings.hover_image quick_add=section.settings.quick_add quick_label=section.settings.quick_label !}
+          {! end !}
+        </div>
+      </div>
+      {! else !}
+      <div class="grid products cols-{! section.settings.columns !} cc-r-{! section.settings.image_ratio !}">
+        {! for p in col.products | limit(section.settings.limit) !}
+          {! render "catalog-card" item=p sold_out_label=section.settings.sold_out_label show_vendor=section.settings.show_vendor show_rating=section.settings.show_rating hover=section.settings.hover_image quick_add=section.settings.quick_add quick_label=section.settings.quick_label !}
+        {! end !}
+      </div>
+      {! end !}
+      {! if section.settings.button_label !}<div class="btn-row" style="margin-block-start:2rem;justify-content:center">{! render "button" label=section.settings.button_label url=url1 style="outline" !}</div>{! end !}
+    {! else !}
+      <p class="empty">{! section.settings.empty_text !}</p>
+    {! end !}
+  </div>
+<div class="container tree-extra">{! blocks !}</div>
+</section>

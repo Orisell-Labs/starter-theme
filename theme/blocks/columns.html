@@ -1,0 +1,33 @@
+{! schema !}
+{
+  "name": "Columns",
+  "icon": "columns-3",
+  "category": "layout",
+  "settings": [
+    { "id": "count", "type": "select", "label": "Columns on desktop", "info": "Each child block is one column; extra blocks wrap to the next row.", "default": "2", "options": ["2", "3", "4"] },
+    { "id": "gap", "type": "select", "label": "Gap", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "valign", "type": "select", "label": "Vertical alignment", "default": "start", "options": ["start", "center", "end"] },
+    { "id": "stack_on_mobile", "type": "checkbox", "label": "Stack on phones", "default": true }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 8,
+  "presets": [
+    { "name": "Two columns", "blocks": [
+      { "type": "text", "settings": {} },
+      { "type": "text", "settings": {} }
+    ] },
+    { "name": "Image and text", "blocks": [
+      { "type": "image" },
+      { "type": "text", "settings": {} }
+    ] },
+    { "name": "Three features", "settings": { "count": "3" }, "blocks": [
+      { "type": "icon_text", "settings": { "icon": "truck", "layout": "stack", "align": "center" } },
+      { "type": "icon_text", "settings": { "icon": "shield-check", "layout": "stack", "align": "center" } },
+      { "type": "icon_text", "settings": { "icon": "rotate-ccw", "layout": "stack", "align": "center" } }
+    ] }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Columns: lays its child blocks side by side (2 to 4 columns on wide screens, two on tablets, one on phones unless stacking is turned off). Settings: column count, gap, vertical alignment, stack on phones. Prefer the Container block for new designs; Columns is kept for existing pages. Style: assets/blocks.css (.blk-columns). !}
+<div class="blk blk-columns blk-cols-{! block.settings.count !} blk-gap-{! block.settings.gap !} blk-valign-{! block.settings.valign !}{! if not block.settings.stack_on_mobile !} blk-cols-keep{! end !}">{! blocks !}</div>

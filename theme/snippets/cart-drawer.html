@@ -1,0 +1,33 @@
+{! # CART DRAWER CONTENT (rendered inside a native popover by sections/header.html, so it opens and closes with no JavaScript). Arg: id (the popover id, required). It reads the global `cart` object, so the page that uses it declares "cart" in its schema needs (the header does). Lines can be removed with their own small form (POST update_cart remove=<line id>); Checkout posts the same form the cart page uses. The drawer shows the cart as it was when the page loaded. !}
+<div id="{! id !}" popover class="drawer drawer-end cart-drawer" role="dialog" aria-labelledby="{! id !}-title">
+  <div class="drawer-head">
+    <h2 class="h3" id="{! id !}-title">{! "cart_drawer.title" | t !}</h2>
+    <button class="icon-btn" type="button" popovertarget="{! id !}" popovertargetaction="hide"><span class="visually-hidden">{! "a11y.close" | t !}</span><span aria-hidden="true">{! "x" | icon(22) !}</span></button>
+  </div>
+  {! if cart and cart.lines and cart.lines.size > 0 !}
+  <ul class="cd-lines">
+    {! for line in cart.lines !}
+    <li class="cd-line">
+      {! if line.image !}<img class="cd-img" src="{! line.image | image_url(160, "webp") !}" alt="" width="64" height="64" loading="lazy">{! else !}<span class="cd-img" aria-hidden="true"></span>{! end !}
+      <div class="cd-info">
+        {! if line.url !}<a class="cd-title" href="{! line.url | safe_url !}">{! line.title !}</a>{! else !}<span class="cd-title">{! line.title !}</span>{! end !}
+        {! if line.variant_title !}<span class="muted small">{! line.variant_title !}</span>{! end !}
+        {! assign unit = line.unit_price | money !}<span class="small">{! "cart_drawer.line" | t("quantity", line.quantity, "price", unit) !}</span>
+      </div>
+      <div class="cd-side">
+        <span class="price">{! line.line_price ?? (line.unit_price * line.quantity) | money !}</span>
+        <form action="{! forms.update_cart.action !}" method="post">{! forms.update_cart.csrf_field !}<button class="icon-btn" type="submit" name="remove" value="{! line.id !}"><span class="visually-hidden">{! "cart_drawer.remove" | t("title", line.title) !}</span><span aria-hidden="true">{! "trash-2" | icon(18) !}</span></button></form>
+      </div>
+    </li>
+    {! end !}
+  </ul>
+  <div class="drawer-foot">
+    <p class="cd-total"><span>{! "cart_drawer.subtotal" | t !}</span><strong>{! cart.subtotal | money !}</strong></p>
+    <p class="muted small">{! "cart_drawer.note" | t !}</p>
+    <form action="{! forms.update_cart.action !}" method="post">{! forms.update_cart.csrf_field !}<button class="btn btn-solid btn-block" type="submit" name="checkout" value="1">{! "cart_drawer.checkout" | t !}</button></form>
+    <a class="btn btn-outline btn-block" href="{! render "href" target="cart" !}">{! "cart_drawer.view" | t !}</a>
+  </div>
+  {! else !}
+  <div class="drawer-empty"><div class="empty"><span class="empty-icon" aria-hidden="true">{! "shopping-bag" | icon(40) !}</span><p><strong>{! "cart_drawer.empty" | t !}</strong></p><p>{! "cart_drawer.empty_text" | t !}</p>{! capture continue_label !}{! "cart_drawer.continue" | t !}{! end !}{! capture continue_url !}{! render "href" target="collection" !}{! end !}{! render "button" label=continue_label url=continue_url !}</div></div>
+  {! end !}
+</div>

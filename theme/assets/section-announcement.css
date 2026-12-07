@@ -1,0 +1,17 @@
+/* SECTION: ANNOUNCEMENT BAR (sections/announcement-bar.html).
+   Rotation without JavaScript: all messages share one grid cell, each runs the same keyframes shifted
+   by a negative animation-delay (--i = position, --sp = seconds per message, --T = whole cycle).
+   Customise: --sp from the "Seconds per message" setting; colours from the section settings.
+   Pauses on hover/focus; with reduced motion (or Animations = Off) every message is shown, stacked. */
+.announcement{font-size:.9rem;padding-block:.5rem;text-align:center}
+.announcement a{color:inherit;text-underline-offset:.2em}
+.ann-track{display:grid}
+.ann-slide{grid-area:1/1;margin:0;display:flex;align-items:center;justify-content:center;gap:.5rem;text-wrap:balance}
+.ann-ico{display:inline-flex}
+.ann-n2 .ann-slide,.ann-n3 .ann-slide{opacity:0;visibility:hidden;animation:var(--ann) calc(var(--T)*1s) linear infinite;animation-delay:calc((var(--i)*var(--sp) - var(--T))*1s)}
+.ann-n2{--ann:ann2}.ann-n3{--ann:ann3}
+.ann:is(:hover,:focus-within) .ann-slide{animation-play-state:paused}
+@keyframes ann2{0%{opacity:0;visibility:visible}5%,45%{opacity:1;visibility:visible}50%{opacity:0;visibility:visible}50.1%,100%{opacity:0;visibility:hidden}}
+@keyframes ann3{0%{opacity:0;visibility:visible}4%,29%{opacity:1;visibility:visible}33.3%{opacity:0;visibility:visible}33.4%,100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.ann .ann-slide{animation:none!important;opacity:1;visibility:visible;grid-area:auto}}
+:root[data-motion=off] .ann .ann-slide{animation:none!important;opacity:1;visibility:visible;grid-area:auto}

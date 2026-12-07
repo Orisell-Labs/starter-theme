@@ -1,0 +1,22 @@
+{! # One blog post card (blog index, featured post, related posts). Arguments: item (an article), blog_handle, level (2 or 3, the heading level), featured (true for the large card), show_date, show_excerpt, show_author, show_time, read_more (link text). The whole card is clickable through the title link (a stretched ::after), the picture is decorative. !}
+{! assign hl = level | default(2) !}
+{! assign cut = 140 !}{! if featured !}{! assign cut = 220 !}{! end !}
+{! assign href = item.url ?? (base_url + "/blogs/" + blog_handle + "/" + item.handle) !}
+<article class="art-card{! if featured !} is-featured{! end !}">
+  {! if item.image !}
+    <a class="art-card-media" href="{! href | safe_url !}" tabindex="-1" aria-hidden="true">
+      <img src="{! item.image | image_url(640, "webp") !}" srcset="{! item.image | img_srcset("webp", 320, 640, 960) !}" sizes="{! if featured !}(min-width: 900px) 50vw, 100vw{! else !}(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw{! end !}" alt="" width="640" height="427" loading="lazy" decoding="async">
+    </a>
+  {! end !}
+  <div class="art-card-body">
+    <p class="art-meta muted">
+      {! if item.categories.first.name !}<span class="art-cat">{! item.categories.first.name !}</span>{! end !}
+      {! if show_date and item.published_at !}<time datetime="{! item.published_at | date("iso") !}">{! item.published_at | date("long") !}</time>{! end !}
+      {! if show_time and item.reading_minutes !}<span>{! "pages.article.reading_time" | t("count", item.reading_minutes) !}</span>{! end !}
+    </p>
+    <h{! hl !} class="art-card-title"><a href="{! href | safe_url !}">{! item.title !}</a></h{! hl !}>
+    {! if show_excerpt and item.excerpt !}<p class="art-card-excerpt muted">{! item.excerpt | truncate(cut) !}</p>{! end !}
+    {! if show_author and item.author !}<p class="art-author muted">{! "pages.article.by" | t("author", item.author) !}</p>{! end !}
+    {! if read_more !}<p class="art-more" aria-hidden="true">{! read_more !} {! "arrow-right" | icon(16) !}</p>{! end !}
+  </div>
+</article>

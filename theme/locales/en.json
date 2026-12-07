@@ -1,0 +1,413 @@
+{
+  "layout": {
+    "skip": "Skip to content"
+  },
+  "a11y": {
+    "close": "Close"
+  },
+  "form": {
+    "required": "required"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "collections": "Collections",
+    "contact": "Contact",
+    "search": "Search"
+  },
+  "header": {
+    "menu": "Menu",
+    "open_menu": "Open menu",
+    "open_submenu": "Show sub-menu of {title}",
+    "view_all": "All of {title}",
+    "cart_items": {
+      "one": "{count} item in cart",
+      "other": "{count} items in cart"
+    }
+  },
+  "announcement": {
+    "label": "Announcements"
+  },
+  "search": {
+    "label": "Search the store",
+    "placeholder": "Search products",
+    "submit": "Search",
+    "filter": "Filter results",
+    "tab_all": "All",
+    "tab_product": "Products",
+    "tab_article": "Articles",
+    "tab_page": "Pages",
+    "kind_product": "Product",
+    "kind_article": "Article",
+    "kind_page": "Page",
+    "kind_collection": "Collection",
+    "too_short": "Type a few more letters to search.",
+    "tips": "Check the spelling or try a more general word.",
+    "prompt": "Type what you are looking for and press Search."
+  },
+  "cart_drawer": {
+    "title": "Your cart",
+    "line": "{quantity} × {price}",
+    "remove": "Remove {title}",
+    "subtotal": "Subtotal",
+    "note": "Taxes and delivery are calculated at checkout.",
+    "checkout": "Checkout",
+    "view": "View cart",
+    "empty": "Your cart is empty",
+    "empty_text": "Browse the shop and add something you like.",
+    "continue": "Continue shopping"
+  },
+  "price": {
+    "sale": "Sale price",
+    "regular": "Regular price",
+    "save": "Save {percent}%",
+    "from": "From"
+  },
+  "product": {
+    "sold_out": "Sold out",
+    "sale": "Sale",
+    "gallery": "Product pictures",
+    "zoom": "Open picture full screen",
+    "close": "Close",
+    "previous_image": "Previous picture",
+    "next_image": "Next picture",
+    "show_image": "Show picture {n}",
+    "image_count": "Picture {n} of {total}",
+    "unavailable": "This combination is unavailable",
+    "copied": "Link copied",
+    "copy_link": "Copy link",
+    "share": "Share",
+    "reviews": {
+      "one": "{count} review",
+      "other": "{count} reviews"
+    },
+    "variant": "Option",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "sku": "SKU:",
+    "description": "Description",
+    "write_review": "Write a review",
+    "your_rating": "Your rating",
+    "review_title": "Review title",
+    "review_body": "Your review",
+    "review_name": "Your name",
+    "review_email": "Your email",
+    "submit_review": "Submit review",
+    "sign_in_to_review": "Sign in to write a review",
+    "verified_buyer": "Verified buyer",
+    "store_reply": "Reply from {store}",
+    "more_reviews": "More reviews"
+  },
+  "rating": {
+    "label": "Rated {value} out of 5",
+    "count": {
+      "one": "{count} review",
+      "other": "{count} reviews"
+    }
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {number}"
+  },
+  "payment": {
+    "label": "Payment methods",
+    "visa": "Visa",
+    "mastercard": "Mastercard",
+    "paypal": "PayPal",
+    "card": "Cards",
+    "cod": "Cash on delivery",
+    "bank": "Bank transfer",
+    "wallet": "Mobile wallet"
+  },
+  "social": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "pinterest": "Pinterest",
+    "linkedin": "LinkedIn"
+  },
+  "catalog": {
+    "sold_out": "Sold out",
+    "save": "Save {n}%",
+    "rated": "Rated {value} out of 5",
+    "from": "From",
+    "add": "Add to cart",
+    "previous": "Previous",
+    "next": "Next",
+    "products": "Products"
+  },
+  "collection": {
+    "sort_manual": "Featured",
+    "sort_best_selling": "Best selling",
+    "sort_price_asc": "Price, low to high",
+    "sort_price_desc": "Price, high to low",
+    "sort_title_asc": "Name, A to Z",
+    "sort_title_desc": "Name, Z to A",
+    "sort_newest": "Newest first",
+    "sort_oldest": "Oldest first",
+    "apply": "Apply",
+    "active": "Active sorting",
+    "remove": "Remove sorting",
+    "loaded": "{n} more products loaded",
+    "pagination": "More products",
+    "first_page": "Back to the first page",
+    "continue": "Continue shopping",
+    "products": {
+      "one": "{count} product",
+      "other": "{count} products"
+    }
+  },
+  "marketing": {
+    "slideshow": {
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow",
+      "goto": "Go to slide {n} of {total}",
+      "slide": "Slide {n} of {total}"
+    },
+    "banner": {
+      "pause_video": "Pause background video",
+      "play_video": "Play background video"
+    },
+    "builder": {
+      "add_slides": "Add banners, quotes or images to this slideshow.",
+      "add_to_banner": "Add a heading, text or buttons to this banner.",
+      "add_to_marquee": "Add logos or short phrases to this marquee.",
+      "add_to_bento": "Add pictures to this grid.",
+      "add_quote": "Add a real quote from one of your customers. This note shows in the editor only.",
+      "add_text": "Write your own text here. This note shows in the editor only.",
+      "add_feature": "Add a heading and a sentence, for example your delivery or returns promise. This note shows in the editor only.",
+      "add_list": "Add one item per line. This note shows in the editor only.",
+      "add_answer": "Write the answer. Shoppers see this question only once it has one.",
+      "add_rating": "Choose the stars and a text. This note shows in the editor only.",
+      "add_image": "Choose a picture. This note shows in the editor only.",
+      "add_video": "Choose a video file. This note shows in the editor only.",
+      "add_logo": "Choose a logo or type a name. This note shows in the editor only.",
+      "add_announcement": "Type your announcement. The bar stays hidden until you do.",
+      "reviews_here": "Reviews you approve appear here. This note shows in the editor only."
+    }
+  },
+  "pages": {
+    "cart": {
+      "items": {
+        "one": "{count} item",
+        "other": "{count} items"
+      },
+      "remove": "Remove",
+      "update": "Update cart",
+      "decrease": "Decrease quantity of {title}",
+      "increase": "Increase quantity of {title}",
+      "quantity_for": "Quantity of {title}",
+      "price_changed": "The price of this item has changed.",
+      "unavailable": "This item is no longer available.",
+      "incentive_left": "Add {amount} more to unlock {title}",
+      "bogo_left": "Add {count} more to unlock: {title}",
+      "bogo_done": "Unlocked: {title}",
+      "bogo_next": "Add {count} more for another: {title}",
+      "code_label": "Discount code",
+      "code_apply": "Apply",
+      "code_not_applied": "not applied",
+      "code_remove": "Remove code {code}",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "free": "Free",
+      "tax": "Tax",
+      "total": "Total",
+      "sold_out": "Sold out"
+    },
+    "account": {
+      "email": "Email address",
+      "password": "Password",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "name": "Name",
+      "phone": "Phone",
+      "optional": "optional",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "password_hint": "Use at least 8 characters.",
+      "marketing": "Email me about new products and offers.",
+      "forgot_button": "Send reset link",
+      "reset_title": "Choose a new password",
+      "reset_text": "Enter a new password for your account.",
+      "new_password": "New password",
+      "reset_button": "Save new password",
+      "current_password": "Current password",
+      "save_password": "Update password",
+      "verify_notice": "Please confirm {email} using the link we emailed you.",
+      "orders_count": {
+        "one": "{count} order",
+        "other": "{count} orders"
+      },
+      "addresses_count": {
+        "one": "{count} address",
+        "other": "{count} addresses"
+      },
+      "default_address": "Default address"
+    },
+    "orders": {
+      "number": "Order {number}",
+      "items": {
+        "one": "{count} item",
+        "other": "{count} items"
+      },
+      "view": "View order {number}"
+    },
+    "order": {
+      "placed_on": "Placed on {date}",
+      "cancelled_on": "This order was cancelled on {date}.",
+      "step_placed": "Order placed",
+      "step_shipped": "Shipped",
+      "step_delivered": "Delivered",
+      "pending": "Pending",
+      "qty": {
+        "one": "Qty {count}",
+        "other": "Qty {count}"
+      },
+      "payment": "Payment",
+      "delivery": "Delivery"
+    },
+    "addresses": {
+      "company": "Company",
+      "line1": "Address",
+      "line2": "Apartment, suite, etc.",
+      "city": "City",
+      "region": "State or province",
+      "postal_code": "Postal code",
+      "country": "Country",
+      "make_default": "Use as my default address",
+      "default": "Default",
+      "set_default": "Make default",
+      "edit": "Edit",
+      "update": "Save changes",
+      "delete": "Delete address"
+    },
+    "article": {
+      "reading_time": {
+        "one": "{count} min read",
+        "other": "{count} min read"
+      },
+      "by": "By {author}",
+      "by_prefix": "By",
+      "written_by": "Written by {author}",
+      "breadcrumb": "Breadcrumb",
+      "tags": "Tags",
+      "share_on": "Share on {network}",
+      "share_email": "Share by email",
+      "copy_link": "Copy link",
+      "copied": "Link copied"
+    },
+    "blog": {
+      "filter": "Filter posts by tag",
+      "pagination": "Blog pages"
+    },
+    "contact": {
+      "name": "Your name",
+      "email": "Email address",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "How can we help?",
+      "send": "Send message",
+      "sent": "Message sent",
+      "sent_text": "Thank you, your message has been sent."
+    },
+    "notfound": {
+      "search_label": "Search the store",
+      "search_placeholder": "Search for products",
+      "search_button": "Search"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "back_to_cart": "Back to cart",
+      "empty_title": "Your cart is empty",
+      "empty_text": "Add something to your cart before checking out.",
+      "contact": "Contact",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "have_account": "Already have an account?",
+      "sign_in": "Sign in",
+      "address": "Delivery address",
+      "country": "Country",
+      "country_name": "Country",
+      "country_hint": "2-letter code, for example PK",
+      "city": "City",
+      "line1": "Address",
+      "line2": "Apartment, suite, etc. (optional)",
+      "province": "Province or state",
+      "postal": "Postal code",
+      "shipping": "Delivery method",
+      "shipping_hint": "Enter your city above to see the delivery options.",
+      "payment": "Payment",
+      "payment_none": "No payment method is available right now. Please contact the store.",
+      "note": "Order note (optional)",
+      "marketing": "Email me news and offers",
+      "code_label": "Discount code",
+      "code_apply": "Apply",
+      "code_remove": "Remove code {code}",
+      "code_not_applied": "not applied",
+      "summary": "Order summary",
+      "fee": "Payment fee",
+      "rounding": "Rounding",
+      "free": "Free",
+      "update": "Update totals",
+      "place": "Place order",
+      "updated": "Order total updated: {total}",
+      "errors_title": "Please correct the following",
+      "unavailable": "{title} is no longer available in the quantity you chose.",
+      "eta": "{min} to {max} days",
+      "eta_one": "About {max} days",
+      "qty": "Qty {count}",
+      "secure": "Secure checkout",
+      "edit_cart": "Edit cart",
+      "on_delivery": "Pay when it arrives",
+      "continue_shopping": "Continue shopping"
+    },
+    "thankyou": {
+      "title": "Thank you",
+      "title_name": "Thank you, {name}",
+      "order_received": "Your order {number} was received.",
+      "email_sent": "A confirmation is on its way to {email}.",
+      "needs_confirmation": "We will phone you to confirm this order before it is sent.",
+      "pay_heading": "Complete your payment",
+      "pay_text": "Your order is placed. Pay now to confirm it.",
+      "pay_button": "Pay now",
+      "pay_status": "Check payment status",
+      "instructions": "How to pay",
+      "items": "Your order",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "track": "Track your order",
+      "continue": "Continue shopping",
+      "total": "Total"
+    },
+    "track": {
+      "title": "Track your order",
+      "intro": "Enter your order number and the phone number or email you used when you ordered.",
+      "number": "Order number",
+      "contact": "Phone or email on the order",
+      "find": "Find my order",
+      "not_found": "We could not find that order. Check the details and try again.",
+      "placed": "Placed on {date}",
+      "items": "Items",
+      "carrier": "Carrier",
+      "destination": "Delivering to",
+      "another": "Look up another order",
+      "payment": "Payment",
+      "total": "Total",
+      "step_done": "done",
+      "step_next": "next"
+    }
+  }
+}

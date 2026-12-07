@@ -1,0 +1,29 @@
+{! schema !}
+{
+  "name": "Countdown",
+  "icon": "timer",
+  "category": "text",
+  "settings": [
+    { "id": "ends_at", "type": "text", "label": "End date and time", "info": "Format: 2026-12-31T23:59:00. Without a time zone the time is read as UTC; add an offset such as +05:00 or -04:00 for an exact moment that is the same for every visitor.", "default": "2026-12-31T23:59:00" },
+    { "id": "ends_prefix", "type": "text", "label": "Text before the date", "default": "Ends on" },
+    { "id": "days_label", "type": "text", "label": "Days label", "default": "Days" },
+    { "id": "hours_label", "type": "text", "label": "Hours label", "default": "Hours" },
+    { "id": "minutes_label", "type": "text", "label": "Minutes label", "default": "Minutes" },
+    { "id": "seconds_label", "type": "text", "label": "Seconds label", "default": "Seconds" },
+    { "id": "expired_text", "type": "text", "label": "Text after it ended", "default": "This offer has ended." }
+  ],
+  "presets": [ { "name": "Countdown timer" } ],
+  "assets": ["blocks.css", "section-countdown.css", "section-countdown.js"]
+}
+{! endschema !}
+{! # Countdown: days, hours, minutes and seconds until an end date. Settings: end date-time with a time zone offset (for example 2027-12-31T23:59:00+05:00), unit labels, text before the date, text after it ends. The written date works without JavaScript; assets/section-countdown.js animates the numbers. Style: assets/section-countdown.css. !}
+<div class="blk blk-countdown countdown text-center" data-countdown data-end="{! block.settings.ends_at | date("%Y-%m-%dT%H:%M:%S%z") !}" data-expired="{! block.settings.expired_text !}">
+  <p class="countdown-date">{! block.settings.ends_prefix !} <time datetime="{! block.settings.ends_at !}">{! block.settings.ends_at | date("long") !}</time></p>
+  <dl class="countdown-grid" aria-hidden="true" data-countdown-grid>
+    <div><dt>{! block.settings.days_label !}</dt><dd data-unit="d">--</dd></div>
+    <div><dt>{! block.settings.hours_label !}</dt><dd data-unit="h">--</dd></div>
+    <div><dt>{! block.settings.minutes_label !}</dt><dd data-unit="m">--</dd></div>
+    <div><dt>{! block.settings.seconds_label !}</dt><dd data-unit="s">--</dd></div>
+  </dl>
+  <p class="countdown-expired" data-countdown-expired role="status" hidden>{! block.settings.expired_text !}</p>
+</div>

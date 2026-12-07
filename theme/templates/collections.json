@@ -1,0 +1,14 @@
+{
+ "sections": [
+  {
+   "id": "collections-main",
+   "type": "collection-list",
+   "settings": {
+    "heading": "All collections",
+    "limit": 24,
+    "columns": "3",
+    "as_page_title": true
+   }
+  }
+ ]
+}

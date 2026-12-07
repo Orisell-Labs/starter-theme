@@ -1,0 +1,62 @@
+{! schema !}
+{
+  "name": "Gallery",
+  "category": "media",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Gallery" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "3", "options": ["2", "3", "4", "5"] },
+    { "id": "layout", "type": "select", "label": "Layout", "info": "Grid: equal cells. Masonry: natural shapes in columns. Bento: the first picture is large.", "default": "grid", "options": ["grid", "masonry", "bento"] },
+    { "id": "ratio", "type": "select", "label": "Image shape", "info": "Used by the grid layout.", "default": "square", "options": ["square", "landscape", "portrait", "natural"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "id": "image", "type": "image", "label": "Image" },
+        { "id": "alt", "type": "text", "label": "Image description", "default": "" },
+        { "id": "caption", "type": "text", "label": "Caption", "default": "" },
+        { "id": "link", "type": "url", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    { "name": "Photo grid", "blocks": [
+      { "type": "image", "settings": { "alt": "Photo 1" } }, { "type": "image", "settings": { "alt": "Photo 2" } },
+      { "type": "image", "settings": { "alt": "Photo 3" } }, { "type": "image", "settings": { "alt": "Photo 4" } },
+      { "type": "image", "settings": { "alt": "Photo 5" } }, { "type": "image", "settings": { "alt": "Photo 6" } }
+    ] },
+    { "name": "Wide gallery", "settings": { "columns": "2", "ratio": "landscape" }, "blocks": [
+      { "type": "image", "settings": { "alt": "Photo 1" } }, { "type": "image", "settings": { "alt": "Photo 2" } }
+    ] }
+  ],
+  "assets": ["section-gallery.css"]
+}
+{! endschema !}
+{! # Gallery (legacy typed section; new pages use the Gallery presets of the Custom section or the Bento grid block). Settings: heading block,
+   columns, layout (grid, masonry in CSS columns, bento with one large picture), image shape, background, spacing. Each Image block has a
+   picture, a description for screen readers, an optional caption and link. Pictures are lazy with srcset and width/height.
+   Style: assets/section-gallery.css (.gallery-*). !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}
+    <ul class="{! if section.settings.layout == "masonry" !}gallery-masonry{! else !}grid{! end !} cols-{! section.settings.columns !} gallery gallery-{! section.settings.ratio !}{! if section.settings.layout == "bento" !} gallery-bento{! end !}">
+      {! for block in section.blocks !}
+        <li>
+          <figure>
+            {! if block.settings.link !}<a href="{! block.settings.link | safe_url !}">{! end !}
+            {! if block.settings.image !}<img src="{! block.settings.image | image_url(800, "webp") !}" srcset="{! block.settings.image | img_srcset("webp", 400, 800) !}" sizes="(min-width: 900px) 25vw, 50vw" alt="{! block.settings.alt !}" width="800" height="800" loading="lazy" decoding="async">{! else !}<span class="gallery-empty" aria-hidden="true"></span>{! end !}
+            {! if block.settings.link !}</a>{! end !}
+            {! if block.settings.caption !}<figcaption>{! block.settings.caption !}</figcaption>{! end !}
+          </figure>
+        </li>
+      {! end !}
+    </ul>
+  </div>
+</section>

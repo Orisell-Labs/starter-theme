@@ -1,0 +1,20 @@
+{! schema !}
+{
+  "name": "Divider",
+  "icon": "minus",
+  "category": "layout",
+  "settings": [
+    { "id": "style", "type": "select", "label": "Line style", "default": "line", "options": ["line", "dashed", "dotted", "thick"] },
+    { "id": "width", "type": "select", "label": "Width", "default": "full", "options": ["short", "half", "full"] },
+    { "id": "spacing", "type": "select", "label": "Space around", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "color", "type": "color", "label": "Colour", "info": "Leave empty for the theme's border colour." }
+  ],
+  "presets": [
+    { "name": "Divider" },
+    { "name": "Short accent line", "settings": { "width": "short", "style": "thick" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Divider: a horizontal rule between blocks. Settings: line style (solid, dashed, dotted, thick), width (short, half, full), space around and an optional colour. It is a decorative hr, so screen readers skip its meaning. Style: assets/blocks.css (.blk-divider). !}
+<hr class="blk blk-divider blk-hr-{! block.settings.style !} blk-hr-{! block.settings.width !} blk-hr-gap-{! block.settings.spacing !}"{! if block.settings.color !} style="border-color:{! block.settings.color | css_color !}"{! end !}>

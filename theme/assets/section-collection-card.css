@@ -1,0 +1,38 @@
+/* Orisell starter: catalogue product card (snippets/catalog-card.html) and the shared carousel track.
+   Loaded by every section that draws cards: collection-products, featured-products, search-results, wishlist-grid,
+   product-detail (related) and the product / product_grid blocks.
+   Customise: --cc-ratio sets the image shape (grid wrappers set it with cc-r-portrait / cc-r-landscape); everything
+   else comes from the theme tokens (--c-*, --radius, --shadow). Logical properties only, so right-to-left mirrors. */
+.cc{display:flex;flex-direction:column;gap:.35rem;min-inline-size:0;position:relative}
+.cc-link{color:inherit;text-decoration:none;display:grid;gap:.5rem}
+.cc-media{position:relative;display:block;overflow:hidden;border-radius:var(--radius);background:var(--c-border);aspect-ratio:var(--cc-ratio,1)}
+.cc-img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;transition:transform .35s,opacity .25s}
+.cc-fit-contain .cc-img{object-fit:contain}
+.cc-img2{opacity:0}
+@media(hover:hover){.cc-link:hover .cc-img:first-child{transform:scale(1.03)}.cc-link:hover .cc-img2{opacity:1}.cc-link:hover .cc-title{text-decoration:underline}}
+.cc-r-portrait{--cc-ratio:3/4}.cc-r-landscape{--cc-ratio:4/3}
+.cc-badge{position:absolute;inset-block-start:.6rem;inset-inline-start:.6rem;z-index:1;background:var(--c-text);color:var(--c-bg);font-size:.75rem;font-weight:600;line-height:1.3;padding:.2rem .6rem;border-radius:999px}
+.cc-badge.is-sale{background:var(--c-sale);color:var(--c-bg)}
+.cc.is-out .cc-img{opacity:.55}
+.cc-vendor{font-size:.8rem;color:var(--c-muted);letter-spacing:.04em;text-transform:uppercase}
+.cc-title{font-family:var(--font-body);font-size:1rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.cc-rating{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--c-muted)}
+.cc-stars{--r:0;font-size:1rem;letter-spacing:.08em;line-height:1;background:linear-gradient(90deg,var(--c-text) calc(var(--r)/5*100%),var(--c-border) 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir=rtl] .cc-stars{background:linear-gradient(270deg,var(--c-text) calc(var(--r)/5*100%),var(--c-border) 0);-webkit-background-clip:text;background-clip:text}
+.cc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .4rem}
+.cc-from{color:var(--c-muted);font-size:.85rem}
+.cc-quick{margin-block-start:.25rem}
+.cc-quick .btn{inline-size:100%;min-block-size:2.5rem;padding-block:.4rem;font-size:.9rem}
+/* carousel track: a grid that scrolls sideways with snap points; arrows are added by section-collection-products.js */
+.cc-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--gap))/2);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-block-end:.5rem;overscroll-behavior-x:contain}
+.cc-track>*{scroll-snap-align:start}
+@media(min-width:600px){.cc-track{grid-auto-columns:calc((100% - 2*var(--gap))/3)}}
+@media(min-width:900px){.cc-track.cols-3{grid-auto-columns:calc((100% - 2*var(--gap))/3)}.cc-track.cols-4{grid-auto-columns:calc((100% - 3*var(--gap))/4)}.cc-track.cols-5{grid-auto-columns:calc((100% - 4*var(--gap))/5)}}
+.cc-wrap{position:relative}
+.cc-arrow{position:absolute;inset-block-start:calc(50% - 1.5rem);z-index:2;inline-size:2.75rem;block-size:2.75rem;border-radius:50%;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);box-shadow:var(--shadow);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cc-arrow:disabled{opacity:.35;cursor:default}
+.cc-arrow.is-prev{inset-inline-start:-.5rem}.cc-arrow.is-next{inset-inline-end:-.5rem}
+[dir=rtl] .cc-arrow svg{transform:scaleX(-1)}
+.cc-wrap.is-js .cc-arrow{display:inline-flex}
+@media(max-width:599px){.cc-wrap.is-js .cc-arrow{display:none}}
+@media(prefers-reduced-motion:no-preference){.cc-track{scroll-behavior:smooth}}

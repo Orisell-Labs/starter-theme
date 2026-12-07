@@ -1,0 +1,24 @@
+/* Orisell starter: collection page (sections/collection-products.html; behaviour in section-collection-products.js).
+   Toolbar (sort, in-stock switch, count), active sort chip, product grid options, pager and the empty state.
+   The product cards themselves are styled in section-collection-card.css. Tokens only; logical properties (RTL safe). */
+.col:not(.is-js) .js-only{display:none}
+.col-banner{margin-block-end:calc(1.5rem*var(--space-scale));border-radius:var(--radius);overflow:hidden;background:var(--c-border)}
+.col-banner img{display:block;inline-size:100%;aspect-ratio:16/5;object-fit:cover}
+@media (max-width:640px){.col-banner img{aspect-ratio:4/3}}
+.col-desc{max-inline-size:44rem;color:var(--c-muted);margin-block-start:.5rem}
+.col-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding-block:.75rem;margin-block-end:1rem;border-block:1px solid var(--c-border)}
+.col-sort{display:flex;align-items:center;gap:.6rem}
+.col-sort label{font-weight:600;font-size:.9rem;white-space:nowrap}
+.col-sort select{inline-size:auto;min-inline-size:11rem;padding-block:.5rem}
+.col.is-js .col-go{display:none}
+.col-check{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;min-block-size:2.75rem}
+.col-check input{inline-size:1.15rem;min-block-size:0;block-size:1.15rem;padding:0;accent-color:var(--c-primary)}
+.col-count{margin-inline-start:auto;font-size:.9rem}
+.col-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1rem;padding:0}
+.col-chip{display:inline-flex;align-items:center;gap:.5rem;min-block-size:2.25rem;padding:.2rem .85rem;border:1px solid var(--c-border);border-radius:999px;background:var(--c-surface);color:var(--c-text);text-decoration:none;font-size:.9rem}
+.col-chip:hover{border-color:var(--c-text)}
+@media(max-width:599px){.grid.products.cc-m1{grid-template-columns:1fr}.col-count{margin-inline-start:0;inline-size:100%}}
+.col.is-hide-out .cc.is-out{display:none}
+.col-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-block-start:calc(2rem*var(--space-scale))}
+.col-pager[hidden]{display:none}
+.col .empty .btn-row{justify-content:center;margin-block-start:1rem}

@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "blog-main",
+      "type": "blog-index"
+    },
+    {
+      "id": "blog-newsletter",
+      "type": "custom",
+      "settings": {
+        "width": "narrow",
+        "padding": "medium",
+        "bg": "surface",
+        "align": "center"
+      },
+      "blocks": [
+        {
+          "id": "b43",
+          "type": "container",
+          "settings": {
+            "gap": "medium",
+            "align": "stretch",
+            "text_align": "center"
+          },
+          "blocks": [
+            {
+              "id": "b44",
+              "type": "heading",
+              "settings": {
+                "text": "Stay in touch",
+                "level": "h2"
+              }
+            },
+            {
+              "id": "b45",
+              "type": "text",
+              "settings": {
+                "content": "<p>Get news about our products by email.</p>",
+                "muted": true
+              }
+            },
+            {
+              "id": "b46",
+              "type": "form_newsletter",
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

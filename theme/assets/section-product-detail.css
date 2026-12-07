@@ -1,0 +1,114 @@
+/* Orisell starter: product page (sections/product-detail.html; behaviour in section-product-detail.js).
+   Mobile first: one column, swipeable gallery, sticky buy bar. From 900px the gallery and buy box sit side by side.
+   Customise: colours, radius and spacing come from the theme tokens (--c-*, --radius, --btn-radius, --space-scale);
+   the picture shape is the "Picture shape" setting (pd-r-square / pd-r-portrait / pd-r-contain).
+   Logical properties only (right-to-left safe). Elements marked .js-only appear once the script has run. */
+.pd{display:grid;gap:calc(1.5rem*var(--space-scale))}
+@media(min-width:900px){.pd{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(3.5rem*var(--space-scale));align-items:start}.pd.gal-thumbnails .pd-media{position:sticky;inset-block-start:1.5rem}}
+.pd:not(.is-js) .js-only,.pd.is-js .no-js-only,.is-hidden{display:none}
+
+/* gallery: a scroll-snap strip (works by swipe without JavaScript) */
+.pd-media{min-inline-size:0}
+.pd-stage{position:relative}
+.pd-slides{display:flex;list-style:none;margin:0;padding:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--radius);overscroll-behavior-x:contain}
+.pd-slides::-webkit-scrollbar{display:none}
+.pd-slide{flex:0 0 100%;position:relative;scroll-snap-align:start;background:var(--c-border);min-inline-size:0}
+.pd-slide img{display:block;inline-size:100%;block-size:auto;aspect-ratio:1;object-fit:cover}
+.pd-r-portrait .pd-slide img{aspect-ratio:4/5}
+.pd-r-contain .pd-slide{background:var(--c-surface)}.pd-r-contain .pd-slide img{object-fit:contain}
+.pd-empty{aspect-ratio:1;border-radius:var(--radius);background:var(--c-border)}
+.pd-zoom{position:absolute;inset:0;z-index:1;inline-size:100%;border:0;padding:0;background:none;cursor:zoom-in;border-radius:var(--radius)}
+.pd-zoom:focus-visible{outline-offset:-4px}
+.pd-badge[hidden]{display:none}
+.pd-badge{position:absolute;inset-block-start:.75rem;inset-inline-start:.75rem;z-index:2;background:var(--c-sale);color:var(--c-bg);font-size:.8rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;pointer-events:none}
+.pd-nav{position:absolute;inset-block-start:50%;translate:0 -50%;z-index:2;inline-size:2.75rem;block-size:2.75rem;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);box-shadow:var(--shadow);cursor:pointer}
+.pd-nav.is-prev{inset-inline-start:.5rem}.pd-nav.is-next{inset-inline-end:.5rem}.pd-nav:disabled{opacity:.35;cursor:default}
+[dir=rtl] .pd-nav svg,[dir=rtl] .pd-lb-btn svg{transform:scaleX(-1)}
+.pd-thumbs{display:flex;gap:.5rem;list-style:none;margin:.75rem 0 0;padding:.25rem;overflow-x:auto}
+.pd-thumb{display:block;inline-size:4.25rem;block-size:4.25rem;padding:0;overflow:hidden;cursor:pointer;background:var(--c-border);border:2px solid transparent;border-radius:calc(var(--radius)*.7)}
+.pd-thumb img{inline-size:100%;block-size:100%;object-fit:cover}
+.pd-thumb[aria-current=true]{border-color:var(--c-text)}
+@media(min-width:900px){
+.gal-stacked .pd-slides{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;overflow:visible;border-radius:0}
+.gal-stacked .pd-slide:first-child{grid-column:1/-1}.gal-stacked .pd-slide{border-radius:var(--radius);overflow:hidden}
+.gal-stacked .pd-nav{display:none}}
+
+/* buy box */
+.pd-info{min-inline-size:0}
+.pd-info>*+*{margin-block-start:1rem}
+.pd-title{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+.pd-rating{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--c-muted)}
+.pd-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .5rem;margin:0}.pd-price .price{font-size:1.6rem}.pd-price .price-compare{font-size:1.1rem}
+.pd-stock{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;color:var(--c-muted)}
+.pd-dot{inline-size:.6rem;block-size:.6rem;border-radius:50%;background:currentColor;flex:none}
+.pd-stock.is-low,.pd-stock.is-out{color:var(--c-sale)}
+.pd-opt{border:0;padding:0;margin:0 0 1rem;min-inline-size:0}
+.pd-opt legend{font-weight:600;font-size:.9rem;padding:0;margin-block-end:.45rem}
+.pd-vals{display:flex;flex-wrap:wrap;gap:.5rem}
+.pd-pill{position:relative;cursor:pointer}
+.pd-pill input,.pd-stars input{position:absolute;inset:0;inline-size:100%;block-size:100%;min-block-size:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.pd-pill-t,.pd-stars span{display:block;min-inline-size:2.75rem;min-block-size:2.75rem;padding:.6rem 1rem;line-height:1.3;text-align:center;background:var(--c-surface);border:1.5px solid var(--c-border);border-radius:var(--btn-radius)}
+.pd-pill input:checked+.pd-pill-t,.pd-stars input:checked+span{border-color:var(--c-text);box-shadow:inset 0 0 0 1px var(--c-text)}
+.pd-pill input:focus-visible+*,.pd-stars input:focus-visible+span{outline:3px solid var(--c-primary);outline-offset:2px}
+.pd-pill.is-na .pd-pill-t{color:var(--c-muted);text-decoration:line-through}
+.pd-pill.is-swatch .pd-sw{display:block;inline-size:2.25rem;block-size:2.25rem;border-radius:50%;background:var(--sw);border:1px solid var(--c-border);box-shadow:inset 0 0 0 2px var(--c-surface)}
+.pd-pill.is-swatch{padding:.25rem}
+.pd-pill.is-swatch input:checked+.pd-sw{outline:2px solid var(--c-text);outline-offset:2px}
+.pd-pill.is-swatch input:focus-visible+.pd-sw{outline:3px solid var(--c-primary);outline-offset:2px}
+.pd-pill.is-swatch.is-na .pd-sw{opacity:.4}
+.pd-buy{display:grid;gap:.9rem}
+.pd-qty{inline-size:max-content}
+.pd-qty-box{display:flex;inline-size:9.5rem;background:var(--c-surface);border:1.5px solid var(--c-border);border-radius:var(--btn-radius);overflow:hidden}
+.pd-qty-box input{border:0;border-radius:0;text-align:center;padding-inline:0;-moz-appearance:textfield;appearance:textfield;min-inline-size:0}
+.pd-qty-box input::-webkit-inner-spin-button{appearance:none}
+.pd-qty-box input:focus-visible{outline-offset:-3px}
+.pd-qty-btn{flex:none;display:grid;place-items:center;inline-size:2.75rem;border:0;background:none;color:inherit;cursor:pointer}
+.pd-actions{display:grid;gap:.6rem}
+.pd-actions .btn{inline-size:100%;min-block-size:3.25rem;font-size:1.05rem}
+.pd-actions .btn[disabled]{opacity:.55;cursor:not-allowed}
+.pd-link,.pd-ico{display:inline-flex;align-items:center;gap:.5rem;font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:.4rem 0}
+.pd-link:hover span{text-decoration:underline}
+.pd-ico{inline-size:2.5rem;block-size:2.5rem;justify-content:center;padding:0;border:1px solid var(--c-border);border-radius:50%;text-decoration:none}
+.pd-ico:hover{background:var(--c-surface)}
+.pd-share{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.pd-share-t{font-weight:600;font-size:.9rem;margin-inline-end:.25rem}
+.pd-sku{font-size:.85rem}
+.pd-acc,.pd-review{border-block:1px solid var(--c-border)}
+.pd-acc summary,.pd-review summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:1rem 0;font-weight:600}
+.pd-acc summary::-webkit-details-marker,.pd-review summary::-webkit-details-marker{display:none}
+.pd-acc summary::after,.pd-review summary::after{content:"+";font-size:1.4rem;line-height:1}
+.pd-acc[open] summary::after,.pd-review[open] summary::after{content:"\2212"}
+.pd-acc .pd-desc{padding-block-end:1rem}
+.pd-review .form{padding-block-end:1.25rem}
+.pd-stars{display:flex;flex-wrap:wrap;gap:.4rem;border:0;padding:0;margin:0}
+.pd-stars legend{inline-size:100%;font-weight:600;font-size:.9rem;padding:0;margin-block-end:.3rem}
+.pd-stars label{position:relative;cursor:pointer}
+.pd-related{margin-block-start:calc(3.5rem*var(--space-scale))}
+.pd-review-signin{padding-block-end:1.25rem;margin:0}
+.pd-reviews{margin-block-start:calc(3.5rem*var(--space-scale))}
+.pd-review-list{list-style:none;padding:0;margin:0}
+.pd-review-item{border-block-start:1px solid var(--c-border);padding-block:1.25rem}
+.pd-review-item h3{font-size:1rem;margin:.25rem 0}
+.pd-review-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .35rem}
+.pd-review-body{white-space:pre-line;overflow-wrap:anywhere;margin:0}
+.pd-review-reply{border-inline-start:3px solid var(--c-border);padding-inline-start:1rem;margin-block-start:.75rem}
+
+/* sticky add to cart bar (phones only) */
+.pd-bar{display:none;position:fixed;inset-inline:0;inset-block-end:0;z-index:40;background:var(--c-surface);border-block-start:1px solid var(--c-border);box-shadow:0 -6px 20px rgba(0,0,0,.14);padding-block:.6rem calc(.6rem + env(safe-area-inset-bottom,0px));translate:0 110%;visibility:hidden;transition:translate .25s,visibility .25s}
+.pd-bar.is-ready{display:block}.pd-bar.is-on{translate:0 0;visibility:visible}
+.pd-bar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.pd-bar-t{display:grid;min-inline-size:0}.pd-bar-t strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-bar .btn[disabled]{opacity:.55}
+@media(min-width:900px){.pd-bar{display:none!important}}
+
+/* full screen viewer (native dialog: Esc closes, focus is trapped and restored by the browser) */
+.pd-lb{border:0;padding:0;margin:0;inline-size:100vw;max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;background:rgba(0,0,0,.94);color:#fff;overflow:hidden}
+.pd-lb::backdrop{background:rgba(0,0,0,.94)}
+.pd-lb-img{inline-size:100%;block-size:100%;object-fit:contain;cursor:zoom-in;transition:transform .2s;transform-origin:var(--ox,50%) var(--oy,50%)}
+.pd-lb.is-zoom .pd-lb-img{transform:scale(2.4);cursor:zoom-out}
+.pd-lb-btn{position:absolute;inline-size:2.75rem;block-size:2.75rem;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.pd-lb-btn.is-close{inset-block-start:1rem;inset-inline-end:1rem}
+.pd-lb-btn.is-prev,.pd-lb-btn.is-next{inset-block-start:50%;translate:0 -50%}.pd-lb-btn.is-prev{inset-inline-start:1rem}.pd-lb-btn.is-next{inset-inline-end:1rem}
+.pd-lb-count{position:absolute;inset-block-end:1rem;inset-inline:0;text-align:center;font-size:.9rem;pointer-events:none}
+.pd-lb :focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:no-preference){.pd-slides{scroll-behavior:smooth}}

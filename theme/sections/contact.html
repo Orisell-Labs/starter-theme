@@ -1,0 +1,47 @@
+{! schema !}
+{
+  "name": "Contact form",
+  "category": "forms",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Get in touch" },
+    { "id": "text", "type": "text", "label": "Text", "default": "Questions about an order or a product? Send us a message." },
+    { "id": "details", "type": "richtext", "label": "Details beside the form", "info": "Your opening hours or reply times, if you want to show them.", "default": "" },
+    { "id": "email_icon", "type": "icon", "label": "Email icon", "default": "mail" },
+    { "id": "email_text", "type": "text", "label": "Email address to show", "default": "" },
+    { "id": "phone_icon", "type": "icon", "label": "Phone icon", "default": "phone" },
+    { "id": "phone_text", "type": "text", "label": "Phone number to show", "default": "" },
+    { "id": "address_icon", "type": "icon", "label": "Address icon", "default": "map-pin" },
+    { "id": "address_text", "type": "text", "label": "Address to show", "default": "" },
+    { "id": "show_phone", "type": "checkbox", "label": "Ask for a phone number", "default": true },
+    { "id": "show_subject", "type": "checkbox", "label": "Ask for a subject", "default": false },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Send message" },
+    { "id": "success_heading", "type": "text", "label": "After sending: heading", "default": "Message sent" },
+    { "id": "success_text", "type": "text", "label": "After sending: text", "default": "Thank you, your message has been sent." },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Contact form" }, { "name": "Contact without phone", "settings": { "show_phone": false } } ],
+  "assets": ["section-forms.css", "section-page.css"]
+}
+{! endschema !}
+{! # Contact page (forms.contact: name email phone subject message). The platform adds a signed form token and an off-screen honeypot through csrf_field. After a good post the page reloads with forms.contact.success; after a bad one with forms.contact.errors and values to refill. !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container contact">
+    <div class="pg-contact-info">
+      {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text is_title=true !}
+      {! if section.settings.email_text or section.settings.phone_text or section.settings.address_text !}
+        <ul class="pg-info" role="list">
+          {! if section.settings.email_text !}<li><span aria-hidden="true">{! section.settings.email_icon | icon(20) !}</span><a href="mailto:{! section.settings.email_text | url_encode !}">{! section.settings.email_text !}</a></li>{! end !}
+          {! if section.settings.phone_text !}<li><span aria-hidden="true">{! section.settings.phone_icon | icon(20) !}</span><a href="tel:{! section.settings.phone_text | replace(" ", "") | url_encode !}">{! section.settings.phone_text !}</a></li>{! end !}
+          {! if section.settings.address_text !}<li><span aria-hidden="true">{! section.settings.address_icon | icon(20) !}</span><span>{! section.settings.address_text !}</span></li>{! end !}
+        </ul>
+      {! end !}
+      <div class="prose">{! section.settings.details | richtext !}</div>
+      <div class="tree-extra">{! blocks !}</div>
+    </div>
+    {! render "contact-form" form=forms.contact uid=section.id show_phone=section.settings.show_phone show_subject=section.settings.show_subject button_label=section.settings.button_label success_heading=section.settings.success_heading success_text=section.settings.success_text !}
+  </div>
+</section>

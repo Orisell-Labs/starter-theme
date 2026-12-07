@@ -1,0 +1,29 @@
+{! # catalog-card: one product card for every catalogue grid (collection, featured, search, wishlist, related, product block). Styles: assets/section-collection-card.css (each section that draws cards lists it in its schema "assets").
+   Arguments: item (a product object), sold_out_label, sizes (img sizes attr), show_vendor, show_rating, hover (second image on hover), no_price (true hides the price), quick_add (small add button for single-variant products), quick_label (its text).
+   Keep this file free of literal text: every word comes from an argument or the t filter. !}
+{! assign cc_pct = 0 !}
+{! if item.compare_at_price and item.compare_at_price > (item.price ?? 0) !}{! assign cc_pct = ((item.compare_at_price - item.price) * 100 / item.compare_at_price) | round !}{! end !}
+{! assign cc_m1 = (item.media | first) ?? item.image !}
+{! assign cc_one = item.variants | first !}
+<article class="cc product-card{! if not item.available !} is-out{! end !}">
+  <a class="cc-link" href="{! item | product_url !}">
+    <span class="cc-media">
+      {! if cc_m1 !}<img class="cc-img" src="{! cc_m1 | image_url(640, "webp") !}" srcset="{! cc_m1 | img_srcset("webp", 320, 480, 640, 960) !}" sizes="{! sizes | default("(min-width: 900px) 25vw, 50vw") !}" alt="" loading="lazy" decoding="async"{! if (cc_m1.width ?? 0) > 0 !} width="{! cc_m1.width !}" height="{! cc_m1.height !}"{! end !}>{! end !}
+      {! if hover and (item.media.size ?? 0) > 1 !}{! assign cc_m2 = item.media[1] !}<img class="cc-img cc-img2" src="{! cc_m2 | image_url(640, "webp") !}" alt="" loading="lazy" decoding="async">{! end !}
+      {! if not item.available !}<span class="cc-badge">{! sold_out_label | default(("catalog.sold_out" | t)) !}</span>{! elif cc_pct > 0 !}<span class="cc-badge is-sale">{! "catalog.save" | t("n", cc_pct) !}</span>{! end !}
+    </span>
+    {! if show_vendor and item.vendor !}<span class="cc-vendor">{! item.vendor !}</span>{! end !}
+    <h3 class="cc-title">{! item.title !}</h3>
+  </a>
+  {! if show_rating and (item.rating_count ?? 0) > 0 !}<p class="cc-rating"><span class="cc-stars" style="--r:{! item.rating !}" role="img" aria-label="{! "catalog.rated" | t("value", (item.rating | round(1))) !}">★★★★★</span><span class="cc-count">({! item.rating_count !})</span></p>{! end !}
+  {! if not no_price !}<p class="cc-price">
+    {! if (item.price_min ?? 0) < (item.price_max ?? 0) !}<span class="cc-from">{! "catalog.from" | t !}</span> <span class="price">{! item.price_min | money !}</span>{! else !}{! render "price" amount=item.price compare=item.compare_at_price !}{! end !}
+  </p>{! end !}
+  {! if quick_add and item.available and cc_one and (item.variants.size ?? 0) == 1 !}
+  <form class="cc-quick" action="{! forms.add_to_cart.action !}" method="post">
+    {! forms.add_to_cart.csrf_field !}
+    <input type="hidden" name="variant_id" value="{! cc_one.id !}">
+    <button class="btn btn-outline" type="submit" name="stay" value="1">{! quick_label | default(("catalog.add" | t)) !}<span class="visually-hidden"> {! item.title !}</span></button>
+  </form>
+  {! end !}
+</article>

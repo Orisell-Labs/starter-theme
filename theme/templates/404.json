@@ -1,0 +1,25 @@
+{
+  "sections": [
+    {
+      "id": "notfound-main",
+      "type": "page-message",
+      "settings": {
+        "eyebrow": "404",
+        "heading": "Page not found",
+        "icon": "search",
+        "show_search": true,
+        "show_collections": true,
+        "padding": "large"
+      }
+    },
+    {
+      "id": "notfound-products",
+      "type": "featured-products",
+      "settings": {
+        "heading": "Browse our products",
+        "limit": 4,
+        "button_label": ""
+      }
+    }
+  ]
+}

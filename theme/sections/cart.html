@@ -1,0 +1,173 @@
+{! schema !}
+{
+  "name": "Cart",
+  "category": "commerce",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["cart", "products"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Your cart" },
+    { "id": "continue_label", "type": "text", "label": "Continue shopping link", "default": "Continue shopping" },
+    { "id": "summary_heading", "type": "text", "label": "Summary heading", "default": "Order summary" },
+    { "id": "show_discount_code", "type": "checkbox", "label": "Show the discount code box", "default": true },
+    { "id": "show_incentives", "type": "checkbox", "label": "Show free shipping and reward progress", "info": "Progress bars come from the rules set in the admin (for example free shipping above an amount).", "default": true },
+    { "id": "note", "type": "text", "label": "Note under the total", "default": "Taxes and delivery are calculated at checkout." },
+    { "id": "checkout_label", "type": "text", "label": "Checkout button", "default": "Checkout" },
+    { "id": "checkout_url", "type": "url", "label": "Checkout link", "info": "Leave empty to use the store's checkout page." },
+    { "id": "sticky_summary", "type": "checkbox", "label": "Keep the summary in view while scrolling (desktop)", "default": true },
+    { "id": "show_trust", "type": "checkbox", "label": "Show trust badges", "default": true },
+    { "id": "trust_icon_1", "type": "icon", "label": "Badge 1 icon", "default": "lock" },
+    { "id": "trust_text_1", "type": "text", "label": "Badge 1 text", "default": "Secure checkout" },
+    { "id": "trust_icon_2", "type": "icon", "label": "Badge 2 icon", "default": "truck" },
+    { "id": "trust_text_2", "type": "text", "label": "Badge 2 text", "info": "For example your delivery promise. Hidden while empty.", "default": "" },
+    { "id": "trust_icon_3", "type": "icon", "label": "Badge 3 icon", "default": "rotate-ccw" },
+    { "id": "trust_text_3", "type": "text", "label": "Badge 3 text", "info": "For example your returns promise. Hidden while empty.", "default": "" },
+    { "id": "empty_heading", "type": "text", "label": "Empty cart heading", "default": "Your cart is empty" },
+    { "id": "empty_text", "type": "text", "label": "Empty cart text", "default": "Looks like you have not added anything yet." },
+    { "id": "empty_button", "type": "text", "label": "Empty cart button", "default": "Start shopping" },
+    { "id": "show_recommendations", "type": "checkbox", "label": "Suggest products", "default": true },
+    { "id": "recommendations_heading", "type": "text", "label": "Suggestions heading", "default": "You may also like" },
+    { "id": "recommendations_count", "type": "range", "label": "How many suggestions", "default": 4, "min": 2, "max": 8 },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Cart page" }, { "name": "Cart without suggestions", "settings": { "show_recommendations": false, "show_trust": false } } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-cart.css", "section-cart.js"]
+}
+{! endschema !}
+{! # Cart page. One <form> posts to forms.update_cart: quantities as updates[<line id>], a remove button (remove=<line id>), a discount code (code / remove_code). The FIRST submit button in the form is a visually hidden "update", so pressing Enter in a quantity box updates the cart instead of removing the first line. section-cart.js adds the +/- buttons and saves quantity changes by itself; without JavaScript the visible Update button does the same job. Data: cart.lines[] (unit_price, line_price, discount, image, url, message), cart.codes[], cart.incentives[] (kind gift | free_delivery | bogo; bogo counts items, not money), cart.discounts[] (title, amount), totals in minor units. !}
+{! assign checkout_href = section.settings.checkout_url ?? (base_url + "/checkout") !}
+{! capture shop_href !}{! render "href" target="collection" !}{! end !}
+<section class="section pad-{! section.settings.padding !} cart">
+  <div class="container">
+    <header class="section-head cart-head">
+      <h1>{! section.settings.heading !}</h1>
+      {! if cart.lines.size ?? 0 !}<p class="cart-count">{! "pages.cart.items" | t("count", cart.item_count ?? cart.lines.size) !}</p>{! end !}
+    </header>
+    {! if cart.lines.size ?? 0 !}
+      {! render "form-messages" form=forms.update_cart !}
+      {! for w in cart.warnings | limit(10) !}{! if not w.line_id !}<div class="alert alert-error" role="alert"><p>{! w.message !}</p></div>{! end !}{! end !}
+      <form class="cart-form" id="cart-form" action="{! forms.update_cart.action !}" method="post" data-cart-form>
+        {! forms.update_cart.csrf_field !}
+        <button class="visually-hidden" type="submit" tabindex="-1" aria-hidden="true"></button>
+        <div class="cart-layout">
+          <div class="cart-main">
+            <ul class="cart-lines" role="list">
+              {! for line in cart.lines | limit(100) !}
+                <li class="cart-line">
+                  <a class="cart-line-media" href="{! line.url | default(shop_href) | safe_url !}" tabindex="-1" aria-hidden="true">
+                    {! if line.image !}<img src="{! line.image | image_url(240, "webp") !}" srcset="{! line.image | img_srcset("webp", 120, 240) !}" sizes="(min-width: 600px) 120px, 88px" alt="" width="120" height="120" loading="lazy">{! end !}
+                  </a>
+                  <div class="cart-line-info">
+                    <h2 class="cart-line-title">{! if line.url !}<a href="{! line.url | safe_url !}">{! line.title !}</a>{! else !}{! line.title !}{! end !}</h2>
+                    {! if line.variant_title and line.variant_title != "Default Title" !}<p class="cart-line-variant muted">{! line.variant_title !}</p>{! end !}
+                    <p class="cart-line-unit muted">{! line.unit_price | money !}</p>
+                    {! if line.message !}<p class="cart-line-msg" role="alert">{! line.message !}</p>
+                    {! elif line.price_changed !}<p class="cart-line-msg">{! "pages.cart.price_changed" | t !}</p>
+                    {! elif not line.available !}<p class="cart-line-msg" role="alert">{! "pages.cart.unavailable" | t !}</p>{! end !}
+                  </div>
+                  <div class="cart-line-qty">
+                    <div class="cart-qty" role="group" aria-label="{! "pages.cart.quantity_for" | t("title", line.title) !}" data-cart-qty>
+                      <button class="cart-qty-btn" type="button" data-step="-1" hidden aria-label="{! "pages.cart.decrease" | t("title", line.title) !}">{! "minus" | icon(16) !}</button>
+                      <input class="cart-qty-input" type="number" name="updates[{! line.id !}]" value="{! line.quantity !}" min="0" max="999" inputmode="numeric" aria-label="{! "pages.cart.quantity_for" | t("title", line.title) !}">
+                      <button class="cart-qty-btn" type="button" data-step="1" hidden aria-label="{! "pages.cart.increase" | t("title", line.title) !}">{! "plus" | icon(16) !}</button>
+                    </div>
+                    <button class="cart-remove" type="submit" name="remove" value="{! line.id !}"><span class="cart-remove-ico" aria-hidden="true">{! "trash-2" | icon(16) !}</span><span class="cart-remove-text">{! "pages.cart.remove" | t !}</span><span class="visually-hidden">: {! line.title !}</span></button>
+                  </div>
+                  <p class="cart-line-total">
+                    {! if line.discount !}<s class="price-compare">{! line.subtotal | money !}</s> <span class="price price-sale">{! line.line_price | money !}</span>{! else !}<span class="price">{! (line.line_price ?? (line.unit_price * line.quantity)) | money !}</span>{! end !}
+                  </p>
+                </li>
+              {! end !}
+            </ul>
+            <div class="cart-actions">
+              <a class="cart-continue" href="{! shop_href !}">{! "arrow-left" | icon(16) !}<span>{! section.settings.continue_label !}</span></a>
+              <button class="btn btn-outline cart-update" type="submit">{! "pages.cart.update" | t !}</button>
+            </div>
+          </div>
+          <aside class="cart-summary{! if section.settings.sticky_summary !} is-sticky{! end !}" aria-labelledby="cart-summary-title">
+            <h2 id="cart-summary-title">{! section.settings.summary_heading !}</h2>
+            {! if section.settings.show_incentives !}
+              {! for inc in cart.incentives | limit(6) !}
+                {! if inc.target !}
+                  {! assign pct = ((inc.current ?? 0) * 100 / inc.target) | floor !}
+                  {! if pct > 100 !}{! assign pct = 100 !}{! end !}
+                  <div class="cart-incentive{! if inc.unlocked !} is-done{! end !}">
+                    <p class="cart-incentive-text">
+                      {! if inc.kind == "bogo" !}
+                        {! if inc.unlocked and inc.remaining > 0 !}<span aria-hidden="true">{! "circle-check" | icon(18) !}</span> {! "pages.cart.bogo_done" | t("title", inc.title) !} · {! "pages.cart.bogo_next" | t("count", inc.remaining, "title", inc.title) !}
+                        {! elif inc.unlocked !}<span aria-hidden="true">{! "circle-check" | icon(18) !}</span> {! "pages.cart.bogo_done" | t("title", inc.title) !}
+                        {! else !}{! "pages.cart.bogo_left" | t("count", inc.remaining, "title", inc.title) !}{! end !}
+                      {! elif inc.unlocked !}<span aria-hidden="true">{! "circle-check" | icon(18) !}</span> {! inc.title !}
+                      {! else !}{! assign remaining = inc.remaining | money !}{! "pages.cart.incentive_left" | t("amount", remaining, "title", inc.title) !}{! end !}
+                    </p>
+                    <progress class="cart-bar" max="100" value="{! pct !}" aria-label="{! inc.title !}">{! pct !}%</progress>
+                  </div>
+                {! end !}
+              {! end !}
+            {! end !}
+            {! if section.settings.show_discount_code !}
+              <div class="cart-code">
+                <label for="cart-code">{! "pages.cart.code_label" | t !}</label>
+                <div class="cart-code-row">
+                  <input id="cart-code" type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                  <button class="btn btn-outline" type="submit">{! "pages.cart.code_apply" | t !}</button>
+                </div>
+                {! if cart.codes.size ?? 0 !}
+                  <ul class="cart-chips" role="list">
+                    {! for c in cart.codes | limit(5) !}
+                      <li class="cart-chip{! unless c.applied !} is-bad{! end !}">
+                        <span aria-hidden="true">{! "tag" | icon(14) !}</span>
+                        <span>{! c.code !}{! unless c.applied !} <span class="visually-hidden">({! "pages.cart.code_not_applied" | t !})</span>{! end !}</span>
+                        <button type="submit" name="remove_code" value="{! c.code !}" aria-label="{! "pages.cart.code_remove" | t("code", c.code) !}">{! "x" | icon(14) !}</button>
+                      </li>
+                    {! end !}
+                  </ul>
+                {! end !}
+              </div>
+            {! end !}
+            <dl class="cart-totals">
+              <div class="cart-row"><dt>{! "pages.cart.subtotal" | t !}</dt><dd>{! cart.subtotal | money !}</dd></div>
+              {! if cart.discounts.size ?? 0 !}
+                {! for d in cart.discounts | limit(10) !}{! if d.amount !}<div class="cart-row cart-row-discount"><dt>{! d.title !}</dt><dd>−{! d.amount | money !}</dd></div>{! end !}{! end !}
+              {! elif cart.discount_total !}<div class="cart-row cart-row-discount"><dt>{! "pages.cart.discount" | t !}</dt><dd>−{! cart.discount_total | money !}</dd></div>{! end !}
+              {! if cart.shipping !}<div class="cart-row"><dt>{! "pages.cart.shipping" | t !}</dt><dd>{! cart.shipping | money !}</dd></div>
+              {! elif cart.shipping_method !}<div class="cart-row"><dt>{! "pages.cart.shipping" | t !}</dt><dd>{! "pages.cart.free" | t !}</dd></div>{! end !}
+              {! if cart.tax_total !}<div class="cart-row"><dt>{! "pages.cart.tax" | t !}</dt><dd>{! cart.tax_total | money !}</dd></div>{! end !}
+              {! assign grand = cart.total ?? cart.subtotal !}
+              {! if not grand !}{! assign grand = cart.subtotal !}{! end !}
+              <div class="cart-row cart-row-total"><dt>{! "pages.cart.total" | t !}</dt><dd>{! grand | money !}</dd></div>
+            </dl>
+            {! if section.settings.note !}<p class="cart-note muted">{! section.settings.note !}</p>{! end !}
+            <a class="btn btn-solid cart-checkout" href="{! checkout_href | safe_url !}"><span class="btn-icon" aria-hidden="true">{! "lock" | icon(18) !}</span><span>{! section.settings.checkout_label !}</span></a>
+            {! if section.settings.show_trust !}
+              <ul class="cart-trust" role="list">
+                {! if section.settings.trust_text_1 !}<li><span aria-hidden="true">{! section.settings.trust_icon_1 | icon(18) !}</span><span>{! section.settings.trust_text_1 !}</span></li>{! end !}
+                {! if section.settings.trust_text_2 !}<li><span aria-hidden="true">{! section.settings.trust_icon_2 | icon(18) !}</span><span>{! section.settings.trust_text_2 !}</span></li>{! end !}
+                {! if section.settings.trust_text_3 !}<li><span aria-hidden="true">{! section.settings.trust_icon_3 | icon(18) !}</span><span>{! section.settings.trust_text_3 !}</span></li>{! end !}
+              </ul>
+            {! end !}
+          </aside>
+        </div>
+        <div class="visually-hidden" role="status" aria-live="polite" data-cart-status></div>
+      </form>
+    {! else !}
+      <div class="cart-empty">
+        <span class="cart-empty-ico" aria-hidden="true">{! "shopping-bag" | icon(48) !}</span>
+        <h2>{! section.settings.empty_heading !}</h2>
+        <p class="muted">{! section.settings.empty_text !}</p>
+        <p>{! render "button" label=section.settings.empty_button url=shop_href !}</p>
+      </div>
+    {! end !}
+    {! if section.settings.show_recommendations and products.size ?? 0 !}
+      <div class="cart-suggest">
+        <h2>{! section.settings.recommendations_heading !}</h2>
+        <div class="grid products cols-4">
+          {! capture sold_out !}{! "pages.cart.sold_out" | t !}{! end !}
+          {! for p in products | limit(section.settings.recommendations_count) !}{! render "product-card" item=p sold_out_label=sold_out !}{! end !}
+        </div>
+      </div>
+    {! end !}
+  </div>
+  <div class="container tree-extra">{! blocks !}</div>
+</section>

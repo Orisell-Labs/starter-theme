@@ -1,0 +1,45 @@
+{! schema !}
+{
+  "name": "Countdown",
+  "category": "marketing",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Counting down" },
+    { "id": "text", "type": "text", "label": "Text", "default": "" },
+    { "id": "ends_at", "type": "text", "label": "End date and time", "info": "Format: 2026-12-31T23:59:00. Without a time zone the time is read as UTC; add an offset such as +05:00 or -04:00 for an exact moment that is the same for every visitor.", "default": "2026-12-31T23:59:00" },
+    { "id": "days_label", "type": "text", "label": "Days label", "default": "Days" },
+    { "id": "hours_label", "type": "text", "label": "Hours label", "default": "Hours" },
+    { "id": "minutes_label", "type": "text", "label": "Minutes label", "default": "Minutes" },
+    { "id": "seconds_label", "type": "text", "label": "Seconds label", "default": "Seconds" },
+    { "id": "ends_prefix", "type": "text", "label": "Text before the date", "default": "Ends on" },
+    { "id": "expired_text", "type": "text", "label": "Text after it ended", "default": "This offer has ended." },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Shop now" },
+    { "id": "button_page", "type": "select", "label": "Button goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "button_url", "type": "url", "label": "Button custom link" },
+    { "id": "bg", "type": "select", "label": "Background", "default": "primary", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Sale countdown" }, { "name": "Light countdown", "settings": { "bg": "surface" } } ],
+  "assets": ["section-countdown.css", "section-countdown.js"]
+}
+{! endschema !}
+{! capture url1 !}{! render "href" target=section.settings.button_page url=section.settings.button_url !}{! end !}
+{! # Countdown (legacy typed section; new pages use the Countdown preset of the Custom section or the Countdown block). Settings: heading block, the end
+   date-time (with time zone offset), unit labels, text before the date, text shown after it ends, an optional button, background, spacing.
+   The end date is printed in words (store time zone) so it is readable without JavaScript or by screen readers; assets/section-countdown.js
+   animates the four numbers and swaps in the "ended" message. Style: assets/section-countdown.css. !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !} text-center countdown" data-countdown data-end="{! section.settings.ends_at | date("%Y-%m-%dT%H:%M:%S%z") !}" data-expired="{! section.settings.expired_text !}">
+  <div class="container-narrow">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}
+    <p class="countdown-date">{! section.settings.ends_prefix !} <time datetime="{! section.settings.ends_at !}">{! section.settings.ends_at | date("long") !}</time></p>
+    <dl class="countdown-grid" aria-hidden="true" data-countdown-grid>
+      <div><dt>{! section.settings.days_label !}</dt><dd data-unit="d">--</dd></div>
+      <div><dt>{! section.settings.hours_label !}</dt><dd data-unit="h">--</dd></div>
+      <div><dt>{! section.settings.minutes_label !}</dt><dd data-unit="m">--</dd></div>
+      <div><dt>{! section.settings.seconds_label !}</dt><dd data-unit="s">--</dd></div>
+    </dl>
+    <p class="countdown-expired" data-countdown-expired role="status" hidden>{! section.settings.expired_text !}</p>
+    {! if section.settings.button_label !}<div class="btn-row">{! render "button" label=section.settings.button_label url=url1 !}</div>{! end !}
+  </div>
+</section>

@@ -1,0 +1,60 @@
+{! schema !}
+{
+  "name": "Slideshow",
+  "icon": "gallery-horizontal",
+  "category": "media",
+  "settings": [
+    { "id": "aria_label", "type": "text", "label": "Accessible name", "info": "Read aloud by screen readers when they reach the slideshow, for example Featured offers.", "default": "Featured slides" },
+    { "id": "autoplay", "type": "range", "label": "Change slide every (seconds)", "info": "0 keeps the slides still until the visitor moves them. Autoplay pauses on hover and focus, when scrolled out of view, and never runs for visitors who prefer less motion.", "default": 0, "min": 0, "max": 12 },
+    { "id": "per_view", "type": "select", "label": "Slides visible at once", "info": "Banners use 1. Quotes, cards or images can show 2 or 3 on wide screens.", "default": "1", "options": ["1", "2", "3"] },
+    { "id": "gap", "type": "select", "label": "Space between slides", "default": "none", "options": ["none", "small", "medium", "large"] },
+    { "id": "controls", "type": "select", "label": "Controls", "default": "arrows_dots", "options": ["arrows_dots", "arrows", "dots", "none"] },
+    { "id": "controls_position", "type": "select", "label": "Controls position", "info": "Over the slides is for banners; below suits cards and quotes.", "default": "over", "options": ["over", "below"] }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Hero slideshow", "settings": { "autoplay": 7 }, "blocks": [
+      { "type": "banner", "settings": { "bg": "primary", "height": "large", "priority": true }, "blocks": [
+        { "type": "heading", "settings": { "text": "Welcome to our store", "level": "h1", "size": "xlarge" } },
+        { "type": "text", "settings": { "content": "<p>Browse our products and collections.</p>", "size": "large" } },
+        { "type": "buttons", "settings": { "label1": "Shop now", "page1": "collection", "icon1": "arrow-right", "label2": "Browse collections", "page2": "collections" } }
+      ] },
+      { "type": "banner", "settings": { "bg": "dark", "height": "large" }, "blocks": [
+        { "type": "heading", "settings": { "text": "Explore our collections", "level": "h2", "size": "xlarge" } },
+        { "type": "button", "settings": { "label": "Browse collections", "page": "collections", "icon": "arrow-right", "icon_position": "end" } }
+      ] }
+    ] },
+    { "name": "Quote slider", "settings": { "controls_position": "below", "gap": "medium" }, "blocks": [
+      { "type": "quote", "settings": { "style": "large", "align": "center" } },
+      { "type": "quote", "settings": { "style": "large", "align": "center" } },
+      { "type": "quote", "settings": { "style": "large", "align": "center" } }
+    ] },
+    { "name": "Card carousel", "settings": { "per_view": "3", "controls_position": "below", "controls": "arrows", "gap": "medium" }, "blocks": [
+      { "type": "quote", "settings": { "style": "card" } },
+      { "type": "quote", "settings": { "style": "card" } },
+      { "type": "quote", "settings": { "style": "card" } },
+      { "type": "quote", "settings": { "style": "card" } }
+    ] }
+  ],
+  "assets": ["blocks.css", "section-hero.css", "section-hero.js"]
+}
+{! endschema !}
+{! # Slideshow: a carousel whose slides are the blocks inside it (banners for a hero, quotes for a testimonial slider, images, cards ...).
+   Settings: autoplay (seconds, 0 = still), per_view (1-3 slides visible), gap, controls (arrows / dots / both / none) and
+   controls_position (over the slides or below). The slides are a native scroll-snap strip, so swiping and keyboard scrolling work
+   even without JavaScript; assets/section-hero.js adds the buttons, dots, autoplay, pause button and slide labels (the texts come
+   from the data-l-* attributes below, translated with the `t` filter). Style: assets/section-hero.css (.ss-*). !}
+{! assign more = block.blocks.size > 1 !}
+<div class="blk ss ss-per-{! block.settings.per_view !} ss-gap-{! block.settings.gap !} ss-pos-{! block.settings.controls_position !}" data-ss data-autoplay="{! block.settings.autoplay !}" data-per="{! block.settings.per_view !}" role="region" aria-roledescription="carousel" aria-label="{! block.settings.aria_label !}" data-l-slide="{! "marketing.slideshow.slide" | t("n", "{n}", "total", "{total}") !}" data-l-dot="{! "marketing.slideshow.goto" | t("n", "{n}", "total", "{total}") !}">
+  <div class="ss-track" data-ss-track tabindex="0">{! blocks !}</div>
+  {! if more and block.settings.controls != "none" !}
+  <div class="ss-bar">
+    {! if block.settings.controls == "arrows_dots" or block.settings.controls == "arrows" !}<button type="button" class="ss-btn ss-prev" data-ss-prev aria-label="{! "marketing.slideshow.prev" | t !}">{! "chevron-left" | icon(22) !}</button>{! end !}
+    {! if block.settings.controls == "arrows_dots" or block.settings.controls == "dots" !}<div class="ss-dots" data-ss-dots></div>{! end !}
+    {! if block.settings.autoplay > 0 !}<button type="button" class="ss-btn ss-pause" data-ss-pause hidden aria-label="{! "marketing.slideshow.pause" | t !}" data-l-pause="{! "marketing.slideshow.pause" | t !}" data-l-play="{! "marketing.slideshow.play" | t !}"><span class="ss-ic-pause" aria-hidden="true"></span><span class="ss-ic-play" aria-hidden="true">{! "play" | icon(16) !}</span></button>{! end !}
+    {! if block.settings.controls == "arrows_dots" or block.settings.controls == "arrows" !}<button type="button" class="ss-btn ss-next" data-ss-next aria-label="{! "marketing.slideshow.next" | t !}">{! "chevron-right" | icon(22) !}</button>{! end !}
+  </div>
+  {! end !}
+  {! if editing and block.blocks.size == 0 !}<p class="blk-c-empty">{! "marketing.builder.add_slides" | t !}</p>{! end !}
+</div>

@@ -1,0 +1,9 @@
+{! # FOOTER LINK COLUMN: a heading plus a list of links from a store menu. Args: items (menu.items; at most 12 shown), heading (column title, also the landmark's accessible name), id (unique, required). Draws nothing without items. !}
+{! if items and items.size > 0 !}
+<nav class="ft-col" aria-labelledby="{! id !}">
+  <h2 class="ft-h" id="{! id !}">{! heading !}</h2>
+  <ul>
+    {! for item in items | limit(12) !}<li><a href="{! item.href | safe_url !}"{! if item.new_tab !} target="_blank" rel="noopener"{! end !}>{! item.title ?? item.label !}</a></li>{! end !}
+  </ul>
+</nav>
+{! end !}

@@ -1,0 +1,60 @@
+{! schema !}
+{
+  "name": "FAQ",
+  "category": "content",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Frequently asked questions" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "first_open", "type": "checkbox", "label": "Open the first question", "default": false },
+    { "id": "exclusive", "type": "checkbox", "label": "Only one answer open at a time", "info": "Opening a question closes the others (supported by current browsers; older ones keep several open).", "default": false },
+    { "id": "layout", "type": "select", "label": "Layout", "info": "Split puts the heading beside the questions on wide screens.", "default": "stacked", "options": ["stacked", "split"] },
+    { "id": "style", "type": "select", "label": "Question style", "default": "line", "options": ["line", "card"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Question",
+      "settings": [
+        { "id": "question", "type": "text", "label": "Question", "default": "What is your question?" },
+        { "id": "answer", "type": "richtext", "label": "Answer", "info": "The question is shown on the store only once it has an answer.", "default": "" }
+      ]
+    }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "presets": [
+    { "name": "Store FAQ", "blocks": [
+      { "type": "item", "settings": { "question": "How long does delivery take?" } },
+      { "type": "item", "settings": { "question": "Can I return an item?" } },
+      { "type": "item", "settings": { "question": "How can I pay?" } }
+    ] }
+  ],
+  "assets": ["section-faq.css"]
+}
+{! endschema !}
+{! # FAQ (legacy typed section; new pages use the FAQ preset of the Custom section built from Accordion blocks). Each Question block is a native
+   details/summary element, so it opens with Enter or Space, needs no JavaScript and is announced correctly by screen readers. Settings: heading
+   block, first_open, exclusive (details name= groups, one open at a time), stacked or split layout, line or card style.
+   Style: assets/section-faq.css (.faq-*). !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="{! if section.settings.layout == "split" !}container faq-split{! else !}container-narrow{! end !}">
+    <div class="faq-head">{! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}</div>
+    <div class="faq faq-{! section.settings.style !}">
+      {! for block in section.blocks !}
+        {! if block.type == "item" !}
+        {! if editing or block.settings.answer !}
+        <details class="faq-item"{! if section.settings.exclusive !} name="faq-{! section.id !}"{! end !}{! if loop.first and section.settings.first_open !} open{! end !}>
+          <summary>{! block.settings.question !}</summary>
+          <div class="prose faq-answer">{! block.settings.answer | richtext !}</div>
+          {! if not block.settings.answer !}<p class="blk-c-empty">{! "marketing.builder.add_answer" | t !}</p>{! end !}
+        </details>
+        {! end !}
+        {! else !}{! render_block block !}{! end !}
+      {! end !}
+    </div>
+  </div>
+</section>

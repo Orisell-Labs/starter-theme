@@ -1,0 +1,35 @@
+{! schema !}
+{
+  "name": "Accordion",
+  "icon": "chevron-down",
+  "category": "text",
+  "settings": [
+    { "id": "title", "type": "text", "label": "Title", "default": "What is your question?" },
+    { "id": "icon", "type": "icon", "label": "Icon", "info": "Optional icon before the title.", "default": "" },
+    { "id": "open", "type": "checkbox", "label": "Open by default", "default": false },
+    { "id": "style", "type": "select", "label": "Style", "default": "line", "options": ["line", "card"] }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Question and answer", "blocks": [
+      { "type": "text", "settings": { "muted": true } }
+    ] },
+    { "name": "Question with icon", "settings": { "icon": "circle-help" }, "blocks": [
+      { "type": "text", "settings": { "muted": true } }
+    ] },
+    { "name": "Card accordion", "settings": { "style": "card" }, "blocks": [
+      { "type": "text", "settings": { "muted": true } }
+    ] }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Accordion: one collapsible question/answer built on the native details/summary element, so it works without JavaScript and screen readers announce it as expandable. Settings: title, optional icon, open by default, style (line or card). The answer is whatever blocks you place inside (text, images, buttons ...). Style: assets/blocks.css (.blk-accordion). !}
+{! capture answer !}{! blocks !}{! end !}
+{! if editing or (answer | strip) !}
+<details class="blk blk-accordion blk-acc-{! block.settings.style !}"{! if block.settings.open !} open{! end !}>
+  <summary>{! if block.settings.icon !}<span class="blk-acc-ico" aria-hidden="true">{! block.settings.icon | icon(20) !}</span>{! end !}<span class="blk-acc-title">{! block.settings.title !}</span></summary>
+  <div class="blk-acc-body">{! answer !}{! if editing and block.blocks.size == 0 !}<p class="blk-c-empty">{! "marketing.builder.add_answer" | t !}</p>{! end !}</div>
+</details>
+{! end !}

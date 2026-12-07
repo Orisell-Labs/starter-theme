@@ -1,0 +1,99 @@
+{! schema !}
+{
+  "name": "Article",
+  "category": "blog",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["article", "articles", "blog"],
+  "settings": [
+    { "id": "show_breadcrumb", "type": "checkbox", "label": "Show breadcrumb", "default": true },
+    { "id": "show_image", "type": "checkbox", "label": "Show featured image", "default": true },
+    { "id": "show_date", "type": "checkbox", "label": "Show date", "default": true },
+    { "id": "show_author", "type": "checkbox", "label": "Show author", "default": true },
+    { "id": "show_time", "type": "checkbox", "label": "Show reading time", "default": true },
+    { "id": "show_tags", "type": "checkbox", "label": "Show tags", "default": true },
+    { "id": "show_progress", "type": "checkbox", "label": "Show reading progress bar", "default": true },
+    { "id": "show_share", "type": "checkbox", "label": "Show share buttons", "default": true },
+    { "id": "share_heading", "type": "text", "label": "Share label", "default": "Share this post" },
+    { "id": "show_author_box", "type": "checkbox", "label": "Show author box", "default": true },
+    { "id": "author_bio", "type": "richtext", "label": "Text in the author box", "info": "Shown under every post, next to the author's name.", "default": "" },
+    { "id": "show_related", "type": "checkbox", "label": "Show related posts", "default": true },
+    { "id": "related_heading", "type": "text", "label": "Related posts heading", "default": "Keep reading" },
+    { "id": "back_text", "type": "text", "label": "Back to blog link", "default": "Back to the blog" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Article page" }, { "name": "Simple article", "settings": { "show_share": false, "show_related": false, "show_author_box": false, "show_progress": false } } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-article.css", "section-article.js"]
+}
+{! endschema !}
+{! # Article page. article: title, body (sanitised HTML), excerpt, author (text), published_at, updated_at, reading_minutes, tags[], categories[], image, cover{alt}. articles = up to 3 related posts. Search engines read the schema.org BlogPosting microdata below (itemprop attributes); there is no JSON-LD because themes cannot ship inline scripts. Comments are not supported by the platform. !}
+{! assign blog_url = blog.url ?? (base_url + "/blogs/" + blog.handle) !}
+{! assign net_fb = "social.facebook" | t !}{! assign net_x = "social.x" | t !}{! assign net_wa = "social.whatsapp" | t !}
+{! capture share_url !}{! if request.host and not editing !}https://{! request.host !}{! base_url !}{! request.path !}{! end !}{! end !}
+<section class="section pad-{! section.settings.padding !}">
+  {! if section.settings.show_progress !}<div class="art-progress" aria-hidden="true" data-art-progress></div>{! end !}
+  <div class="container art-wrap">
+    <article class="art" itemscope itemtype="https://schema.org/BlogPosting">
+      {! if section.settings.show_breadcrumb !}
+        <nav class="art-crumbs" aria-label="{! "pages.article.breadcrumb" | t !}">
+          <ol>
+            <li><a href="{! base_url !}/{! url_query !}">{! "nav.home" | t !}</a></li>
+            <li><a href="{! blog_url | safe_url !}">{! blog.title ?? "" !}</a></li>
+            <li aria-current="page">{! article.title | truncate(48) !}</li>
+          </ol>
+        </nav>
+      {! end !}
+      <header class="art-head">
+        {! if article.categories.size ?? 0 !}<p class="art-cats">{! for c in article.categories | limit(3) !}<span class="art-cat">{! c.name !}</span>{! end !}</p>{! end !}
+        <h1 itemprop="headline">{! article.title !}</h1>
+        <p class="art-meta muted">
+          {! if section.settings.show_author and article.author !}<span itemprop="author" itemscope itemtype="https://schema.org/Person">{! "pages.article.by_prefix" | t !} <span itemprop="name">{! article.author !}</span></span>{! end !}
+          {! if section.settings.show_date and article.published_at !}<time itemprop="datePublished" datetime="{! article.published_at | date("iso") !}">{! article.published_at | date("long") !}</time>{! end !}
+          {! if section.settings.show_time and article.reading_minutes !}<span>{! "pages.article.reading_time" | t("count", article.reading_minutes) !}</span>{! end !}
+        </p>
+        {! if article.updated_at and article.updated_at != article.published_at !}<meta itemprop="dateModified" content="{! article.updated_at | date("iso") !}">{! end !}
+      </header>
+      {! if section.settings.show_image and article.image !}
+        <figure class="art-hero">
+          <img itemprop="image" src="{! article.image | image_url(1200, "webp") !}" srcset="{! article.image | img_srcset("webp", 640, 960, 1280, 1600) !}" sizes="(min-width: 1200px) 1100px, 100vw" alt="{! article.cover.alt ?? "" !}" width="1200" height="630" fetchpriority="high" decoding="async">
+        </figure>
+      {! end !}
+      <div class="prose art-body" itemprop="articleBody" data-art-body>{! article.body | richtext !}</div>
+      {! if section.settings.show_tags and article.tags.size ?? 0 !}
+        <ul class="art-tags" role="list" aria-label="{! "pages.article.tags" | t !}">
+          {! for tg in article.tags | limit(12) !}<li><a class="art-chip" href="{! blog_url | safe_url !}?tag={! tg.handle | url_encode !}">{! tg.name !}</a></li>{! end !}
+        </ul>
+      {! end !}
+      {! if section.settings.show_share and share_url !}
+        <aside class="art-share" aria-labelledby="art-share-title">
+          <h2 id="art-share-title">{! section.settings.share_heading !}</h2>
+          <ul role="list">
+            <li><a href="{! "https://www.facebook.com/sharer/sharer.php?u=" !}{! share_url | url_encode !}" target="_blank" rel="noopener noreferrer" aria-label="{! "pages.article.share_on" | t("network", net_fb) !}">{! "facebook" | icon(18) !}</a></li>
+            <li><a href="{! "https://x.com/intent/post?url=" !}{! share_url | url_encode !}{! "&text=" !}{! article.title | url_encode !}" target="_blank" rel="noopener noreferrer" aria-label="{! "pages.article.share_on" | t("network", net_x) !}">{! "x-twitter" | icon(18) !}</a></li>
+            <li><a href="{! "https://wa.me/?text=" !}{! article.title | append(" ") | append(share_url) | url_encode !}" target="_blank" rel="noopener noreferrer" aria-label="{! "pages.article.share_on" | t("network", net_wa) !}">{! "whatsapp" | icon(18) !}</a></li>
+            <li><a href="mailto:?subject={! article.title | url_encode !}&amp;body={! share_url | url_encode !}" aria-label="{! "pages.article.share_email" | t !}">{! "mail" | icon(18) !}</a></li>
+            <li><button type="button" hidden data-art-copy data-url="{! share_url !}" data-done="{! "pages.article.copied" | t !}" aria-label="{! "pages.article.copy_link" | t !}">{! "link" | icon(18) !}</button></li>
+          </ul>
+          <p class="visually-hidden" role="status" aria-live="polite" data-art-status></p>
+        </aside>
+      {! end !}
+      {! if section.settings.show_author_box and article.author !}
+        <div class="art-authorbox card">
+          <span class="art-avatar" aria-hidden="true">{! article.author | truncate(1, "") | upcase !}</span>
+          <div><p class="art-authorname">{! "pages.article.written_by" | t("author", article.author) !}</p>{! if section.settings.author_bio !}<div class="prose muted">{! section.settings.author_bio | richtext !}</div>{! end !}</div>
+        </div>
+      {! end !}
+      <p class="art-back"><a href="{! blog_url | safe_url !}">{! "arrow-left" | icon(16) !}<span>{! section.settings.back_text !}</span></a></p>
+    </article>
+    {! if section.settings.show_related and articles.size ?? 0 !}
+      <section class="art-related" aria-labelledby="art-related-title">
+        <h2 id="art-related-title">{! section.settings.related_heading !}</h2>
+        <div class="art-grid cols-3">
+          {! for r in articles | limit(3) !}{! render "article-card" item=r blog_handle=blog.handle level=3 show_date=true show_excerpt=true show_time=true !}{! end !}
+        </div>
+      </section>
+    {! end !}
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

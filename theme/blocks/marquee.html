@@ -1,0 +1,45 @@
+{! schema !}
+{
+  "name": "Marquee",
+  "icon": "separator-horizontal",
+  "category": "layout",
+  "settings": [
+    { "id": "speed", "type": "select", "label": "Speed", "default": "medium", "options": ["slow", "medium", "fast"] },
+    { "id": "direction", "type": "select", "label": "Direction", "info": "Start moves toward the beginning of the line (left in English, right in Urdu).", "default": "start", "options": ["start", "end"] },
+    { "id": "gap", "type": "select", "label": "Space between items", "default": "large", "options": ["small", "medium", "large"] },
+    { "id": "size", "type": "select", "label": "Logo height", "info": "Height given to images placed inside.", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "pause_on_hover", "type": "checkbox", "label": "Pause on hover", "default": true },
+    { "id": "grayscale", "type": "checkbox", "label": "Show images in grey", "default": false },
+    { "id": "aria_label", "type": "text", "label": "Accessible name", "info": "Read aloud for the group of items, for example Our partners.", "default": "" }
+  ],
+  "accepts": ["image", "text", "heading", "badge", "icon_text", "link", "icon", "quote"],
+  "max_blocks": 20,
+  "presets": [
+    { "name": "Logo strip", "settings": { "grayscale": true, "aria_label": "Logos" }, "blocks": [
+      { "type": "image", "settings": { "alt": "Brand one", "ratio": "natural", "width": "small", "rounded": false } },
+      { "type": "image", "settings": { "alt": "Brand two", "ratio": "natural", "width": "small", "rounded": false } },
+      { "type": "image", "settings": { "alt": "Brand three", "ratio": "natural", "width": "small", "rounded": false } },
+      { "type": "image", "settings": { "alt": "Brand four", "ratio": "natural", "width": "small", "rounded": false } },
+      { "type": "image", "settings": { "alt": "Brand five", "ratio": "natural", "width": "small", "rounded": false } }
+    ] },
+    { "name": "Text ticker", "settings": { "speed": "slow", "gap": "large" }, "blocks": [
+      { "type": "heading", "settings": { "text": "Welcome to our store", "level": "h3", "size": "medium" } },
+      { "type": "heading", "settings": { "text": "Browse the collection", "level": "h3", "size": "medium" } },
+      { "type": "heading", "settings": { "text": "Thanks for stopping by", "level": "h3", "size": "medium" } }
+    ] }
+  ],
+  "assets": ["blocks.css", "section-logo-list.css"]
+}
+{! endschema !}
+{! # Marquee: items (logos, short phrases, badges ...) that glide across the page in a loop, in pure CSS: no JavaScript.
+   To loop seamlessly the children are drawn twice; the second copy is hidden from screen readers and from the keyboard (aria-hidden + inert),
+   and is not drawn in the editor, so every item is still selectable once. Do not put forms inside. Visitors who prefer reduced motion
+   get a static, wrapping row instead. Settings: speed, direction, gap, size (height of images), pause_on_hover, grayscale, aria_label.
+   Style: assets/section-logo-list.css (.mq-*). !}
+<div class="blk mq mq-speed-{! block.settings.speed !} mq-dir-{! block.settings.direction !} mq-gap-{! block.settings.gap !} mq-size-{! block.settings.size !}{! if block.settings.grayscale !} mq-gray{! end !}{! if block.settings.pause_on_hover !} mq-hover{! end !}{! if editing !} mq-static{! end !}" role="group"{! if block.settings.aria_label !} aria-label="{! block.settings.aria_label !}"{! end !}>
+  <div class="mq-track">
+    <div class="mq-set">{! blocks !}</div>
+    {! if not editing !}<div class="mq-set" aria-hidden="true" inert>{! blocks !}</div>{! end !}
+  </div>
+  {! if editing and block.blocks.size == 0 !}<p class="blk-c-empty">{! "marketing.builder.add_to_marquee" | t !}</p>{! end !}
+</div>

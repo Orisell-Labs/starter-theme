@@ -1,0 +1,34 @@
+/* Orisell starter: logo strip styles. Used by the legacy "Logo list" section (.logos) and the Marquee block (.mq-*).
+
+   Marquee (blocks/marquee.html): the template draws the items twice inside .mq-track; the track slides by exactly one copy
+   (-50%) and starts over, so the loop has no jump. Change the speed in the --mq-t rules, the logo height in --mq-h, the gap
+   in --mq-gap. Direction: start/end flip the animation; right-to-left pages use the mirrored keyframes automatically.
+   Reduced motion (and the editor) show a static, wrapping row and hide the second copy. */
+.logos{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:center;align-items:center}
+.logos img{block-size:2.5rem;inline-size:auto;object-fit:contain}
+.logos-small img{block-size:1.75rem}.logos-large img{block-size:3.75rem}
+.logos a{color:inherit;text-decoration:none}
+.logo-name{font-family:var(--font-heading);font-weight:800;font-size:1.25rem;letter-spacing:.02em}
+.logos.is-gray img,.mq-gray img{filter:grayscale(1);opacity:.7;transition:filter .2s,opacity .2s}
+.logos.is-gray a:hover img,.logos.is-gray a:focus-visible img,.mq-gray a:hover img{filter:none;opacity:1}
+.logos.is-gray .logo-name{color:var(--c-muted)}
+
+/* marquee block */
+.mq{--mq-t:40s;--mq-gap:3rem;--mq-h:2.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.mq-speed-slow{--mq-t:70s}.mq-speed-fast{--mq-t:22s}
+.mq-gap-small{--mq-gap:1.25rem}.mq-gap-medium{--mq-gap:2rem}
+.mq-size-small{--mq-h:1.75rem}.mq-size-large{--mq-h:3.75rem}
+.mq-track{display:flex;inline-size:max-content;animation:mq-l var(--mq-t) linear infinite}
+[dir=rtl] .mq-track{animation-name:mq-r}
+.mq-dir-end .mq-track{animation-direction:reverse}
+.mq-set{display:flex;flex:none;align-items:center;justify-content:space-around;gap:var(--mq-gap);padding-inline-end:var(--mq-gap);min-inline-size:100vw}
+.mq .mq-set>*,.mq .mq-set>[data-gc-block]>.blk{margin:0;flex:none}
+.mq .blk-image{display:block;inline-size:auto;max-inline-size:none}
+.mq .blk-image img{inline-size:auto;max-inline-size:none;block-size:var(--mq-h);aspect-ratio:auto;object-fit:contain;background:none;border-radius:0}
+.mq .blk-image-empty{min-block-size:0;inline-size:7rem;block-size:var(--mq-h);aspect-ratio:auto}
+.mq .blk-heading h3,.mq .blk-heading h2,.mq .blk-heading h4{white-space:nowrap;font-size:1.15rem}
+.mq-hover:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq-l{to{transform:translateX(-50%)}}
+@keyframes mq-r{to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq-track{animation:none;inline-size:auto}.mq-set{flex-wrap:wrap;justify-content:center;min-inline-size:0}.mq-set[aria-hidden]{display:none}}
+.mq-static{-webkit-mask-image:none;mask-image:none}.mq-static .mq-track{animation:none;inline-size:auto}.mq-static .mq-set{flex-wrap:wrap;justify-content:center;min-inline-size:0}

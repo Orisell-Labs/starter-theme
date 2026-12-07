@@ -1,0 +1,58 @@
+{! # LAYOUT: the HTML shell every page renders inside. Page content goes where the slot tag is; the header and footer are section groups (groups/header.json, groups/footer.json) that merchants edit in the builder.
+
+   What lives here and how to change it:
+   * <html> attributes carry the design switches the CSS reads: data-scheme (light/dark/auto), data-motion (off/subtle/lively), data-input (field style). They come from Theme settings, so no template edit is needed to change them.
+   * Head metadata (title, description, canonical, Open Graph, favicon) is built from Theme settings > General / Brand / SEO. It reads `tokens`, not `settings`, so the editor's inline-edit markers never end up inside <head>.
+   * Performance: the design tokens are printed as one small inline <style> BEFORE the single render-blocking stylesheet (theme.css), which is the whole critical path. Section CSS/JS is added by the section_assets tag only for sections that are actually on the page, scripts are `defer`red, and images elsewhere are lazy-loaded with width and height so nothing jumps.
+   * Accessibility: skip link first, one <main> landmark that can receive focus, header/footer landmarks come from the groups.
+   * No inline scripts or external requests are allowed in a theme (theme check rules TC040-TC043), so structured data uses microdata attributes in the sections instead of a JSON-LD block. !}
+<!doctype html>
+<html lang="{! locale !}" dir="{! direction !}" data-scheme="{! tokens.color_scheme ?? "light" !}" data-motion="{! tokens.animations ?? "subtle" !}" data-input="{! tokens.input_style ?? "outline" !}" data-btn="{! tokens.button_hover ?? "darken" !}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="{! tokens.background_color | css_color | default("#f6f9f7") !}">
+  {! # Title, description, social cards, favicon and canonical come from the Theme settings (General, Brand, SEO) with the store as fallback. !}
+  {! # Blog pages, tag and category pages and articles bring a `seo` object (title, description, image, og_type, canonical, rss_url, noindex, published_time ...); on every other page it is absent. !}
+  {! assign site = tokens.site_title | default(store.name) !}
+  {! assign head_title = page_title !}{! if seo.title !}{! assign head_title = seo.title !}{! end !}
+  {! capture doc_title !}{! if template == "home" !}{! site !}{! else !}{! head_title !} {! tokens.title_separator ?? "·" !} {! site !}{! end !}{! end !}
+  {! assign desc = tokens.site_description | default(store.description) | strip !}
+  {! if seo.description !}{! assign desc = seo.description | strip !}{! end !}
+  <title>{! doc_title !}</title>
+  {! if desc !}<meta name="description" content="{! desc | truncate(300) !}">{! end !}
+  {! if tokens.favicon !}<link rel="icon" href="{! tokens.favicon | image_url(64, "png") !}">
+  <link rel="apple-touch-icon" href="{! tokens.favicon | image_url(180, "png") !}">{! end !}
+  {! if not editing and request.host !}{! capture page_url !}https://{! request.host !}{! base_url !}{! request.path !}{! end !}{! assign canon = page_url !}{! if seo.canonical !}{! assign canon = seo.canonical !}{! end !}<link rel="canonical" href="{! canon !}">
+  <meta property="og:url" content="{! canon !}">{! end !}
+  {! if seo.noindex !}<meta name="robots" content="noindex, follow">{! end !}
+  {! if not editing and request.host and pagination.next_url !}{! capture next_href !}https://{! request.host !}{! pagination.next_url !}{! end !}<link rel="next" href="{! next_href !}">{! end !}
+  {! if seo.rss_url !}<link rel="alternate" type="application/rss+xml" title="{! site !}" href="{! seo.rss_url | safe_url !}">{! end !}
+  <meta property="og:site_name" content="{! site !}">
+  <meta property="og:title" content="{! doc_title !}">
+  <meta property="og:type" content="{! if template == "product" !}product{! elif seo.og_type !}{! seo.og_type !}{! else !}website{! end !}">
+  {! if seo.published_time !}<meta property="article:published_time" content="{! seo.published_time | date("iso") !}">{! end !}
+  {! if seo.modified_time !}<meta property="article:modified_time" content="{! seo.modified_time | date("iso") !}">{! end !}
+  {! if seo.author !}<meta property="article:author" content="{! seo.author !}">{! end !}
+  <meta property="og:locale" content="{! locale !}">
+  {! if desc !}<meta property="og:description" content="{! desc | truncate(300) !}">{! end !}
+  {! assign social = tokens.social_image !}{! if seo.image !}{! assign social = seo.image !}{! end !}
+  {! if social !}{! assign og_image = social | image_url(1200, "jpg") !}<meta property="og:image" content="{! if request.host and not (og_image contains "://") !}https://{! request.host !}{! end !}{! og_image !}">{! end !}
+  <meta name="twitter:card" content="{! if social !}summary_large_image{! else !}summary{! end !}">
+  <meta name="twitter:title" content="{! doc_title !}">
+  {! if desc !}<meta name="twitter:description" content="{! desc | truncate(200) !}">{! end !}
+  {! if editing !}<meta name="gc-editing" content="1">{! end !}
+  {! # Tokens first (tiny, inline), then the one stylesheet: theme.css never redeclares token names, so the order is safe and the browser can paint as soon as theme.css arrives. !}
+  <style>{! render "tokens" !}</style>
+  <link rel="stylesheet" href="{! assets_url !}/theme.css">
+  {! # Rich text blocks (callouts, galleries, buttons, FAQ, product cards ...) are styled by the platform stylesheet /_gc/richtext-<hash>.css, which the engine links first in <head> of every theme; it reads the --c-* / --radius / --btn-* tokens above, so theme.css can override any of it. !}
+  {! section_assets !}
+</head>
+<body data-template="{! template !}">
+  <a class="skip-link" href="#main">{! "layout.skip" | t !}</a>
+  {! group "header" !}
+  <main id="main" tabindex="-1">{! slot !}</main>
+  {! group "footer" !}
+</body>
+</html>

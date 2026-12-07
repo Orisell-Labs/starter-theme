@@ -1,0 +1,30 @@
+{! schema !}
+{
+  "name": "Button",
+  "icon": "mouse-pointer-click",
+  "category": "actions",
+  "settings": [
+    { "id": "label", "type": "text", "label": "Label", "default": "Shop now" },
+    { "id": "page", "type": "select", "label": "Goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "url", "type": "url", "label": "Custom link", "info": "Overrides the page above." },
+    { "id": "icon", "type": "icon", "label": "Icon", "info": "Optional. Drawn from the icon library chosen in Theme settings.", "default": "" },
+    { "id": "icon_position", "type": "select", "label": "Icon position", "default": "start", "options": ["start", "end"] },
+    { "id": "style", "type": "select", "label": "Style", "default": "solid", "options": ["solid", "outline", "soft"] },
+    { "id": "size", "type": "select", "label": "Size", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "full_width", "type": "checkbox", "label": "Stretch to full width", "default": false }
+  ],
+  "presets": [
+    { "name": "Button" },
+    { "name": "Outline button", "settings": { "style": "outline" } },
+    { "name": "Large call to action", "settings": { "size": "large", "label": "Start shopping", "icon": "arrow-right", "icon_position": "end" } },
+    { "name": "Add to cart style", "settings": { "label": "Add to cart", "icon": "shopping-cart", "page": "cart" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Button: one call-to-action link styled as a button. Settings: label, a page to open (home, collection, cart ...) or a custom link, optional icon (before or after the label), style (solid, outline, soft), size, alignment, full width. The link comes from the href snippet so store paths always carry the preview query. Style: assets/blocks.css (.btn, .blk-btn-*). !}
+{! capture u !}{! render "href" target=block.settings.page url=block.settings.url !}{! end !}
+<div class="blk blk-button btn-row blk-align-{! block.settings.align !} blk-btn-{! block.settings.size !}{! if block.settings.full_width !} blk-btn-full{! end !}">
+  {! render "button" label=block.settings.label url=u style=block.settings.style icon=block.settings.icon icon_end=(block.settings.icon_position == "end") !}
+</div>

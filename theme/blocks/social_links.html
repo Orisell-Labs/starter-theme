@@ -1,0 +1,42 @@
+{! schema !}
+{
+  "name": "Social links",
+  "icon": "share-2",
+  "category": "navigation",
+  "settings": [
+    { "id": "facebook", "type": "url", "label": "Facebook page" },
+    { "id": "instagram", "type": "url", "label": "Instagram profile" },
+    { "id": "tiktok", "type": "url", "label": "TikTok profile" },
+    { "id": "youtube", "type": "url", "label": "YouTube channel" },
+    { "id": "x", "type": "url", "label": "X profile" },
+    { "id": "whatsapp", "type": "url", "label": "WhatsApp link" },
+    { "id": "pinterest", "type": "url", "label": "Pinterest profile" },
+    { "id": "linkedin", "type": "url", "label": "LinkedIn page" },
+    { "id": "style", "type": "select", "label": "Style", "default": "pill", "options": ["pill", "icons", "text"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "empty_text", "type": "text", "label": "Placeholder when no links are set", "info": "Shown in the editor only.", "default": "Add your social profile links." }
+  ],
+  "presets": [
+    { "name": "Social links" },
+    { "name": "Icons only", "settings": { "style": "icons" } },
+    { "name": "Text links", "settings": { "style": "text" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Social links: icon or text links to your profiles, opening in a new tab with rel noopener nofollow. Settings: one URL per network (empty ones are skipped), style (pills, icons only, text) and alignment. Icons come from the icon library; icon-only links keep a visually hidden label for screen readers. Style: assets/blocks.css (.blk-social). !}
+{! set any = block.settings.facebook or block.settings.instagram or block.settings.tiktok or block.settings.youtube or block.settings.x or block.settings.whatsapp or block.settings.pinterest or block.settings.linkedin !}
+<div class="blk blk-social blk-social-{! block.settings.style !} blk-align-{! block.settings.align !}">
+  {! if any !}
+  <ul>
+    {! if block.settings.facebook !}<li><a href="{! block.settings.facebook | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "facebook" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.facebook" | t !}</span></a></li>{! end !}
+    {! if block.settings.instagram !}<li><a href="{! block.settings.instagram | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "instagram" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.instagram" | t !}</span></a></li>{! end !}
+    {! if block.settings.tiktok !}<li><a href="{! block.settings.tiktok | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "tiktok" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.tiktok" | t !}</span></a></li>{! end !}
+    {! if block.settings.youtube !}<li><a href="{! block.settings.youtube | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "youtube" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.youtube" | t !}</span></a></li>{! end !}
+    {! if block.settings.x !}<li><a href="{! block.settings.x | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "x-twitter" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.x" | t !}</span></a></li>{! end !}
+    {! if block.settings.whatsapp !}<li><a href="{! block.settings.whatsapp | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "whatsapp" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.whatsapp" | t !}</span></a></li>{! end !}
+    {! if block.settings.pinterest !}<li><a href="{! block.settings.pinterest | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "pinterest" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.pinterest" | t !}</span></a></li>{! end !}
+    {! if block.settings.linkedin !}<li><a href="{! block.settings.linkedin | safe_url !}" target="_blank" rel="noopener nofollow">{! if block.settings.style != "text" !}<span class="blk-social-ico" aria-hidden="true">{! "linkedin" | icon(18) !}</span>{! end !}<span{! if block.settings.style == "icons" !} class="visually-hidden"{! end !}>{! "social.linkedin" | t !}</span></a></li>{! end !}
+  </ul>
+  {! elif editing !}<p class="blk-c-empty">{! block.settings.empty_text !}</p>{! end !}
+</div>

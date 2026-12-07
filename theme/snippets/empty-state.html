@@ -1,0 +1,7 @@
+{! # EMPTY STATE box ("your cart is empty", "no results"). Args: icon (canonical icon name), heading, text, label + url (optional button). !}
+<div class="empty">
+  {! if icon !}<span class="empty-icon" aria-hidden="true">{! icon | icon(40) !}</span>{! end !}
+  {! if heading !}<h2 class="h3">{! heading !}</h2>{! end !}
+  {! if text !}<p>{! text !}</p>{! end !}
+  {! if label !}{! render "button" label=label url=url !}{! end !}
+</div>

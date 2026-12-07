@@ -1,0 +1,38 @@
+{! schema !}
+{
+  "name": "Quote",
+  "icon": "quote",
+  "category": "text",
+  "settings": [
+    { "id": "text", "type": "textarea", "label": "Quote", "info": "Words a real customer said. Nothing is shown on the store while this is empty.", "default": "" },
+    { "id": "author", "type": "text", "label": "Author", "default": "" },
+    { "id": "role", "type": "text", "label": "Detail (city, product...)", "default": "" },
+    { "id": "image", "type": "image", "label": "Photo" },
+    { "id": "image_alt", "type": "text", "label": "Photo description", "default": "" },
+    { "id": "rating", "type": "range", "label": "Star rating", "info": "Shows filled stars above the quote. 0 hides them.", "default": 0, "min": 0, "max": 5 },
+    { "id": "style", "type": "select", "label": "Style", "default": "card", "options": ["card", "plain", "large"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center"] }
+  ],
+  "presets": [
+    { "name": "Quote" },
+    { "name": "Five-star review", "settings": { "rating": 5 } },
+    { "name": "Large statement", "settings": { "style": "large", "align": "center", "author": "" } }
+  ],
+  "assets": ["blocks.css", "section-testimonials.css"]
+}
+{! endschema !}
+{! # Quote: a customer quote with optional photo, author line and star rating. Settings: text, author, role, image (+ image_alt), rating (0-5
+   stars, announced to screen readers with the rating.label translation), style (card, plain, large) and align. Use it inside a Slideshow for
+   a testimonial slider or inside a grid container for a wall of reviews. Style: assets/blocks.css (.blk-quote) and section-testimonials.css (stars). !}
+{! if block.settings.text !}
+<figure class="blk blk-quote blk-quote-{! block.settings.style !} blk-align-{! block.settings.align !}">
+  {! if block.settings.rating > 0 !}<p class="q-stars" role="img" aria-label="{! "rating.label" | t("value", block.settings.rating) !}">{! for s in "12345" | split("") | limit(block.settings.rating) !}<span class="q-star" aria-hidden="true">{! "star" | icon(18) !}</span>{! end !}</p>{! end !}
+  <blockquote>“{! block.settings.text !}”</blockquote>
+  {! if block.settings.author or block.settings.role !}
+  <figcaption>
+    {! if block.settings.image !}<img src="{! block.settings.image | image_url(96, "webp") !}" alt="{! block.settings.image_alt !}" width="48" height="48" loading="lazy">{! end !}
+    <span>{! if block.settings.author !}<strong>{! block.settings.author !}</strong>{! end !}{! if block.settings.role !}<br><span class="muted">{! block.settings.role !}</span>{! end !}</span>
+  </figcaption>
+  {! end !}
+</figure>
+{! elif editing !}<div class="blk blk-quote blk-c-empty">{! "marketing.builder.add_quote" | t !}</div>{! end !}

@@ -1,0 +1,8 @@
+{! # PRICE. Args: amount (minor units, required), compare (compare-at price; shown struck through when higher), max_amount (highest variant price: prints "From ..." when higher than amount), show_saved (true = "Save 20%" text). Screen readers get "Sale price" / "Regular price" labels because strikethrough is not announced. Theme settings > Cart > "Show the currency code" appends the store currency. !}
+{! capture now_price !}{! amount | money !}{! if tokens.price_show_code and store.currency !} {! store.currency !}{! end !}{! end !}
+{! if compare and amount and compare > amount !}
+{! assign pct = ((compare - amount) * 100 / compare) | round(0) !}
+<span class="price-wrap"><span class="visually-hidden">{! "price.sale" | t !}</span><span class="price price-sale">{! now_price !}</span> <span class="visually-hidden">{! "price.regular" | t !}</span><s class="price-compare">{! compare | money !}</s>{! if show_saved !} <span class="price-save">{! "price.save" | t("percent", pct) !}</span>{! end !}</span>
+{! else !}
+<span class="price-wrap">{! if max_amount and amount and max_amount > amount !}<span class="price-from">{! "price.from" | t !}</span> {! end !}<span class="price">{! now_price !}</span></span>
+{! end !}

@@ -1,0 +1,16 @@
+{! # PAYMENT METHODS shown in the footer. Two ways to call it. Automatic: methods=store.payment_methods draws one chip per way to pay the store accepts right now, in checkout order (cash on delivery and bank transfer use the payment.cod and payment.bank locale keys, online gateways show their own name). Manual args (true/false), used when methods is not given or empty: visa, mastercard, paypal, card, cod (cash on delivery), bank, wallet (mobile wallet). Each chip has a generic icon (brand logos do not exist in every icon library) plus its name, so it is readable without colour or images. Add a manual method: add an arg here and a payment.* key in locales. !}
+{! if methods !}
+<ul class="pay" aria-label="{! "payment.label" | t !}">
+  {! for m in methods !}<li><span aria-hidden="true">{! m.icon | icon(22) !}</span>{! if m.code == "cod" !}{! "payment.cod" | t !}{! elif m.code == "bank_transfer" !}{! "payment.bank" | t !}{! else !}{! m.label !}{! end !}</li>{! end !}
+</ul>
+{! elif visa or mastercard or paypal or card or cod or bank or wallet !}
+<ul class="pay" aria-label="{! "payment.label" | t !}">
+  {! if visa !}<li><span aria-hidden="true">{! "credit-card" | icon(22) !}</span>{! "payment.visa" | t !}</li>{! end !}
+  {! if mastercard !}<li><span aria-hidden="true">{! "credit-card" | icon(22) !}</span>{! "payment.mastercard" | t !}</li>{! end !}
+  {! if paypal !}<li><span aria-hidden="true">{! "wallet" | icon(22) !}</span>{! "payment.paypal" | t !}</li>{! end !}
+  {! if card !}<li><span aria-hidden="true">{! "credit-card" | icon(22) !}</span>{! "payment.card" | t !}</li>{! end !}
+  {! if cod !}<li><span aria-hidden="true">{! "hand-coins" | icon(22) !}</span>{! "payment.cod" | t !}</li>{! end !}
+  {! if bank !}<li><span aria-hidden="true">{! "landmark" | icon(22) !}</span>{! "payment.bank" | t !}</li>{! end !}
+  {! if wallet !}<li><span aria-hidden="true">{! "wallet" | icon(22) !}</span>{! "payment.wallet" | t !}</li>{! end !}
+</ul>
+{! end !}

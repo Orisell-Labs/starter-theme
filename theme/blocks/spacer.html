@@ -1,0 +1,18 @@
+{! schema !}
+{
+  "name": "Spacer",
+  "icon": "move-vertical",
+  "category": "layout",
+  "settings": [
+    { "id": "height", "type": "select", "label": "Height", "default": "medium", "options": ["small", "medium", "large", "huge"] },
+    { "id": "mobile_height", "type": "select", "label": "Height on phones", "default": "same", "options": ["same", "half", "none"] }
+  ],
+  "presets": [
+    { "name": "Spacer" },
+    { "name": "Large spacer", "settings": { "height": "large" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Spacer: empty vertical space between blocks. Settings: height (small to huge, scaled by the theme spacing) and a mobile height (same, half, none). Hidden from assistive technology. Style: assets/blocks.css (.blk-spacer). !}
+<div class="blk blk-spacer blk-space-{! block.settings.height !} blk-mobile-{! block.settings.mobile_height !}" aria-hidden="true"></div>

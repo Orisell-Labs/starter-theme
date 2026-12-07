@@ -1,0 +1,6 @@
+{! # SEARCH FORM (GET /search?q=). Args: id (unique, required), value (current terms), autofocus (true when it sits in a popup that just opened). Uses the platform's forms.search action. !}
+<form class="search-form" role="search" action="{! forms.search.action !}" method="get">
+  <label class="visually-hidden" for="{! id !}">{! "search.label" | t !}</label>
+  <input id="{! id !}" type="search" name="q" value="{! value | default("") !}" placeholder="{! "search.placeholder" | t !}" autocomplete="off" enterkeyhint="search"{! if autofocus !} autofocus{! end !}>
+  <button class="btn btn-solid" type="submit"><span class="visually-hidden">{! "search.submit" | t !}</span><span aria-hidden="true">{! "search" | icon(20) !}</span></button>
+</form>

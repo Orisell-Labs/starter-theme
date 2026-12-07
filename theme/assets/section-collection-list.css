@@ -1,0 +1,18 @@
+/* Orisell starter: collection list (sections/collection-list.html).
+   Two card styles: "below" (title under the picture) and "overlay" (title over a darkened picture).
+   Picture shape: clist-r-landscape | square | portrait. Tokens only; logical properties (RTL safe). */
+.clist{list-style:none;margin:0;padding:0}
+.clist-card{display:grid;gap:.75rem;color:inherit;text-decoration:none;position:relative}
+.clist-media{display:block;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--c-border)}
+.clist-r-square .clist-media{aspect-ratio:1}.clist-r-portrait .clist-media{aspect-ratio:3/4}
+.clist-media img{inline-size:100%;block-size:100%;object-fit:cover;transition:transform .3s}
+@media(hover:hover){.clist-card:hover img{transform:scale(1.04)}.clist-below .clist-card:hover .clist-title{text-decoration:underline}}
+.clist-body{display:grid;gap:.2rem}
+.clist-title{font-family:var(--font-heading);font-weight:var(--heading-weight);font-size:1.15rem;line-height:1.25}
+.clist-count,.clist-desc{font-size:.9rem;color:var(--c-muted)}
+/* overlay: text sits on a scrim; fixed light-on-dark colours keep contrast on any picture */
+.clist-overlay .clist-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%)}
+.clist-overlay .clist-card{display:block}
+.clist-overlay .clist-media{position:relative}
+.clist-overlay .clist-body{position:absolute;inset-inline:0;inset-block-end:0;padding:1rem;color:#fff}
+.clist-overlay .clist-count,.clist-overlay .clist-desc{color:rgba(255,255,255,.88)}

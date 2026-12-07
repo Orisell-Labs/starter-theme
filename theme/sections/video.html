@@ -1,0 +1,45 @@
+{! schema !}
+{
+  "name": "Video",
+  "category": "media",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "See it in action" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "video_url", "type": "url", "label": "Video file", "info": "Link to an MP4 or WebM file from your Files library. Embeds from other sites are not allowed." },
+    { "id": "poster", "type": "image", "label": "Cover image", "info": "Shown before the video plays." },
+    { "id": "description", "type": "text", "label": "Video description", "info": "Read aloud by screen readers.", "default": "Product video" },
+    { "id": "autoplay", "type": "checkbox", "label": "Play automatically (muted, looping)", "default": false },
+    { "id": "controls", "type": "checkbox", "label": "Show controls", "default": true },
+    { "id": "fallback_text", "type": "text", "label": "Text if the video cannot play", "default": "Your browser cannot play this video." },
+    { "id": "ratio", "type": "select", "label": "Shape", "default": "wide", "options": ["wide", "standard", "square", "tall"] },
+    { "id": "rounded", "type": "checkbox", "label": "Rounded corners", "default": true },
+    { "id": "width", "type": "select", "label": "Width", "default": "wide", "options": ["narrow", "wide"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Video" }, { "name": "Looping background video", "settings": { "autoplay": true, "controls": false, "heading": "" } } ],
+  "assets": ["section-video.css", "section-hero.js"]
+}
+{! endschema !}
+{! # Video (legacy typed section; new pages use the Video preset of the Custom section). Plays an uploaded MP4/WebM file in a native <video>
+   (no third-party embeds: nothing leaves your domain, no cookies). Settings: heading block, video_url, poster (cover image), description (read
+   aloud), autoplay (muted loop: started by assets/section-hero.js, never for visitors who prefer reduced motion, with a pause button), controls,
+   fallback text, shape, rounded corners, width. The video does not download until it is played (preload metadata). Style: assets/section-video.css. !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="{! if section.settings.width == "narrow" !}container-narrow{! else !}container{! end !}">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}
+    <div class="video-frame video-{! section.settings.ratio !}{! if section.settings.rounded !} is-rounded{! end !}"{! if section.settings.autoplay and section.settings.video_url !} data-bn-video{! end !}>
+      {! if section.settings.video_url !}
+        <video{! if section.settings.controls or not section.settings.autoplay !} controls{! end !}{! if section.settings.autoplay !} muted loop playsinline{! end !} preload="metadata" {! if section.settings.poster !}poster="{! section.settings.poster | image_url(1280, "webp") !}" {! end !}aria-label="{! section.settings.description !}">
+          <source src="{! section.settings.video_url | safe_url !}">
+          {! section.settings.fallback_text !}
+        </video>
+        {! if section.settings.autoplay !}<button type="button" class="bn-vpause" data-bn-pause hidden aria-label="{! "marketing.banner.pause_video" | t !}" data-l-pause="{! "marketing.banner.pause_video" | t !}" data-l-play="{! "marketing.banner.play_video" | t !}"><span class="bn-ic-pause" aria-hidden="true"></span><span class="bn-ic-play" aria-hidden="true">{! "play" | icon(18) !}</span></button>{! end !}
+      {! else !}
+        <div class="video-empty" role="img" aria-label="{! section.settings.description !}"></div>
+      {! end !}
+    </div>
+  </div>
+</section>

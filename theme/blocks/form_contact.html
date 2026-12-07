@@ -1,0 +1,34 @@
+{! schema !}
+{
+  "name": "Contact form",
+  "icon": "message-square",
+  "category": "forms",
+  "settings": [
+    { "id": "name_label", "type": "text", "label": "Name label", "default": "Your name" },
+    { "id": "email_label", "type": "text", "label": "Email label", "default": "Email address" },
+    { "id": "show_phone", "type": "checkbox", "label": "Ask for a phone number", "default": true },
+    { "id": "phone_label", "type": "text", "label": "Phone label", "default": "Phone (optional)" },
+    { "id": "message_label", "type": "text", "label": "Message label", "default": "How can we help?" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Send message" },
+    { "id": "success_text", "type": "text", "label": "Message after sending", "default": "Thank you! We will be in touch soon." }
+  ],
+  "presets": [ { "name": "Contact form" }, { "name": "Contact form without phone", "settings": { "show_phone": false } } ],
+  "assets": ["blocks.css", "section-forms.css"]
+}
+{! endschema !}
+{! # Contact form: name, email, optional phone and message, posted to the platform contact route (forms.contact.action) with the CSRF field, signed form token and honeypot the platform prints. Settings: the four field labels, show phone, button label, success message. Errors show above the form (role=alert); success replaces the form (role=status). Style: assets/section-forms.css. !}
+<div class="blk blk-form">
+  {! if forms.contact.success !}
+    <p class="alert alert-ok" role="status">{! forms.contact.message ?? block.settings.success_text !}</p>
+  {! else !}
+    {! render "form-messages" form=forms.contact !}
+    <form class="form" action="{! forms.contact.action !}" method="post">
+      {! forms.contact.csrf_field !}
+      {! render "field" id=("ct-name-" + block.id) name="name" label=block.settings.name_label value=forms.contact.values.name autocomplete="name" required=true !}
+      {! render "field" id=("ct-email-" + block.id) name="email" type="email" label=block.settings.email_label value=forms.contact.values.email autocomplete="email" required=true !}
+      {! if block.settings.show_phone !}{! render "field" id=("ct-phone-" + block.id) name="phone" type="tel" label=block.settings.phone_label value=forms.contact.values.phone autocomplete="tel" !}{! end !}
+      {! render "field" id=("ct-msg-" + block.id) name="message" type="textarea" label=block.settings.message_label value=forms.contact.values.message required=true !}
+      <div><button class="btn btn-solid" type="submit">{! block.settings.button_label !}</button></div>
+    </form>
+  {! end !}
+</div>

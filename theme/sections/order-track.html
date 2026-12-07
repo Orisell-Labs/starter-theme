@@ -1,0 +1,72 @@
+{! schema !}
+{
+  "name": "Track an order",
+  "category": "commerce",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["tracking"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "" },
+    { "id": "help_text", "type": "richtext", "label": "Help text", "default": "<p>Questions about this order? Get in touch and quote the order number.</p>" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Track an order" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-checkout.css", "section-account.css"]
+}
+{! endschema !}
+{! # Guest order status. /orders/status/<token> is the link in order emails; /orders/status asks for the order number and the phone or email on the order. tracking.found is true when the order was found; steps[] is the timeline; contact details are masked. !}
+{! capture default_title !}{! "pages.track.title" | t !}{! end !}
+{! assign page_heading = section.settings.heading | default(default_title) !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container acct-narrow co-track">
+    {! if tracking.found !}
+      <header class="section-head">
+        <h1>{! page_heading !}</h1>
+        <p class="muted">#{! tracking.number !} · {! "pages.track.placed" | t("date", (tracking.placed_at | date("long"))) !}</p>
+      </header>
+      <div class="card co-track-status">
+        <p class="co-track-label"><span class="acct-badge">{! tracking.status_label !}</span></p>
+        <ol class="ord-steps">
+          {! for s in tracking.steps | limit(10) !}
+            <li class="ord-step{! if s.done !} is-done{! end !}"><span class="ord-dot" aria-hidden="true">{! if s.done !}{! "check" | icon(14) !}{! end !}</span><strong>{! s.label !}</strong><span class="muted">{! if s.at !}{! s.at | date("short") !}{! end !}</span><span class="visually-hidden">{! if s.done !}{! "pages.track.step_done" | t !}{! end !}</span></li>
+          {! end !}
+        </ol>
+        {! if tracking.carrier_name !}<p class="muted">{! "pages.track.carrier" | t !}: {! tracking.carrier_name !}{! if tracking.tracking_text !} · {! tracking.tracking_text !}{! end !}</p>{! end !}
+      </div>
+      <div class="co-thanks-grid">
+        <div class="card">
+          <h2>{! "pages.track.items" | t !}</h2>
+          <ul class="ord-lines" role="list">
+            {! for i in tracking.items | limit(100) !}<li class="ord-line"><div><p class="ord-line-title">{! i.title !}</p>{! if i.variant and i.variant != "Default Title" !}<p class="muted">{! i.variant !}</p>{! end !}</div><p class="muted">{! "pages.checkout.qty" | t("count", i.quantity) !}</p></li>{! end !}
+          </ul>
+        </div>
+        <div class="ord-side">
+          <div class="card">
+            <h2>{! "pages.track.destination" | t !}</h2>
+            <p>{! tracking.destination.first_name !}{! if tracking.destination.city !}, {! tracking.destination.city !}{! end !}</p>
+            <p class="muted">{! tracking.destination.phone !} {! tracking.destination.email !}</p>
+          </div>
+          <div class="card">
+            <h2>{! "pages.track.payment" | t !}</h2>
+            <p>{! tracking.payment_method !} · {! tracking.total | money !}</p>
+          </div>
+          <div class="prose muted">{! section.settings.help_text | richtext !}</div>
+        </div>
+      </div>
+      <p><a class="btn btn-outline" href="{! base_url !}/orders/status">{! "pages.track.another" | t !}</a></p>
+    {! else !}
+      <div class="acct-card card">
+        <header class="acct-head"><h1>{! page_heading !}</h1><p class="muted">{! "pages.track.intro" | t !}</p></header>
+        {! render "form-messages" form=forms.track !}
+        <form class="form" action="{! forms.track.action !}" method="post">
+          {! forms.track.csrf_field !}
+          <div class="field"><label for="track-number">{! "pages.track.number" | t !}</label><input id="track-number" name="number" type="text" autocomplete="off" required maxlength="40" value="{! forms.track.values.number !}"></div>
+          <div class="field"><label for="track-contact">{! "pages.track.contact" | t !}</label><input id="track-contact" name="contact" type="text" autocomplete="off" required maxlength="200"></div>
+          <button class="btn btn-solid" type="submit">{! "pages.track.find" | t !}</button>
+        </form>
+      </div>
+    {! end !}
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+{
+ "sections": [
+  {
+   "id": "product-main",
+   "type": "product-detail",
+   "blocks": [
+    {
+     "id": "pdship",
+     "type": "accordion",
+     "settings": {
+      "title": "Shipping",
+      "open": false,
+      "style": "line"
+     },
+     "blocks": [
+      {
+       "id": "pdshipt",
+       "type": "text",
+       "settings": {
+        "content": "",
+        "muted": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "pdret",
+     "type": "accordion",
+     "settings": {
+      "title": "Returns",
+      "open": false,
+      "style": "line"
+     },
+     "blocks": [
+      {
+       "id": "pdrett",
+       "type": "text",
+       "settings": {
+        "content": "",
+        "muted": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

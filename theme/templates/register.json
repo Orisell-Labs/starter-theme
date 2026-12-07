@@ -1,0 +1,5 @@
+{
+  "sections": [
+    { "id": "register-main", "type": "account-form", "settings": { "mode": "register", "heading": "Create an account", "text": "Track orders and check out faster.", "button_label": "Create account", "switch_text": "Already have an account?", "switch_label": "Sign in" } }
+  ]
+}

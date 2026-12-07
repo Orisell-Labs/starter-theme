@@ -1,0 +1,67 @@
+{! schema !}
+{
+  "name": "Banner",
+  "icon": "panel-top",
+  "category": "media",
+  "settings": [
+    { "id": "image", "type": "image", "label": "Background image", "info": "A wide photo, about 2000 x 900. Leave empty for a colour band." },
+    { "id": "image_alt", "type": "text", "label": "Image description", "info": "Leave empty when the picture is only decoration.", "default": "" },
+    { "id": "mobile_image", "type": "image", "label": "Phone image", "info": "Optional. A taller crop shown on small screens." },
+    { "id": "bg_video", "type": "url", "label": "Background video", "info": "An MP4 or WebM file from your Files library. It plays muted and looping with a pause button; the background image is its poster and what visitors who prefer less motion see." },
+    { "id": "position", "type": "select", "label": "Image focus", "info": "Which part of the photo stays visible when it is cropped.", "default": "center", "options": ["center", "top", "bottom", "left", "right"] },
+    { "id": "priority", "type": "checkbox", "label": "Load this image first", "info": "Turn on for the banner at the very top of the page; it makes the page feel faster.", "default": false },
+    { "id": "overlay", "type": "select", "label": "Darken or lighten the image", "info": "Keeps the text readable on photos.", "default": "medium", "options": ["none", "light", "medium", "strong"] },
+    { "id": "tone", "type": "select", "label": "Text colour", "info": "Auto uses white text on photos and the theme colours on plain bands.", "default": "auto", "options": ["auto", "light", "dark"] },
+    { "id": "bg", "type": "select", "label": "Colour band (no image)", "default": "primary", "options": ["primary", "dark", "soft", "surface", "none"] },
+    { "id": "shape", "type": "select", "label": "Shape", "info": "Boxed sits inside the page width with rounded corners.", "default": "bleed", "options": ["bleed", "boxed"] },
+    { "id": "height", "type": "select", "label": "Height", "default": "large", "options": ["small", "medium", "large", "screen", "auto"] },
+    { "id": "align", "type": "select", "label": "Content alignment", "default": "start", "options": ["start", "center", "end"] },
+    { "id": "valign", "type": "select", "label": "Content position", "default": "center", "options": ["start", "center", "end"] },
+    { "id": "content_width", "type": "select", "label": "Content width", "default": "medium", "options": ["narrow", "medium", "wide"] }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Banner", "blocks": [
+      { "type": "heading", "settings": { "text": "Shop our products", "level": "h2", "size": "xlarge" } },
+      { "type": "text", "settings": { "size": "large" } },
+      { "type": "button", "settings": { "label": "Shop now", "page": "collection", "icon": "arrow-right", "icon_position": "end" } }
+    ] },
+    { "name": "Centered banner", "settings": { "align": "center", "bg": "dark" }, "blocks": [
+      { "type": "heading", "settings": { "text": "Explore the collection", "level": "h2", "size": "large" } },
+      { "type": "buttons", "settings": { "label1": "Shop now", "page1": "collection", "label2": "", "align": "center" } }
+    ] },
+    { "name": "Video banner", "settings": { "align": "center", "height": "large", "overlay": "strong" }, "blocks": [
+      { "type": "heading", "settings": { "text": "Watch it come to life", "level": "h2", "size": "xlarge" } },
+      { "type": "text", "settings": {} }
+    ] }
+  ],
+  "assets": ["blocks.css", "section-hero.css", "section-hero.js"]
+}
+{! endschema !}
+{! # Banner: a band with a background image or looping video, a darkening overlay and any blocks on top (heading, text, buttons ...).
+   Use it alone as a hero, or as the slides of a Slideshow block. Settings: image / mobile_image / bg_video / position (what to keep
+   when cropped), priority (load first: top banner only), overlay + tone (readability), bg (colour band when there is no image),
+   shape, height, align, valign, content_width. Images get srcset, a phone crop and explicit width/height; the video starts from
+   assets/section-hero.js and is replaced by its poster for visitors who prefer reduced motion. Style: assets/section-hero.css (.bn-*). !}
+{! assign media = block.settings.image or block.settings.bg_video !}
+{! assign light = block.settings.tone == "light" or (block.settings.tone == "auto" and media) !}
+<div class="blk bn bn-h-{! block.settings.height !} bn-a-{! block.settings.align !} bn-v-{! block.settings.valign !} bn-w-{! block.settings.content_width !} bn-shape-{! block.settings.shape !} bn-ov-{! block.settings.overlay !} bn-pos-{! block.settings.position !}{! if media !} has-media{! else !} bg-{! block.settings.bg !}{! end !}{! if light and media !} on-dark{! end !}{! if block.settings.tone == "dark" and media !} bn-tone-dark{! end !}"{! if block.settings.bg_video !} data-bn-video{! end !}>
+  {! if block.settings.image !}
+  <picture class="bn-media">
+    {! if block.settings.mobile_image !}<source media="(max-width: 699px)" srcset="{! block.settings.mobile_image | img_srcset("webp", 480, 720, 960) !}" sizes="100vw">{! end !}
+    <img src="{! block.settings.image | image_url(1600, "webp") !}" srcset="{! block.settings.image | img_srcset("webp", 640, 1024, 1600, 2200) !}" sizes="100vw" alt="{! block.settings.image_alt !}" width="1600" height="900"{! if block.settings.priority !} fetchpriority="high"{! else !} loading="lazy" decoding="async"{! end !}>
+  </picture>
+  {! end !}
+  {! if block.settings.bg_video !}
+  <video class="bn-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"{! if block.settings.image !} poster="{! block.settings.image | image_url(1600, "webp") !}"{! end !}><source src="{! block.settings.bg_video | safe_url !}"></video>
+  <button type="button" class="bn-vpause" data-bn-pause hidden aria-label="{! "marketing.banner.pause_video" | t !}" data-l-pause="{! "marketing.banner.pause_video" | t !}" data-l-play="{! "marketing.banner.play_video" | t !}"><span class="bn-ic-pause" aria-hidden="true"></span><span class="bn-ic-play" aria-hidden="true">{! "play" | icon(18) !}</span></button>
+  {! end !}
+  {! if media and block.settings.overlay != "none" !}<span class="bn-shade" aria-hidden="true"></span>{! end !}
+  <div class="bn-body">
+    <div class="bn-inner">
+      {! blocks !}
+      {! if editing and block.blocks.size == 0 !}<p class="blk-c-empty">{! "marketing.builder.add_to_banner" | t !}</p>{! end !}
+    </div>
+  </div>
+</div>

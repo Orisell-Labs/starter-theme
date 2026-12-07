@@ -1,0 +1,2 @@
+{! # ONE ICON from the active icon library (Theme settings > Icons). Args: name (canonical icon name such as "truck"), size (px, default 24), class (optional). The same name looks different in each library; an unknown name draws nothing. Always decorative (aria-hidden): put the meaning in text next to it. !}
+{! assign icon_size = size | default(24) !}{! assign icon_class = class | default("") !}{! name | icon(icon_size, icon_class) !}

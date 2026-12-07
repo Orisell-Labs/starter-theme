@@ -1,0 +1,77 @@
+/* Checkout, order confirmation and guest order status (sections/checkout.html, thank-you.html, order-track.html).
+   Mobile first: one column, the summary under the form; two columns from 900px with a sticky summary.
+   Only theme tokens (--c-*, --radius, --gap, --shadow) and logical properties, so dark mode and RTL follow the theme.
+   The cart summary classes (.cart-row, .cart-code, .cart-chip, .cart-trust) come from section-cart.css, which is
+   loaded with the cart; here they are redeclared in the small form the checkout needs so the page stands alone. */
+.co-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem}
+.co-back{display:inline-flex;align-items:center;gap:.4rem;color:var(--c-text);font-weight:500}
+[dir=rtl] .co-back svg{transform:scaleX(-1)}
+.co-layout{display:grid;gap:calc(1.5rem*var(--space-scale))}
+@media(min-width:900px){.co-layout{grid-template-columns:minmax(0,1fr) 24rem;align-items:start}.co-summary{position:sticky;inset-block-start:1.5rem}}
+.co-main{display:grid;gap:1rem;min-inline-size:0}
+.co-card{margin:0;padding:1.25rem;border:1px solid var(--c-border);border-radius:var(--radius);background:var(--c-surface);box-shadow:var(--shadow);display:grid;gap:1rem;min-inline-size:0}
+.co-card:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.co-card>legend{padding:0;float:left;inline-size:100%;margin-block-end:.25rem}
+.co-card>legend+*{clear:both}
+.co-card h2{font-size:1.15rem}
+.co-two{display:grid;gap:1rem}
+@media(min-width:600px){.co-two{grid-template-columns:1fr 1fr}}
+.co-signin{margin:0;font-size:.95rem}
+.co-options{display:grid;gap:.6rem}
+.co-option{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1.5px solid var(--c-border);border-radius:var(--radius);cursor:pointer;background:var(--c-surface)}
+.co-option:hover{border-color:var(--c-primary)}
+.co-option:has(input:checked){border-color:var(--c-primary);background:color-mix(in srgb,var(--c-primary) 8%,var(--c-surface))}
+.co-option:has(input:focus-visible){outline:2px solid var(--c-primary);outline-offset:2px}
+.co-option input{inline-size:1.15rem;block-size:1.15rem;accent-color:var(--c-primary);margin:0}
+.co-option-body{display:grid;gap:.15rem;min-inline-size:0}
+.co-option-name{font-weight:600}
+.co-option-sub{font-size:.88rem;overflow-wrap:anywhere}
+.co-option-price{font-weight:600;white-space:nowrap}
+.co-summary{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;display:grid;gap:1rem}
+.co-summary h2{font-size:1.2rem}
+.co-lines{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.co-line{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:center;gap:.75rem}
+.co-line-media{position:relative;display:block;inline-size:3.5rem;block-size:3.5rem;border-radius:var(--radius);background:var(--c-border);overflow:visible}
+.co-line-media img{inline-size:100%;block-size:100%;object-fit:cover;border-radius:var(--radius)}
+.co-line-qty{position:absolute;inset-block-start:-.4rem;inset-inline-end:-.4rem;min-inline-size:1.35rem;block-size:1.35rem;padding-inline:.3rem;border-radius:99px;background:var(--c-text);color:var(--c-surface);font-size:.75rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.co-line-info{display:grid;gap:.1rem;min-inline-size:0;font-size:.95rem}
+.co-line-title{font-weight:600;overflow-wrap:anywhere}
+.co-line-price{font-weight:600;white-space:nowrap}
+.co-totals{margin:0;display:grid;gap:.5rem}
+.co-summary .cart-row{display:flex;justify-content:space-between;gap:1rem}
+.co-summary .cart-row dt{color:var(--c-muted)}.co-summary .cart-row dd{margin:0;font-weight:600}
+.co-summary .cart-row-discount dd{color:var(--c-sale)}
+.co-summary .cart-row-total{border-block-start:1px solid var(--c-border);padding-block-start:.75rem;font-size:1.15rem}
+.co-summary .cart-row-total dt{color:var(--c-text);font-weight:700}
+.co-summary .cart-code label{display:block;font-weight:600;font-size:.9rem;margin-block-end:.35rem}
+.co-summary .cart-code-row{display:flex;gap:.5rem}.co-summary .cart-code-row input{flex:1;min-inline-size:0}
+.co-summary .cart-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.co-summary .cart-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .3rem .2rem .65rem;border-radius:99px;font-size:.85rem;font-weight:600;background:color-mix(in srgb,var(--c-primary) 12%,var(--c-surface))}
+.co-summary .cart-chip.is-bad{background:color-mix(in srgb,var(--c-sale) 12%,var(--c-surface));color:var(--c-sale)}
+.co-summary .cart-chip button{display:inline-flex;padding:.3rem;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.co-summary .cart-note{font-size:.85rem}
+.co-summary .cart-trust{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.85rem;color:var(--c-muted)}
+.co-summary .cart-trust li{display:flex;align-items:center;gap:.5rem}
+.co-actions{display:grid;gap:.6rem}
+.co-place{inline-size:100%;min-block-size:3.25rem;font-size:1.05rem}
+.co-update{inline-size:100%}
+[data-checkout-form].is-js .co-update{display:none}
+[data-checkout-form][aria-busy=true] .co-summary{opacity:.7}
+.co-extra .acct-check{display:flex;align-items:center;gap:.6rem}
+#co-errors:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.co-thanks{display:grid;gap:1.25rem;max-inline-size:60rem}
+.co-thanks-head{display:grid;justify-items:center;gap:.5rem;text-align:center;padding-block:1rem}
+.co-thanks-ico{color:var(--c-primary)}
+.co-thanks-lead{font-size:1.15rem;font-weight:600}
+.co-thanks-grid{display:grid;gap:1.25rem}
+@media(min-width:800px){.co-thanks-grid{grid-template-columns:minmax(0,1fr) 20rem;align-items:start}}
+.co-pay{display:grid;gap:.75rem;justify-items:start}
+.co-instructions{white-space:pre-line}
+.co-thanks-links{justify-content:center}
+.co-track-label{margin:0 0 1rem}
+@media(prefers-reduced-motion:reduce){.co-option{transition:none}}
+/* delivery and total are being worked out */
+[data-checkout-form][aria-busy=true] [data-co-live=shipping]{opacity:.6;transition:opacity .2s}
+.co-flash{animation:coFlash 1.6s ease-out 2}
+@keyframes coFlash{0%,100%{background:transparent}30%{background:color-mix(in srgb,var(--c-primary) 22%,transparent)}}
+@media(prefers-reduced-motion:reduce){.co-flash{animation:none;outline:2px solid var(--c-primary)}}

@@ -1,0 +1,25 @@
+/* SECTION: FOOTER (sections/footer.html). Columns: about, up to three menus, newsletter. Mobile first:
+   one column, two from 600px, auto-fit columns from 900px with the about and newsletter columns wider.
+   Customise colours with the Background setting; spacing scales with Theme settings > Layout > Spacing.
+   (.social and .pay are shared and live in theme.css.) */
+.site-footer{background:var(--c-surface);color:var(--c-text);border-block-start:1px solid var(--c-border);padding-block:calc(3rem*var(--space-scale)) 1.5rem}
+.ft-bg-default{background:var(--c-bg)}
+.ft-bg-dark{background:var(--c-text);color:var(--c-bg);border-color:transparent}
+.ft-bg-dark :is(a,.muted,.ft-h){color:inherit}
+.ft-bg-dark .btn-solid{background:var(--c-bg);color:var(--c-text);border-color:var(--c-bg)}
+.ft-grid{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:600px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.ft-grid{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}.ft-about,.ft-news{grid-column:span 2}}
+.ft-about{display:grid;gap:1rem;align-content:start}
+.ft-about .prose{color:var(--c-muted)}
+.ft-bg-dark .ft-about .prose{color:inherit}
+.ft-col{display:grid;gap:.75rem;align-content:start}
+.ft-h{font-family:var(--font-body);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c-muted)}
+:root[dir=rtl] .ft-h{letter-spacing:0}
+.ft-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.ft-col li a{display:inline-block;padding-block:.3rem;color:inherit;text-decoration:none}
+.ft-col li a:hover{color:var(--c-primary);text-decoration:underline}
+.ft-bg-dark .ft-col li a:hover{color:inherit}
+.ft-news .newsletter-form{max-inline-size:none}
+.ft-bottom{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-block-start:calc(2rem*var(--space-scale));padding-block-start:1.25rem;border-block-start:1px solid var(--c-border)}
+.ft-bg-dark .ft-bottom{border-color:color-mix(in srgb,currentColor 25%,transparent)}

@@ -1,0 +1,23 @@
+{! schema !}
+{
+  "name": "Rating",
+  "icon": "star",
+  "category": "text",
+  "settings": [
+    { "id": "value", "type": "select", "label": "Stars", "info": "Only choose a figure you can back up. Nothing is shown on the store while this is none.", "default": "none", "options": ["none", "5", "4.5", "4", "3.5", "3"] },
+    { "id": "label", "type": "text", "label": "Text beside the stars", "default": "" },
+    { "id": "count", "type": "text", "label": "Review count", "info": "Optional, shown in brackets after the text, e.g. 1,284 reviews.", "default": "" },
+    { "id": "url", "type": "url", "label": "Link", "info": "Optional: makes the rating a link, for example to your reviews page.", "default": "" },
+    { "id": "size", "type": "select", "label": "Size", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] }
+  ],
+  "presets": [ { "name": "Rating" }, { "name": "Four and a half stars", "settings": { "value": "4.5" } } ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! #
+  Rating block: a row of stars with a short text, for social proof near a heading, hero or product.
+  The stars are one text glyph row filled by the CSS variable --rating (styles in blocks.css), exposed to assistive technology as an image
+  labelled "Rated N out of 5" (locale key rating.label). The values are merchant-entered: this block does not read live reviews.
+  Customise: stars, text, optional count and link are settings. !}
+{! if block.settings.value != "none" !}<div class="blk blk-rating blk-rating-{! block.settings.size !} blk-align-{! block.settings.align !}">{! if block.settings.url !}<a class="blk-rating-link" href="{! block.settings.url | safe_url !}">{! end !}<span class="blk-stars" style="--rating:{! block.settings.value !}" role="img" aria-label="{! "rating.label" | t("value", block.settings.value) !}">★★★★★</span>{! if block.settings.label !} <span class="blk-rating-text">{! block.settings.label !}</span>{! end !}{! if block.settings.count !} <span class="blk-rating-text">({! block.settings.count !})</span>{! end !}{! if block.settings.url !}</a>{! end !}</div>{! elif editing !}<div class="blk blk-rating blk-c-empty">{! "marketing.builder.add_rating" | t !}</div>{! end !}

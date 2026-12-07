@@ -1,0 +1,65 @@
+{! schema !}
+{
+  "name": "Testimonials",
+  "category": "social-proof",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "What customers say" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "3", "options": ["2", "3", "4"] },
+    { "id": "swipe", "type": "checkbox", "label": "Swipe sideways on phones", "info": "Quotes sit in one scrollable row on small screens instead of stacking.", "default": false },
+    { "id": "style", "type": "select", "label": "Quote style", "default": "card", "options": ["card", "plain"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "surface", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Testimonial",
+      "settings": [
+        { "id": "text", "type": "textarea", "label": "Quote", "info": "Words a real customer said.", "default": "" },
+        { "id": "author", "type": "text", "label": "Author", "default": "" },
+        { "id": "role", "type": "text", "label": "Detail (city, product...)", "default": "" },
+        { "id": "rating", "type": "range", "label": "Star rating", "info": "0 hides the stars.", "default": 0, "min": 0, "max": 5 },
+        { "id": "image", "type": "image", "label": "Photo" },
+        { "id": "image_alt", "type": "text", "label": "Photo description", "default": "" }
+      ]
+    }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 9,
+  "presets": [
+    { "name": "Customer quotes", "blocks": [
+      { "type": "quote" },
+      { "type": "quote" },
+      { "type": "quote" }
+    ] }
+  ],
+  "assets": ["section-testimonials.css"]
+}
+{! endschema !}
+{! # Testimonials (legacy typed section; new pages use the Testimonials presets of the Custom section or a Slideshow of Quote blocks).
+   Settings: heading block, 2-4 columns, card or plain quotes, optional swipe row on phones. Each Quote block has the text, author,
+   detail, photo and an optional 0-5 star rating (read aloud with the rating.label translation). Style: assets/section-testimonials.css. !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}
+    <div class="grid cols-{! section.settings.columns !}{! if section.settings.swipe !} quotes-swipe{! end !}">
+      {! for block in section.blocks !}
+        {! if block.type == "quote" and not block.settings.text !}
+        {! if editing !}<p class="blk-c-empty">{! "marketing.builder.add_quote" | t !}</p>{! end !}
+        {! elif block.type == "quote" !}
+        <figure class="quote{! if section.settings.style == "plain" !} quote-plain{! else !} card{! end !}">
+          {! if block.settings.rating > 0 !}<p class="q-stars" role="img" aria-label="{! "rating.label" | t("value", block.settings.rating) !}">{! for s in "12345" | split("") | limit(block.settings.rating) !}<span class="q-star" aria-hidden="true">{! "star" | icon(18) !}</span>{! end !}</p>{! end !}
+          <blockquote>“{! block.settings.text !}”</blockquote>
+          <figcaption>
+            {! if block.settings.image !}<img src="{! block.settings.image | image_url(96, "webp") !}" alt="{! block.settings.image_alt !}" width="48" height="48" loading="lazy">{! end !}
+            <span><strong>{! block.settings.author !}</strong>{! if block.settings.role !}<br><span class="muted">{! block.settings.role !}</span>{! end !}</span>
+          </figcaption>
+        </figure>
+        {! else !}{! render_block block !}{! end !}
+      {! end !}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+{! schema !}
+{
+  "name": "Container",
+  "icon": "layout",
+  "category": "layout",
+  "settings": [
+    { "id": "tag", "type": "select", "label": "HTML element", "info": "Use header, footer or nav for page landmarks; section, article and aside for content areas.", "default": "div", "options": ["div", "section", "header", "footer", "nav", "aside", "article"] },
+    { "id": "aria_label", "type": "text", "label": "Accessible name", "info": "Read aloud for landmarks such as nav, aside and section.", "default": "" },
+    { "id": "layout", "type": "select", "label": "Layout", "info": "Stack puts elements under each other, Row side by side, Grid in equal columns.", "default": "stack", "options": ["stack", "row", "grid"] },
+    { "id": "columns", "type": "select", "label": "Grid columns", "default": "3", "options": ["1", "2", "3", "4", "5", "6"] },
+    { "id": "stack_on_mobile", "type": "checkbox", "label": "Stack on phones", "info": "Rows and grids become one column on small screens.", "default": true },
+    { "id": "wrap", "type": "checkbox", "label": "Wrap to the next line (row)", "default": true },
+    { "id": "equal", "type": "checkbox", "label": "Share the width equally (row)", "default": false },
+    { "id": "gap", "type": "select", "label": "Gap between elements", "default": "medium", "options": ["none", "small", "medium", "large", "xlarge"] },
+    { "id": "align", "type": "select", "label": "Align items", "default": "stretch", "options": ["stretch", "start", "center", "end"] },
+    { "id": "justify", "type": "select", "label": "Distribute items", "default": "start", "options": ["start", "center", "end", "between"] },
+    { "id": "text_align", "type": "select", "label": "Text alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "padding_top", "type": "select", "label": "Space above", "default": "none", "options": ["none", "small", "medium", "large", "xlarge"] },
+    { "id": "padding_bottom", "type": "select", "label": "Space below", "default": "none", "options": ["none", "small", "medium", "large", "xlarge"] },
+    { "id": "padding_start", "type": "select", "label": "Space at the start", "default": "none", "options": ["none", "small", "medium", "large", "xlarge"] },
+    { "id": "padding_end", "type": "select", "label": "Space at the end", "default": "none", "options": ["none", "small", "medium", "large", "xlarge"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "none", "options": ["none", "surface", "soft", "primary", "dark"] },
+    { "id": "bg_color", "type": "color", "label": "Custom background colour", "info": "Overrides the background choice above." },
+    { "id": "bg_image", "type": "image", "label": "Background image" },
+    { "id": "overlay", "type": "select", "label": "Darken the image", "info": "Keeps white text readable on photos.", "default": "medium", "options": ["none", "light", "medium", "strong"] },
+    { "id": "radius", "type": "select", "label": "Rounded corners", "default": "none", "options": ["none", "small", "medium", "large", "full"] },
+    { "id": "border", "type": "select", "label": "Border", "default": "none", "options": ["none", "thin", "thick"] },
+    { "id": "border_side", "type": "select", "label": "Border sides", "default": "all", "options": ["all", "top", "bottom"] },
+    { "id": "border_color", "type": "color", "label": "Border colour", "info": "Leave empty for the border colour of the theme." },
+    { "id": "shadow", "type": "checkbox", "label": "Shadow", "default": false },
+    { "id": "width", "type": "select", "label": "Width", "info": "Boxed follows the content width of the theme.", "default": "full", "options": ["full", "boxed", "narrow", "wide", "custom"] },
+    { "id": "custom_width", "type": "range", "label": "Custom width (px)", "default": 800, "min": 200, "max": 1600 },
+    { "id": "min_height", "type": "select", "label": "Minimum height", "default": "auto", "options": ["auto", "small", "medium", "large", "screen"] },
+    { "id": "sticky", "type": "checkbox", "label": "Stick to the top while scrolling", "default": false },
+    { "id": "anchor", "type": "text", "label": "Anchor name", "info": "Lets a link jump here, e.g. faq for #faq.", "default": "" },
+    { "id": "empty_text", "type": "text", "label": "Placeholder when empty", "info": "Shown in the editor only.", "default": "Add elements to this container." }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 40,
+  "presets": [
+    { "name": "Container" },
+    { "name": "Row", "settings": { "layout": "row", "align": "center" } },
+    { "name": "Three columns", "settings": { "layout": "grid", "columns": "3", "gap": "large" } },
+    { "name": "Two columns", "settings": { "layout": "grid", "columns": "2", "gap": "large", "align": "center" } },
+    { "name": "Card", "settings": { "bg": "surface", "padding_top": "medium", "padding_bottom": "medium", "padding_start": "medium", "padding_end": "medium", "radius": "medium", "border": "thin", "shadow": true }, "blocks": [
+      { "type": "heading", "settings": { "text": "Card title", "level": "h3" } },
+      { "type": "text", "settings": {} }
+    ] },
+    { "name": "Boxed band", "settings": { "width": "boxed", "gap": "large" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Container: the generic box of the page tree, like a div that can hold ANY blocks (even other containers, up to 8 levels). Layout stack (blocks under each
+   other), row (side by side, wrapping) or grid (1 to 6 equal columns, two on tablets, one on phones unless "Stack on phones" is off); gap, alignment, padding per
+   side, background colour or image with a darkening overlay, rounded corners, border, shadow, width (full, boxed, narrow, wide, custom), minimum height, sticky,
+   and an HTML element (div, section, header, footer, nav, aside, article) with an accessible name for landmarks. An anchor name lets links jump to it (#faq).
+   Style: assets/blocks.css (.blk-c-*). Spacing values are scaled by the theme spacing token. !}
+{! set tg = "div" !}{! if block.settings.tag == "section" or block.settings.tag == "header" or block.settings.tag == "footer" or block.settings.tag == "nav" or block.settings.tag == "aside" or block.settings.tag == "article" !}{! set tg = block.settings.tag !}{! end !}
+{! set shaded = block.settings.bg_image and block.settings.overlay != "none" !}
+<{! tg !}{! if block.settings.anchor !} id="{! block.settings.anchor !}"{! end !}{! if block.settings.aria_label !} aria-label="{! block.settings.aria_label !}"{! end !} class="blk blk-c blk-c-{! block.settings.layout !} blk-c-cols-{! block.settings.columns !} blk-c-gap-{! block.settings.gap !} blk-c-ai-{! block.settings.align !} blk-c-jc-{! block.settings.justify !} blk-align-{! block.settings.text_align !} blk-c-pt-{! block.settings.padding_top !} blk-c-pb-{! block.settings.padding_bottom !} blk-c-ps-{! block.settings.padding_start !} blk-c-pe-{! block.settings.padding_end !} blk-c-w-{! block.settings.width !} blk-c-mh-{! block.settings.min_height !} blk-c-r-{! block.settings.radius !}{! if block.settings.bg != "none" and not block.settings.bg_color !} bg-{! block.settings.bg !}{! end !}{! if block.settings.border != "none" !} blk-c-b-{! block.settings.border !} blk-c-bs-{! block.settings.border_side !}{! end !}{! if not block.settings.stack_on_mobile !} blk-c-nostack{! end !}{! if block.settings.wrap !} blk-c-wrap{! end !}{! if block.settings.equal !} blk-c-equal{! end !}{! if block.settings.shadow !} blk-c-shadow{! end !}{! if block.settings.sticky !} blk-c-sticky{! end !}{! if shaded !} has-image on-dark blk-c-ov-{! block.settings.overlay !}{! elif block.settings.bg_image !} has-image{! end !}" style="{! if block.settings.bg_color !}background:{! block.settings.bg_color | css_color !};{! end !}{! if block.settings.border_color and block.settings.border != "none" !}border-color:{! block.settings.border_color | css_color !};{! end !}{! if block.settings.width == "custom" !}max-inline-size:{! block.settings.custom_width !}px;{! end !}">
+  {! if block.settings.bg_image !}<img class="blk-c-bg" src="{! block.settings.bg_image | image_url(1600, "webp") !}" srcset="{! block.settings.bg_image | img_srcset("webp", 640, 1024, 1600) !}" sizes="100vw" alt="" loading="lazy">{! if shaded !}<span class="blk-c-shade" aria-hidden="true"></span>{! end !}{! end !}
+  {! blocks !}
+  {! if editing and block.blocks.size == 0 !}<p class="blk-c-empty">{! block.settings.empty_text !}</p>{! end !}
+</{! tg !}>

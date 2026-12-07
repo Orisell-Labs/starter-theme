@@ -1,0 +1,16 @@
+{! schema !}
+{
+  "name": "Site header",
+  "category": "navigation",
+  "legacy": true,
+  "settings": [],
+  "accepts": ["*"],
+  "max_blocks": 6,
+  "presets": [
+    {"name":"Header with menu","blocks":[{"type":"container","settings":{"tag":"header","bg":"surface","border":"thin","border_side":"bottom","sticky":true},"blocks":[{"type":"container","settings":{"width":"boxed","layout":"row","stack_on_mobile":false,"justify":"between","align":"center","gap":"small","padding_top":"small","padding_bottom":"small"},"blocks":[{"type":"logo","settings":{}},{"type":"menu","settings":{}},{"type":"container","settings":{"layout":"row","gap":"medium","align":"center"},"blocks":[{"type":"link","settings":{"label":"Search","page":"search","style":"plain","icon":"search","icon_only":true}},{"type":"link","settings":{"label":"Account","page":"account","style":"plain","icon":"user","icon_only":true}},{"type":"link","settings":{"label":"Cart","page":"cart","style":"plain","icon":"shopping-bag","icon_only":true}}]}]}]}]},
+    {"name":"Centered header","blocks":[{"type":"container","settings":{"tag":"header","bg":"surface","border":"thin","border_side":"bottom","sticky":true},"blocks":[{"type":"container","settings":{"width":"boxed","gap":"small","align":"center","text_align":"center","padding_top":"small","padding_bottom":"small"},"blocks":[{"type":"logo","settings":{}},{"type":"menu","settings":{"align":"center"}}]}]}]}
+  ],
+  "limits": { "max_per_page": 1 }
+}
+{! endschema !}
+{! blocks !}

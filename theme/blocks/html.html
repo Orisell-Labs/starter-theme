@@ -1,0 +1,15 @@
+{! schema !}
+{
+  "name": "Custom HTML",
+  "icon": "code",
+  "category": "advanced",
+  "settings": [
+    { "id": "code", "type": "textarea", "label": "HTML", "info": "Simple HTML only: scripts, styles, forms and embeds are removed for safety.", "default": "" },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] }
+  ],
+  "presets": [ { "name": "Custom HTML" } ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Custom HTML: paste a snippet of formatting HTML. It is cleaned by the richtext filter before it is shown, so scripts, styles, forms and embeds are removed; use it for tables, lists and simple markup. Settings: code and alignment. Style: assets/blocks.css (.prose). !}
+{! if block.settings.code !}<div class="blk blk-html prose blk-align-{! block.settings.align !}">{! block.settings.code | richtext !}</div>{! elif editing !}<div class="blk blk-html blk-c-empty">{! "marketing.builder.add_text" | t !}</div>{! end !}

@@ -1,0 +1,99 @@
+{! schema !}
+{
+  "name": "Order details",
+  "category": "commerce",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["order"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "info": "{number} becomes the order number.", "default": "Order {number}" },
+    { "id": "back_label", "type": "text", "label": "Back to orders link", "default": "All orders" },
+    { "id": "progress_heading", "type": "text", "label": "Progress heading", "default": "Order progress" },
+    { "id": "items_heading", "type": "text", "label": "Items heading", "default": "Items" },
+    { "id": "shipping_heading", "type": "text", "label": "Delivery address heading", "default": "Delivery address" },
+    { "id": "payment_heading", "type": "text", "label": "Payment and delivery heading", "default": "Payment and delivery" },
+    { "id": "help_text", "type": "richtext", "label": "Help text", "default": "<p>Questions about this order? Get in touch and quote the order number.</p>" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Order details" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-account.css"]
+}
+{! endschema !}
+{! # Order detail with a progress timeline built from the real timestamps (placed_at, dispatched_at, delivered_at, cancelled_at). order.lines[] carry title, variant_title, quantity, unit_price, line_total; ship_to, payment_method and shipping_method may be empty. !}
+{! assign num = order.number ?? order.name !}
+{! assign placed = order.placed_at ?? order.created_at !}
+{! assign placed_txt = placed | date("long") !}
+{! assign cancelled_txt = order.cancelled_at | date("long") !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container">
+    <header class="section-head ord-head">
+      <div>
+        <p class="eyebrow"><a href="{! base_url !}/account/orders{! url_query !}">{! section.settings.back_label !}</a></p>
+        <h1>{! section.settings.heading | replace("{number}", num ?? "") !}</h1>
+        <p class="muted">{! "pages.order.placed_on" | t("date", placed_txt) !}</p>
+      </div>
+      <div class="acct-order-badges">
+        {! if order.status !}<span class="acct-badge">{! order.status | capitalize !}</span>{! end !}
+        {! if order.payment_status and order.payment_status != order.status !}<span class="acct-badge acct-badge-soft">{! order.payment_status | capitalize !}</span>{! end !}
+        {! if order.fulfillment_status and order.fulfillment_status != order.status !}<span class="acct-badge acct-badge-soft">{! order.fulfillment_status | capitalize !}</span>{! end !}
+      </div>
+    </header>
+    {! if order.cancelled_at !}
+      <div class="alert alert-error" role="status"><p>{! "pages.order.cancelled_on" | t("date", cancelled_txt) !}</p></div>
+    {! else !}
+      <section class="card ord-progress" aria-labelledby="ord-progress-title">
+        <h2 id="ord-progress-title" class="visually-hidden">{! section.settings.progress_heading !}</h2>
+        <ol class="ord-steps">
+          <li class="ord-step is-done"><span class="ord-dot" aria-hidden="true">{! "check" | icon(14) !}</span><strong>{! "pages.order.step_placed" | t !}</strong><span class="muted">{! placed | date("short") !}</span></li>
+          <li class="ord-step{! if order.dispatched_at or order.delivered_at !} is-done{! end !}"><span class="ord-dot" aria-hidden="true">{! if order.dispatched_at or order.delivered_at !}{! "check" | icon(14) !}{! end !}</span><strong>{! "pages.order.step_shipped" | t !}</strong><span class="muted">{! if order.dispatched_at !}{! order.dispatched_at | date("short") !}{! else !}{! "pages.order.pending" | t !}{! end !}</span></li>
+          <li class="ord-step{! if order.delivered_at !} is-done{! end !}"><span class="ord-dot" aria-hidden="true">{! if order.delivered_at !}{! "check" | icon(14) !}{! end !}</span><strong>{! "pages.order.step_delivered" | t !}</strong><span class="muted">{! if order.delivered_at !}{! order.delivered_at | date("short") !}{! else !}{! "pages.order.pending" | t !}{! end !}</span></li>
+        </ol>
+      </section>
+    {! end !}
+    <div class="ord-layout">
+      <div class="card">
+        <h2>{! section.settings.items_heading !}</h2>
+        <ul class="ord-lines" role="list">
+          {! for l in order.lines | limit(100) !}
+            <li class="ord-line">
+              <div><p class="ord-line-title">{! l.title !}</p>{! if l.variant_title and l.variant_title != "Default Title" !}<p class="muted">{! l.variant_title !}</p>{! end !}<p class="muted">{! "pages.order.qty" | t("count", l.quantity ?? 1) !}{! if l.unit_price !} × {! l.unit_price | money !}{! end !}</p></div>
+              <p class="price">{! l.line_total | money !}</p>
+            </li>
+          {! end !}
+        </ul>
+        <dl class="ord-totals">
+          <div class="ord-row"><dt>{! "pages.cart.subtotal" | t !}</dt><dd>{! (order.subtotal ?? order.total) | money !}</dd></div>
+          {! if order.discount !}<div class="ord-row ord-discount"><dt>{! "pages.cart.discount" | t !}</dt><dd>−{! order.discount | money !}</dd></div>{! end !}
+          {! if order.shipping !}<div class="ord-row"><dt>{! "pages.cart.shipping" | t !}</dt><dd>{! order.shipping | money !}</dd></div>{! end !}
+          {! if order.tax !}<div class="ord-row"><dt>{! "pages.cart.tax" | t !}</dt><dd>{! order.tax | money !}</dd></div>{! end !}
+          <div class="ord-row ord-total"><dt>{! "pages.cart.total" | t !}</dt><dd>{! order.total | money !}</dd></div>
+        </dl>
+      </div>
+      <div class="ord-side">
+        {! if order.ship_to !}
+          <div class="card">
+            <h2>{! section.settings.shipping_heading !}</h2>
+            <address class="acct-address-body">
+              <strong>{! order.ship_to.name !}</strong>
+              <span>{! order.ship_to.line1 !}{! if order.ship_to.line2 !}, {! order.ship_to.line2 !}{! end !}</span>
+              <span>{! order.ship_to.city !}{! if order.ship_to.province !}, {! order.ship_to.province !}{! end !} {! order.ship_to.postal_code !}</span>
+              <span>{! order.ship_to.country !}</span>
+            </address>
+          </div>
+        {! end !}
+        {! if order.payment_method or order.shipping_method !}
+          <div class="card">
+            <h2>{! section.settings.payment_heading !}</h2>
+            <dl class="acct-dl">
+              {! if order.payment_method !}<div><dt>{! "pages.order.payment" | t !}</dt><dd>{! order.payment_method !}</dd></div>{! end !}
+              {! if order.shipping_method !}<div><dt>{! "pages.order.delivery" | t !}</dt><dd>{! order.shipping_method !}</dd></div>{! end !}
+            </dl>
+          </div>
+        {! end !}
+        <div class="prose muted">{! section.settings.help_text | richtext !}</div>
+      </div>
+    </div>
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

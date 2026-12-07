@@ -1,0 +1,74 @@
+{! schema !}
+{
+  "name": "Account dashboard",
+  "category": "account",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["customer"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "My account" },
+    { "id": "greeting", "type": "text", "label": "Greeting", "info": "{name} becomes the customer's name.", "default": "Welcome back, {name}" },
+    { "id": "orders_label", "type": "text", "label": "Orders card title", "default": "Orders" },
+    { "id": "orders_text", "type": "text", "label": "Orders card text", "default": "Track, review and reorder your purchases." },
+    { "id": "addresses_label", "type": "text", "label": "Addresses card title", "default": "Addresses" },
+    { "id": "addresses_text", "type": "text", "label": "Addresses card text", "default": "Manage where we deliver." },
+    { "id": "wishlist_label", "type": "text", "label": "Wishlist card title", "default": "Wishlist" },
+    { "id": "wishlist_text", "type": "text", "label": "Wishlist card text", "default": "Products you saved for later." },
+    { "id": "details_heading", "type": "text", "label": "Details heading", "default": "Your details" },
+    { "id": "password_heading", "type": "text", "label": "Change password heading", "default": "Change password" },
+    { "id": "signout_label", "type": "text", "label": "Sign out button", "default": "Sign out" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Account dashboard" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-account.css", "section-account.js"]
+}
+{! endschema !}
+{! # Customer dashboard. customer: name, email, phone, email_verified, orders_count, addresses[], default_address. The change-password form posts forms.password (current_password + new_password); sign out is the forms.logout POST. !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container">
+    <header class="section-head acct-bar">
+      <div>
+        <h1>{! section.settings.heading !}</h1>
+        <p class="muted">{! section.settings.greeting | replace("{name}", customer.first_name ?? customer.name ?? customer.email ?? "") !}</p>
+      </div>
+      <form action="{! forms.logout.action !}" method="post">
+        {! forms.logout.csrf_field !}
+        <button class="btn btn-outline" type="submit"><span class="btn-icon" aria-hidden="true">{! "log-out" | icon(18) !}</span><span>{! section.settings.signout_label !}</span></button>
+      </form>
+    </header>
+    {! if customer and not customer.email_verified and customer.email !}<div class="alert alert-error" role="status"><p>{! "pages.account.verify_notice" | t("email", customer.email) !}</p></div>{! end !}
+    <ul class="acct-tiles" role="list">
+      <li><a class="acct-tile" href="{! base_url !}/account/orders{! url_query !}"><span class="acct-tile-ico" aria-hidden="true">{! "package" | icon(24) !}</span><span class="acct-tile-body"><strong>{! section.settings.orders_label !}</strong><span class="muted">{! section.settings.orders_text !}</span></span><span class="acct-tile-count" aria-label="{! "pages.account.orders_count" | t("count", customer.orders_count ?? 0) !}">{! customer.orders_count ?? 0 !}</span></a></li>
+      <li><a class="acct-tile" href="{! base_url !}/account/addresses{! url_query !}"><span class="acct-tile-ico" aria-hidden="true">{! "map-pin" | icon(24) !}</span><span class="acct-tile-body"><strong>{! section.settings.addresses_label !}</strong><span class="muted">{! section.settings.addresses_text !}</span></span><span class="acct-tile-count" aria-label="{! "pages.account.addresses_count" | t("count", customer.addresses.size ?? 0) !}">{! customer.addresses.size ?? 0 !}</span></a></li>
+      <li><a class="acct-tile" href="{! base_url !}/account/wishlist{! url_query !}"><span class="acct-tile-ico" aria-hidden="true">{! "heart" | icon(24) !}</span><span class="acct-tile-body"><strong>{! section.settings.wishlist_label !}</strong><span class="muted">{! section.settings.wishlist_text !}</span></span></a></li>
+    </ul>
+    <div class="acct-cols">
+      <div class="card">
+        <h2>{! section.settings.details_heading !}</h2>
+        <dl class="acct-dl">
+          <div><dt>{! "pages.account.name" | t !}</dt><dd>{! customer.name ?? "" !}</dd></div>
+          <div><dt>{! "pages.account.email" | t !}</dt><dd>{! customer.email ?? "" !}</dd></div>
+          {! if customer.phone !}<div><dt>{! "pages.account.phone" | t !}</dt><dd>{! customer.phone !}</dd></div>{! end !}
+          {! if customer.default_address !}
+            <div><dt>{! "pages.account.default_address" | t !}</dt><dd>{! customer.default_address.name !}<br>{! customer.default_address.line1 !}{! if customer.default_address.line2 !}, {! customer.default_address.line2 !}{! end !}<br>{! customer.default_address.city !}{! if customer.default_address.postal_code !} {! customer.default_address.postal_code !}{! end !}</dd></div>
+          {! end !}
+        </dl>
+      </div>
+      <div class="card">
+        <h2>{! section.settings.password_heading !}</h2>
+        {! render "form-messages" form=forms.password !}
+        <form class="form" action="{! forms.password.action !}" method="post">
+          {! forms.password.csrf_field !}
+          <div class="field"><label for="pw-current">{! "pages.account.current_password" | t !}</label><input id="pw-current" name="current_password" type="password" autocomplete="current-password" required></div>
+          <div class="field">
+            <label for="pw-new">{! "pages.account.new_password" | t !}</label>
+            <div class="acct-pw"><input id="pw-new" name="new_password" type="password" autocomplete="new-password" required><button class="acct-pw-btn" type="button" hidden data-pw-toggle data-show="{! "pages.account.show_password" | t !}" data-hide="{! "pages.account.hide_password" | t !}" aria-label="{! "pages.account.show_password" | t !}" aria-pressed="false">{! "eye" | icon(18) !}</button></div>
+          </div>
+          <div><button class="btn btn-solid" type="submit">{! "pages.account.save_password" | t !}</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

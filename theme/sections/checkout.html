@@ -1,0 +1,219 @@
+{! schema !}
+{
+  "name": "Checkout",
+  "category": "commerce",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["checkout"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Checkout" },
+    { "id": "summary_heading", "type": "text", "label": "Summary heading", "default": "Order summary" },
+    { "id": "place_label", "type": "text", "label": "Place order button", "default": "Place order" },
+    { "id": "show_code", "type": "checkbox", "label": "Show the discount code box", "default": true },
+    { "id": "show_note", "type": "checkbox", "label": "Ask for an order note", "default": true },
+    { "id": "show_marketing", "type": "checkbox", "label": "Offer the news and offers checkbox", "default": true },
+    { "id": "show_trust", "type": "checkbox", "label": "Show trust badges", "default": true },
+    { "id": "trust_icon_1", "type": "icon", "label": "Badge 1 icon", "default": "lock" },
+    { "id": "trust_text_1", "type": "text", "label": "Badge 1 text", "default": "Secure checkout" },
+    { "id": "trust_icon_2", "type": "icon", "label": "Badge 2 icon", "default": "truck" },
+    { "id": "trust_text_2", "type": "text", "label": "Badge 2 text", "info": "For example your delivery promise. Hidden while empty.", "default": "" },
+    { "id": "trust_icon_3", "type": "icon", "label": "Badge 3 icon", "default": "rotate-ccw" },
+    { "id": "trust_text_3", "type": "text", "label": "Badge 3 text", "info": "For example your returns promise. Hidden while empty.", "default": "" },
+    { "id": "terms_text", "type": "text", "label": "Note above the button", "default": "" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Checkout page" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-checkout.css", "section-checkout.js"]
+}
+{! endschema !}
+{! # Hosted checkout. ONE <form> posts to forms.checkout (the platform route /checkout). It works without JavaScript: "Update totals" re-prices (delivery options appear once the city is known), "Place order" places the order, and the visually hidden FIRST submit button is "update" so pressing Enter never places an order by accident. With JavaScript (section-checkout.js) changes to the address, delivery and payment fields re-price in place. Regions marked data-co-live are the parts the script replaces. Data: checkout.values.*, checkout.errors.*, checkout.error_list[], checkout.lines[], totals in minor units, checkout.shipping_options[], checkout.payment_methods[], checkout.codes[]. The browser sends no amounts: only shown_total (the total the buyer saw) which the server compares with its own. !}
+{! assign e = checkout.errors !}
+{! # the action names the platform route understands !}
+{! assign act_update = "update" !}{! assign act_apply = "apply_code" !}{! assign act_place = "place" !}
+{! capture lbl_name !}{! "pages.checkout.name" | t !}{! end !}
+{! capture lbl_email !}{! "pages.checkout.email" | t !}{! end !}
+{! capture lbl_phone !}{! "pages.checkout.phone" | t !}{! end !}
+{! capture lbl_line1 !}{! "pages.checkout.line1" | t !}{! end !}
+{! capture lbl_line2 !}{! "pages.checkout.line2" | t !}{! end !}
+{! capture lbl_city !}{! "pages.checkout.city" | t !}{! end !}
+{! capture lbl_province !}{! "pages.checkout.province" | t !}{! end !}
+{! capture lbl_postal !}{! "pages.checkout.postal" | t !}{! end !}
+{! capture lbl_country !}{! "pages.checkout.country" | t !}{! end !}
+{! capture hint_country !}{! "pages.checkout.country_hint" | t !}{! end !}
+{! capture lbl_shop !}{! "pages.checkout.continue_shopping" | t !}{! end !}
+{! capture shop_href !}{! render "href" target="collection" !}{! end !}
+<section class="section pad-{! section.settings.padding !} checkout">
+  <div class="container">
+    <header class="section-head co-head">
+      <h1>{! section.settings.heading !}</h1>
+      <a class="co-back" href="{! checkout.cart_url | safe_url !}">{! "arrow-left" | icon(16) !}<span>{! "pages.checkout.back_to_cart" | t !}</span></a>
+    </header>
+    {! if checkout.empty !}
+      <div class="cart-empty">
+        <span class="cart-empty-ico" aria-hidden="true">{! "shopping-bag" | icon(48) !}</span>
+        <h2>{! "pages.checkout.empty_title" | t !}</h2>
+        <p class="muted">{! "pages.checkout.empty_text" | t !}</p>
+        <p>{! render "button" label=lbl_shop url=shop_href !}</p>
+      </div>
+    {! else !}
+      <div data-co-live="alerts">
+        {! if checkout.message !}<div class="alert alert-error" role="alert"><p>{! checkout.message !}</p></div>{! end !}
+        {! if checkout.error_list.size ?? 0 !}
+          <div class="alert alert-error" role="alert" id="co-errors" tabindex="-1">
+            <p><strong>{! "pages.checkout.errors_title" | t !}</strong></p>
+            <ul>{! for er in checkout.error_list | limit(12) !}<li><a href="#{! er.id !}">{! er.message !}</a></li>{! end !}</ul>
+          </div>
+        {! end !}
+        {! for u in checkout.unavailable | limit(10) !}<div class="alert alert-error" role="alert"><p>{! "pages.checkout.unavailable" | t("title", u.title) !}</p></div>{! end !}
+      </div>
+      <form class="co-form" id="checkout-form" action="{! forms.checkout.action !}" method="post" data-checkout-form data-updated-label="{! "pages.checkout.updated" | t("total", "{total}") !}">
+        {! forms.checkout.csrf_field !}
+        <input type="hidden" name="shown_total" value="{! checkout.shown_total !}">
+        <input type="hidden" name="idem" value="{! checkout.idempotency_key !}">
+        <button class="visually-hidden" type="submit" name="action" value="{! act_update !}" formnovalidate tabindex="-1" aria-hidden="true"></button>
+        <div class="co-layout">
+          <div class="co-main">
+            <fieldset class="co-card">
+              <legend><h2>{! "pages.checkout.contact" | t !}</h2></legend>
+              {! if not checkout.signed_in !}<p class="co-signin muted">{! "pages.checkout.have_account" | t !} <a href="{! checkout.login_url | safe_url !}">{! "pages.checkout.sign_in" | t !}</a></p>{! end !}
+              {! render "field" id="co-name" name="name" label=lbl_name value=checkout.values.name autocomplete="name" required=true error=e.contact_name !}
+              <div class="co-two">
+                {! render "field" id="co-email" name="email" type="email" label=lbl_email value=checkout.values.email autocomplete="email" inputmode="email" error=e.contact_email !}
+                {! render "field" id="co-phone" name="phone" type="tel" label=lbl_phone value=checkout.values.phone autocomplete="tel" inputmode="tel" error=e.contact_phone !}
+              </div>
+            </fieldset>
+            <fieldset class="co-card">
+              <legend><h2>{! "pages.checkout.address" | t !}</h2></legend>
+              {! if checkout.countries.size ?? 0 !}
+                <div class="field">
+                  <label for="co-country">{! "pages.checkout.country_name" | t !}</label>
+                  <select id="co-country" name="country" autocomplete="country"{! if e.address_country !} aria-invalid="true"{! end !}>
+                    {! for ct in checkout.countries !}<option value="{! ct.code !}"{! if ct.selected !} selected{! end !}>{! ct.name !}</option>{! end !}
+                  </select>
+                  {! if e.address_country !}<p class="field-error" id="co-country-err">{! e.address_country !}</p>{! end !}
+                </div>
+              {! else !}
+                {! render "field" id="co-country" name="country" label=lbl_country value=checkout.values.country autocomplete="country" hint=hint_country error=e.address_country !}
+              {! end !}
+              {! render "field" id="co-line1" name="line1" label=lbl_line1 value=checkout.values.line1 autocomplete="address-line1" required=true error=e.address_line1 !}
+              {! render "field" id="co-line2" name="line2" label=lbl_line2 value=checkout.values.line2 autocomplete="address-line2" !}
+              <div class="co-two">
+                <div data-co-trigger>{! render "field" id="co-city" name="city" label=lbl_city value=checkout.values.city autocomplete="address-level2" required=true error=e.address_city !}</div>
+                {! render "field" id="co-postal" name="postal_code" label=lbl_postal value=checkout.values.postal_code autocomplete="postal-code" !}
+              </div>
+              {! render "field" id="co-province" name="province" label=lbl_province value=checkout.values.province autocomplete="address-level1" !}
+            </fieldset>
+            <fieldset class="co-card" id="co-shipping" tabindex="-1" data-co-live="shipping">
+              <legend><h2>{! "pages.checkout.shipping" | t !}</h2></legend>
+              {! if checkout.shipping_options.size ?? 0 !}
+                <div class="co-options" role="radiogroup">
+                  {! for o in checkout.shipping_options | limit(20) !}
+                    <label class="co-option">
+                      <input type="radio" name="shipping_method_id" value="{! o.id !}"{! if o.selected !} checked{! end !} data-co-trigger>
+                      <span class="co-option-body">
+                        <span class="co-option-name">{! o.name !}</span>
+                        {! if o.min_days and o.max_days and o.min_days != o.max_days !}<span class="co-option-sub muted">{! "pages.checkout.eta" | t("min", o.min_days, "max", o.max_days) !}</span>
+                        {! elif o.max_days !}<span class="co-option-sub muted">{! "pages.checkout.eta_one" | t("max", o.max_days) !}</span>{! end !}
+                      </span>
+                      <span class="co-option-price">{! if o.price !}{! o.price | money !}{! else !}{! "pages.checkout.free" | t !}{! end !}</span>
+                    </label>
+                  {! end !}
+                </div>
+              {! else !}
+                <p class="muted">{! "pages.checkout.shipping_hint" | t !}</p>
+              {! end !}
+              {! if e.shipping_method_id !}<p class="field-error" id="co-shipping-err">{! e.shipping_method_id !}</p>{! end !}
+            </fieldset>
+            <fieldset class="co-card" id="co-payment" tabindex="-1" data-co-live="payment">
+              <legend><h2>{! "pages.checkout.payment" | t !}</h2></legend>
+              {! if checkout.payment_methods.size ?? 0 !}
+                <div class="co-options" role="radiogroup">
+                  {! for p in checkout.payment_methods | limit(12) !}
+                    <label class="co-option">
+                      <input type="radio" name="payment_method" value="{! p.code !}"{! if p.selected !} checked{! end !} data-co-trigger>
+                      <span class="co-option-body">
+                        <span class="co-option-name">{! p.label !}</span>
+                        {! if p.instructions !}<span class="co-option-sub muted">{! p.instructions !}</span>{! end !}
+                      </span>
+                      <span class="co-option-price">{! if p.fee !}+{! p.fee | money !}{! end !}</span>
+                    </label>
+                  {! end !}
+                </div>
+              {! else !}
+                <p class="muted">{! "pages.checkout.payment_none" | t !}</p>
+              {! end !}
+              {! if e.payment_method !}<p class="field-error" id="co-payment-err">{! e.payment_method !}</p>{! end !}
+            </fieldset>
+            {! if section.settings.show_note or section.settings.show_marketing !}
+              <div class="co-card co-extra">
+                {! if section.settings.show_note !}
+                  {! capture lbl_note !}{! "pages.checkout.note" | t !}{! end !}
+                  {! render "field" id="co-note" name="note" type="textarea" rows=3 label=lbl_note value=checkout.values.note error=e.note !}
+                {! end !}
+                {! if section.settings.show_marketing !}<label class="acct-check"><input type="checkbox" name="accepts_marketing" value="1"{! if checkout.accepts_marketing !} checked{! end !}><span>{! "pages.checkout.marketing" | t !}</span></label>{! end !}
+              </div>
+            {! end !}
+          </div>
+          <aside class="co-summary" aria-labelledby="co-summary-title">
+            <h2 id="co-summary-title">{! section.settings.summary_heading !}</h2>
+            <div data-co-live="summary">
+              <ul class="co-lines" role="list">
+                {! for l in checkout.lines | limit(100) !}
+                  <li class="co-line">
+                    <span class="co-line-media">{! if l.image !}<img src="{! l.image | image_url(120, "webp") !}" alt="" width="56" height="56" loading="lazy">{! end !}<span class="co-line-qty" aria-hidden="true">{! l.quantity !}</span></span>
+                    <span class="co-line-info"><span class="co-line-title">{! l.title !}</span>{! if l.variant_title and l.variant_title != "Default Title" !}<span class="muted">{! l.variant_title !}</span>{! end !}<span class="visually-hidden">{! "pages.checkout.qty" | t("count", l.quantity) !}</span></span>
+                    <span class="co-line-price">{! if l.discount !}<s class="price-compare">{! l.subtotal | money !}</s> {! end !}{! l.line_price | money !}</span>
+                  </li>
+                {! end !}
+              </ul>
+              {! if checkout.codes.size ?? 0 !}
+                <ul class="cart-chips" role="list">
+                  {! for c in checkout.codes | limit(5) !}
+                    <li class="cart-chip{! unless c.applied !} is-bad{! end !}">
+                      <span aria-hidden="true">{! "tag" | icon(14) !}</span>
+                      <span>{! c.code !}{! unless c.applied !} <span class="visually-hidden">({! "pages.checkout.code_not_applied" | t !})</span>{! end !}</span>
+                      <button type="submit" name="remove_code" value="{! c.code !}" formnovalidate aria-label="{! "pages.checkout.code_remove" | t("code", c.code) !}">{! "x" | icon(14) !}</button>
+                    </li>
+                  {! end !}
+                </ul>
+              {! end !}
+              <dl class="cart-totals co-totals">
+                <div class="cart-row"><dt>{! "pages.cart.subtotal" | t !}</dt><dd>{! checkout.subtotal | money !}</dd></div>
+                {! for d in checkout.discounts | limit(10) !}{! if d.amount !}<div class="cart-row cart-row-discount"><dt>{! d.title !}</dt><dd>−{! d.amount | money !}</dd></div>{! end !}{! end !}
+                {! if checkout.shipping_options.size ?? 0 !}<div class="cart-row"><dt>{! "pages.cart.shipping" | t !}</dt><dd>{! if checkout.shipping !}{! checkout.shipping | money !}{! else !}{! "pages.checkout.free" | t !}{! end !}</dd></div>{! end !}
+                {! if checkout.fee !}<div class="cart-row"><dt>{! "pages.checkout.fee" | t !}</dt><dd>{! checkout.fee | money !}</dd></div>{! end !}
+                {! if checkout.tax_total !}<div class="cart-row"><dt>{! "pages.cart.tax" | t !}</dt><dd>{! checkout.tax_total | money !}</dd></div>{! end !}
+                {! if checkout.rounding !}<div class="cart-row"><dt>{! "pages.checkout.rounding" | t !}</dt><dd>{! checkout.rounding | money !}</dd></div>{! end !}
+                <div class="cart-row cart-row-total"><dt>{! "pages.cart.total" | t !}</dt><dd data-co-total>{! checkout.total | money !}</dd></div>
+              </dl>
+            </div>
+            {! if section.settings.show_code !}
+              <div class="cart-code">
+                <label for="co-code">{! "pages.checkout.code_label" | t !}</label>
+                <div class="cart-code-row">
+                  <input id="co-code" type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64">
+                  <button class="btn btn-outline" type="submit" name="action" value="{! act_apply !}" formnovalidate>{! "pages.checkout.code_apply" | t !}</button>
+                </div>
+              </div>
+            {! end !}
+            {! if section.settings.terms_text !}<p class="cart-note muted">{! section.settings.terms_text !}</p>{! end !}
+            <div class="co-actions">
+              <button class="btn btn-solid co-place" type="submit" name="action" value="{! act_place !}" data-co-place><span class="btn-icon" aria-hidden="true">{! "lock" | icon(18) !}</span><span>{! section.settings.place_label !}</span></button>
+              <button class="btn btn-outline co-update" type="submit" name="action" value="{! act_update !}" formnovalidate>{! "pages.checkout.update" | t !}</button>
+            </div>
+            {! if section.settings.show_trust !}
+              <ul class="cart-trust" role="list">
+                {! if section.settings.trust_text_1 !}<li><span aria-hidden="true">{! section.settings.trust_icon_1 | icon(18) !}</span><span>{! section.settings.trust_text_1 !}</span></li>{! end !}
+                {! if section.settings.trust_text_2 !}<li><span aria-hidden="true">{! section.settings.trust_icon_2 | icon(18) !}</span><span>{! section.settings.trust_text_2 !}</span></li>{! end !}
+                {! if section.settings.trust_text_3 !}<li><span aria-hidden="true">{! section.settings.trust_icon_3 | icon(18) !}</span><span>{! section.settings.trust_text_3 !}</span></li>{! end !}
+              </ul>
+            {! end !}
+          </aside>
+        </div>
+        <div class="visually-hidden" role="status" aria-live="polite" data-co-status></div>
+      </form>
+    {! end !}
+  </div>
+  <div class="container tree-extra">{! blocks !}</div>
+</section>

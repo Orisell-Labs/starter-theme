@@ -1,0 +1,20 @@
+/* Orisell starter: "Image with text" (legacy section). One column on phones (image first), two columns from 900px.
+   Customising: .iwt-w-small / .iwt-w-large change the column split; .iwt-r-* the image shape; .iwt-card lets the text sit on a card
+   that overlaps the picture. The end position swaps the columns with `order`, so it mirrors correctly in right-to-left pages. */
+.iwt{display:grid;gap:calc(2rem*var(--space-scale));align-items:center}
+.iwt-v-start{align-items:start}
+.iwt-media img,.iwt-placeholder{inline-size:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;background:var(--c-border);display:block}
+.iwt-r-square .iwt-media img,.iwt-r-square .iwt-placeholder{aspect-ratio:1}
+.iwt-r-portrait .iwt-media img,.iwt-r-portrait .iwt-placeholder{aspect-ratio:3/4}
+.iwt-r-natural .iwt-media img{aspect-ratio:auto;block-size:auto}
+.iwt-body>*+*{margin-block-start:1rem}
+@media(min-width:900px){
+  .iwt{grid-template-columns:1fr 1fr;gap:calc(4rem*var(--space-scale))}
+  .iwt-end .iwt-media{order:2}
+  .iwt-w-small{grid-template-columns:5fr 7fr}.iwt-w-large{grid-template-columns:7fr 5fr}
+  .iwt-end.iwt-w-small{grid-template-columns:7fr 5fr}.iwt-end.iwt-w-large{grid-template-columns:5fr 7fr}
+  .iwt-card{gap:0}
+  .iwt-card .iwt-body{position:relative;z-index:1;background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:calc(2.5rem*var(--space-scale));margin-inline-start:-4rem}
+  .iwt-card.iwt-end .iwt-body{margin-inline-start:0;margin-inline-end:-4rem}
+}
+@media(max-width:899px){.iwt-card .iwt-body{background:var(--c-surface);color:var(--c-text);border-radius:var(--radius);padding:1.5rem;margin-block-start:-3rem;position:relative;margin-inline:1rem;box-shadow:var(--shadow)}}

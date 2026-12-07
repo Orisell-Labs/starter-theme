@@ -1,0 +1,21 @@
+{! # PRODUCT CARD used in every product grid. Args: item (a product object, required), sizes (CSS width hint for the picture, default two columns on phones and four on desktop), eager (true for cards above the fold), sold_out_label (optional override of the "Sold out" badge text).
+   Theme settings > Cards control: picture shape, second picture on hover, zoom, brand line, star rating. Markup is one <article> with one link, so a screen reader hears the title once and the picture is decorative (alt is empty on purpose). !}
+{! assign on_sale = item.compare_at_price and item.price and item.compare_at_price > item.price !}
+{! assign sold_out = item.available == false !}
+<article class="product-card">
+  <a href="{! base_url !}/products/{! item.handle | url_encode !}{! url_query !}" class="product-card-link">
+    <span class="product-card-media">
+      {! if item.image !}
+        <img class="pc-main" src="{! item.image | image_url(640, "webp") !}" srcset="{! item.image | img_srcset("webp", 320, 480, 640, 800) !}" sizes="{! sizes | default("(min-width: 900px) 25vw, 50vw") !}" alt="" width="640" height="640" loading="{! if eager !}eager{! else !}lazy{! end !}" decoding="async"{! if eager !} fetchpriority="high"{! end !}>
+        {! if tokens.product_hover_image and item.images and item.images.size > 1 !}<img class="pc-alt" src="{! item.images[1] | image_url(640, "webp") !}" srcset="{! item.images[1] | img_srcset("webp", 320, 480, 640, 800) !}" sizes="{! sizes | default("(min-width: 900px) 25vw, 50vw") !}" alt="" width="640" height="640" loading="lazy" decoding="async">{! end !}
+      {! else !}
+        <span class="product-card-ph" aria-hidden="true">{! "image" | icon(40) !}</span>
+      {! end !}
+      {! if sold_out or on_sale !}<span class="badge-stack">{! if sold_out !}<span class="badge badge-soldout">{! if sold_out_label !}{! sold_out_label !}{! else !}{! "product.sold_out" | t !}{! end !}</span>{! else !}<span class="badge badge-sale">{! "product.sale" | t !}</span>{! end !}</span>{! end !}
+    </span>
+    {! if tokens.show_vendor and item.vendor !}<span class="product-card-vendor">{! item.vendor !}</span>{! end !}
+    <h3 class="product-card-title">{! item.title !}</h3>
+  </a>
+  {! if tokens.show_rating and item.rating_count !}{! render "rating" value=item.rating count=item.rating_count !}{! end !}
+  <p class="product-card-price">{! render "price" amount=item.price compare=item.compare_at_price max_amount=item.price_max !}</p>
+</article>

@@ -1,0 +1,57 @@
+{! schema !}
+{
+  "name": "Order history",
+  "category": "account",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["orders", "pagination"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Your orders" },
+    { "id": "back_label", "type": "text", "label": "Back to account link", "default": "Back to my account" },
+    { "id": "empty_heading", "type": "text", "label": "No orders heading", "default": "No orders yet" },
+    { "id": "empty_text", "type": "text", "label": "No orders text", "default": "When you place an order it will show up here." },
+    { "id": "empty_button", "type": "text", "label": "No orders button", "default": "Start shopping" },
+    { "id": "more_label", "type": "text", "label": "Next page link", "default": "Show older orders" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Order history" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-account.css"]
+}
+{! endschema !}
+{! # Order history. orders[]: number, url, placed_at, status, payment_status, fulfillment_status, total, items_count. pagination is keyset: only next_url exists. Rows are cards so they stay readable on phones; on desktop they line up as a table-like grid. !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container">
+    <header class="section-head"><h1>{! section.settings.heading !}</h1><p><a href="{! base_url !}/account{! url_query !}">{! section.settings.back_label !}</a></p></header>
+    {! if orders.size ?? 0 !}
+      <ul class="acct-orders" role="list">
+        {! for o in orders | limit(100) !}
+          {! assign num = o.number ?? o.name ?? o.id !}
+          <li class="card acct-order">
+            <div class="acct-order-main">
+              <a class="acct-order-num" href="{! (o.url ?? (base_url + "/account/orders/" + num)) | safe_url !}">{! "pages.orders.number" | t("number", num) !}</a>
+              <time class="muted" datetime="{! (o.placed_at ?? o.created_at) | date("iso") !}">{! (o.placed_at ?? o.created_at) | date("long") !}</time>
+            </div>
+            <div class="acct-order-badges">
+              {! if o.status !}<span class="acct-badge">{! o.status | capitalize !}</span>{! end !}
+              {! if o.fulfillment_status and o.fulfillment_status != o.status !}<span class="acct-badge acct-badge-soft">{! o.fulfillment_status | capitalize !}</span>{! end !}
+            </div>
+            <p class="muted acct-order-items">{! "pages.orders.items" | t("count", o.items_count ?? 0) !}</p>
+            <p class="acct-order-total price">{! o.total | money !}</p>
+            <a class="acct-order-go" href="{! (o.url ?? (base_url + "/account/orders/" + num)) | safe_url !}" aria-label="{! "pages.orders.view" | t("number", num) !}">{! "chevron-right" | icon(20) !}</a>
+          </li>
+        {! end !}
+      </ul>
+      {! if pagination.next_url !}<p class="acct-more"><a class="btn btn-outline" href="{! pagination.next_url | safe_url !}">{! section.settings.more_label !}</a></p>{! end !}
+    {! else !}
+      <div class="acct-empty">
+        <span class="acct-empty-ico" aria-hidden="true">{! "package" | icon(48) !}</span>
+        <h2>{! section.settings.empty_heading !}</h2>
+        <p class="muted">{! section.settings.empty_text !}</p>
+        {! capture shop !}{! render "href" target="collection" !}{! end !}
+        <p>{! render "button" label=section.settings.empty_button url=shop !}</p>
+      </div>
+    {! end !}
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

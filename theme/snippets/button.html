@@ -1,0 +1,4 @@
+{! # BUTTON as a link. Args: label (required), url, style (solid, outline, soft, plain; default = Theme settings > Buttons), size (sm or lg), block (true = full width), icon (canonical icon name), icon_end (true = icon after the label), new_tab (true). Without a label nothing is drawn. For a real <button> in a form use class="btn btn-solid" yourself. !}
+{! if label !}
+<a href="{! url | default("#") !}" class="btn btn-{! style | default(tokens.button_style) | default("solid") !}{! if size !} btn-{! size !}{! end !}{! if block !} btn-block{! end !}"{! if new_tab !} target="_blank" rel="noopener"{! end !}>{! if icon and not icon_end !}<span class="btn-icon" aria-hidden="true">{! icon | icon(18) !}</span>{! end !}<span>{! label !}</span>{! if icon and icon_end !}<span class="btn-icon btn-icon-end" aria-hidden="true">{! icon | icon(18) !}</span>{! end !}</a>
+{! end !}

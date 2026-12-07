@@ -1,0 +1,21 @@
+/* Orisell starter: search page (sections/search-results.html). Search box, type tabs, non-product hit list, suggestions.
+   Product cards use section-collection-card.css; the pager reuses .col-pager from section-collection-products.css
+   (declared again here so the page does not depend on that file). Tokens only; logical properties (RTL safe). */
+.srch-form{display:flex;gap:.6rem;max-inline-size:38rem;margin-block-end:1.25rem}
+.srch-form input[type=search]{flex:1;min-inline-size:0}
+.srch-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-block-end:1rem}
+.srch-tab{display:inline-flex;align-items:center;min-block-size:2.5rem;padding:.3rem 1rem;border:1.5px solid var(--c-border);border-radius:999px;color:var(--c-text);text-decoration:none;background:var(--c-surface)}
+.srch-tab:hover{border-color:var(--c-text)}
+.srch-tab[aria-current=page]{background:var(--c-text);border-color:var(--c-text);color:var(--c-bg)}
+.srch-count{margin-block-end:1.5rem}
+.srch-list{list-style:none;margin:calc(2rem*var(--space-scale)) 0 0;padding:0;display:grid;gap:1rem}
+.srch-item{display:flex;gap:1rem;align-items:flex-start;padding-block-end:1rem;border-block-end:1px solid var(--c-border)}
+.srch-thumb{flex:none;inline-size:5rem;block-size:5rem;object-fit:cover;border-radius:var(--radius);background:var(--c-border)}
+.srch-title{font-size:1.15rem}
+.srch-title a{color:var(--c-text)}
+.srch-sugg{margin-block-start:calc(2.5rem*var(--space-scale))}
+.srch-sugg-t{font-size:1.15rem;margin-block-end:.75rem}
+.srch-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.srch-chip{display:inline-flex;align-items:center;min-block-size:2.5rem;padding:.3rem 1rem;border:1.5px solid var(--c-border);border-radius:999px;background:var(--c-surface);color:var(--c-text);text-decoration:none}
+.srch-chip:hover{border-color:var(--c-text)}
+.col-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-block-start:calc(2rem*var(--space-scale))}

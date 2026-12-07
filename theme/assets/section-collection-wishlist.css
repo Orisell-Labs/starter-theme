@@ -1,0 +1,6 @@
+/* Orisell starter: wishlist page (sections/wishlist-grid.html). A saved product is a catalogue card (section-collection-card.css)
+   plus a small Remove button underneath. Tokens only; logical properties (RTL safe). */
+.wl-item{display:flex;flex-direction:column;gap:.25rem;min-inline-size:0}
+.wl-remove .pd-link{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.9rem;color:var(--c-muted);background:none;border:0;cursor:pointer;padding:.5rem 0;min-block-size:2.75rem}
+.wl-remove .pd-link:hover span{text-decoration:underline}
+.empty .btn-row{justify-content:center;margin-block-start:1rem}

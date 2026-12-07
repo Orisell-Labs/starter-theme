@@ -1,0 +1,107 @@
+/* Orisell starter: hero styles. Loaded by the legacy "Hero banner" section and by the banner and slideshow blocks.
+
+   Three things live here, each with its own class prefix:
+   .hero-*  the old typed hero section (kept so existing stores render unchanged)
+   .bn-*    blocks/banner.html  : a full-width band with an image or background video, an overlay and content
+   .ss-*    blocks/slideshow.html: a scroll-snap carousel; any blocks can be slides (banners, quotes, images ...)
+
+   Customising: every colour comes from the theme tokens (--c-*), so recolouring the theme recolours the hero.
+   Change the heights in the --bn-h rules, the overlay strengths in the --bn-ov rules, the arrow size in .ss-btn.
+   Logical properties only (RTL safe); motion respects prefers-reduced-motion. The JS (section-hero.js) is optional:
+   without it a slideshow still scrolls and snaps by swipe, wheel or keyboard, and a video banner shows its poster. */
+
+/* ---------- legacy hero section ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center}
+.hero-small{min-block-size:14rem}.hero-medium{min-block-size:24rem}.hero-tall{min-block-size:min(38rem,80vh)}
+.hero-media{position:absolute;inset:0;z-index:-2;inline-size:100%;block-size:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.28))}
+.hero-body{padding-block:calc(3rem*var(--space-scale))}
+.hero-body>*+*{margin-block-start:1rem}
+.hero-body .btn-row{margin-block-start:1.75rem}
+.hero-text{max-inline-size:40rem;font-size:1.15rem}
+.text-center .hero-text{margin-inline:auto}
+.hero.text-end{text-align:end}.hero.text-end .btn-row{justify-content:flex-end}.hero.text-start .btn-row{justify-content:flex-start}
+.hero-screen{min-block-size:100vh}@supports(height:100svh){.hero-screen{min-block-size:100svh}}
+
+/* shared: text on photos or dark bands */
+.on-dark{color:#fff}
+.on-dark .eyebrow{color:#fff}
+.on-dark .btn-solid{background:#fff;color:#0b1b2b;border-color:#fff}
+.on-dark .btn-outline{color:#fff;border-color:#fff}
+.on-dark .btn-outline:hover{background:#fff;color:#0b1b2b}
+.on-dark a:not(.btn){color:#fff}
+.on-dark .muted{color:inherit;opacity:.9}
+
+/* ---------- banner block ---------- */
+.bn{--bn-h:26rem;--bn-w:42rem;--bn-ov:.45;position:relative;isolation:isolate;display:grid;overflow:hidden;min-block-size:var(--bn-h);border-radius:0}
+.bn-h-small{--bn-h:16rem}.bn-h-medium{--bn-h:24rem}.bn-h-large{--bn-h:min(38rem,80vh)}.bn-h-auto{--bn-h:0px}
+.bn-h-screen{--bn-h:100vh}@supports(height:100svh){.bn-h-screen{--bn-h:100svh}}
+.bn-w-narrow{--bn-w:30rem}.bn-w-wide{--bn-w:60rem}
+.bn.has-media{background:#1c1c1c}
+.bn-shape-boxed{inline-size:min(100% - 2rem,var(--container));margin-inline:auto;border-radius:calc(var(--radius)*2)}
+.bn-media,.bn-media img,.bn-video{position:absolute;inset:0;z-index:-2;inline-size:100%;block-size:100%;object-fit:cover}
+.bn-pos-top .bn-media img,.bn-pos-top .bn-video{object-position:top}.bn-pos-bottom .bn-media img,.bn-pos-bottom .bn-video{object-position:bottom}
+.bn-pos-left .bn-media img,.bn-pos-left .bn-video{object-position:left}.bn-pos-right .bn-media img,.bn-pos-right .bn-video{object-position:right}
+.bn-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,var(--bn-ov))}
+.bn-ov-none .bn-shade{display:none}.bn-ov-light{--bn-ov:.25}.bn-ov-medium{--bn-ov:.45}.bn-ov-strong{--bn-ov:.65}
+.bn-tone-dark .bn-shade{background:rgba(255,255,255,var(--bn-ov))}
+.bn-tone-dark{color:var(--c-text)}
+.bn-body{display:flex;flex-direction:column;inline-size:min(100% - 2rem,var(--container));margin-inline:auto;padding-block:calc(3rem*var(--space-scale))}
+.bn-v-start .bn-body{justify-content:flex-start}.bn-v-center .bn-body{justify-content:center}.bn-v-end .bn-body{justify-content:flex-end}
+.bn-inner{display:flex;flex-direction:column;gap:calc(1rem*var(--space-scale));max-inline-size:var(--bn-w);inline-size:100%}
+.bn-a-start .bn-inner{text-align:start;margin-inline-end:auto}
+.bn-a-center .bn-inner{text-align:center;margin-inline:auto}.bn-a-center .btn-row{justify-content:center}
+.bn-a-end .bn-inner{text-align:end;margin-inline-start:auto}.bn-a-end .btn-row{justify-content:flex-end}
+.bn .bn-inner>.blk,.bn .bn-inner>[data-gc-block]>.blk{margin-block-start:0}
+.bn .bn-inner>.blk-heading h1,.bn .bn-inner>[data-gc-block]>.blk-heading h1{text-wrap:balance}
+.bn-vpause{z-index:1;position:absolute;inset-block-end:.75rem;inset-inline-end:.75rem;display:inline-flex;align-items:center;justify-content:center;inline-size:2.75rem;block-size:2.75rem;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.bn-vpause:hover{background:rgba(0,0,0,.75)}
+.bn-vpause[hidden]{display:none}
+.bn-ic-play{display:none}[data-bn-video].is-paused .bn-ic-pause{display:none}[data-bn-video].is-paused .bn-ic-play{display:inline-flex}
+.bn-ic-pause,.bn-ic-play{align-items:center}
+/* Visitors who prefer less motion get the poster image, never the moving background. */
+@media(prefers-reduced-motion:reduce){.bn-video,.bn-vpause{display:none!important}}
+@media(max-width:699px){.bn-h-large{--bn-h:min(32rem,78vh)}.bn-body{padding-block:calc(2.25rem*var(--space-scale))}}
+/* inside a bento grid or a slide the banner fills its cell */
+.bt .bn{--bn-h:0px;block-size:100%}
+
+/* ---------- slideshow block ---------- */
+.ss{--ss-per:1;--ss-gap:0px;position:relative}
+.ss-gap-small{--ss-gap:.75rem}.ss-gap-medium{--ss-gap:1.5rem}.ss-gap-large{--ss-gap:2.5rem}
+@media(min-width:600px){.ss-per-3{--ss-per:2}.ss-per-2{--ss-per:2}}
+@media(min-width:960px){.ss-per-3{--ss-per:3}}
+.ss-track{display:flex;gap:var(--ss-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ss-track::-webkit-scrollbar{display:none}
+.ss-track:focus-visible{outline-offset:-3px}
+.ss-track>*{flex:0 0 calc((100% - (var(--ss-per) - 1)*var(--ss-gap))/var(--ss-per));min-inline-size:0;scroll-snap-align:start}
+.ss .ss-track>.blk,.ss .ss-track>[data-gc-block]>.blk{margin-block-start:0;block-size:100%}
+.ss-btn{display:inline-flex;align-items:center;justify-content:center;inline-size:2.75rem;block-size:2.75rem;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--c-surface) 90%,transparent);color:var(--c-text);box-shadow:var(--shadow);cursor:pointer;transition:background-color .15s}
+.ss-btn:hover{background:var(--c-surface)}
+.ss-btn[hidden],.ss-dots:empty{display:none}
+[dir=rtl] .ss-btn svg{transform:scaleX(-1)}
+.ss-pause .ss-ic-play,.ss.is-paused .ss-pause .ss-ic-pause{display:none}.ss.is-paused .ss-pause .ss-ic-play{display:inline-flex}
+.ss-pause span{display:inline-flex}
+/* the pause symbol is drawn with two borders so it needs no icon from the library */
+.ss-ic-pause,.bn-ic-pause{inline-size:.7rem;block-size:.9rem;border-inline:.22rem solid currentColor}
+.ss-dots{display:flex;align-items:center;gap:.1rem}
+.ss-dot{inline-size:1.5rem;block-size:1.5rem;padding:0;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:inherit}
+.ss-dot::after{content:"";inline-size:.6rem;block-size:.6rem;border-radius:999px;background:currentColor;opacity:.45;transition:inline-size .2s,opacity .2s}
+.ss-dot[aria-current=true]::after{inline-size:1.4rem;opacity:1}
+.ss-bar{display:none}
+.ss.is-ready .ss-bar{display:flex}
+/* controls over the slides: arrows at the sides, dots and pause in a dark pill at the bottom */
+.ss-pos-over .ss-bar{display:contents}
+.ss-pos-over:not(.is-ready) .ss-bar{display:none}
+.ss-pos-over .ss-prev,.ss-pos-over .ss-next{position:absolute;inset-block-start:50%;transform:translateY(-50%);z-index:2}
+.ss-pos-over .ss-prev{inset-inline-start:.75rem}.ss-pos-over .ss-next{inset-inline-end:.75rem}
+.ss-pos-over .ss-dots,.ss-pos-over .ss-pause{position:absolute;inset-block-end:.75rem;z-index:2;background:rgba(0,0,0,.55);color:#fff}
+.ss-pos-over .ss-dots{inset-inline-start:50%;translate:-50% 0;padding:.15rem .5rem;border-radius:999px}
+[dir=rtl] .ss-pos-over .ss-dots{translate:50% 0}
+.ss-pos-over .ss-pause{inset-inline-end:.75rem;inline-size:2.25rem;block-size:2.25rem;box-shadow:none}
+/* controls under the slides */
+.ss-pos-below .ss-bar{justify-content:center;align-items:center;gap:.75rem;margin-block-start:1rem}
+.ss-pos-below .ss-dots{color:var(--c-text)}
+.ss-pos-below .ss-btn{box-shadow:none;border:1px solid var(--c-border)}
+@media(max-width:599px){.ss-pos-over .ss-prev,.ss-pos-over .ss-next{display:none}}
+@media(prefers-reduced-motion:reduce){.ss-track{scroll-behavior:auto}.ss-dot::after{transition:none}}
+@media(min-width:600px){.ss-pos-over .bn-body{inline-size:min(100% - 8rem,var(--container))}}

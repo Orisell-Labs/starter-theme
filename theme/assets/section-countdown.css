@@ -1,0 +1,11 @@
+/* Orisell starter: countdown styles (sections/countdown.html and blocks/countdown.html). Four boxes (days, hours, minutes, seconds)
+   with tabular figures so the digits do not jitter every second. Customising: box size = the minmax() in .countdown-grid,
+   number size = the clamp() on dd, box look = the border rule. Boxes use currentColor, so they follow light, dark and brand backgrounds. */
+.countdown-date{margin-block-end:1rem;font-weight:600}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,5.5rem));gap:.75rem;justify-content:center;margin:0 0 1.5rem}
+.countdown-grid[hidden]{display:none}
+.countdown-grid>div{display:flex;flex-direction:column;border:1.5px solid currentColor;border-radius:var(--radius);padding:.75rem .25rem}
+.countdown-grid dd{margin:0;font-family:var(--font-heading);font-weight:var(--heading-weight);font-size:clamp(1.5rem,5vw,2.25rem);font-variant-numeric:tabular-nums;line-height:1.1}
+.countdown-grid dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;order:2}
+.countdown-expired{font-weight:600;margin-block-end:1rem}
+@media(max-width:420px){.countdown-grid{gap:.5rem}.countdown-grid dt{font-size:.65rem;letter-spacing:.03em}}

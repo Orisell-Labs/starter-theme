@@ -1,0 +1,20 @@
+{
+ "sections": [
+  {
+   "id": "announcement",
+   "type": "announcement-bar",
+   "settings": {
+    "show": true,
+    "text": "",
+    "icon": "truck"
+   },
+   "blocks": []
+  },
+  {
+   "id": "header-main",
+   "type": "header",
+   "settings": {},
+   "blocks": []
+  }
+ ]
+}

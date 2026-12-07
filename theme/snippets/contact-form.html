@@ -1,0 +1,23 @@
+{! # CONTACT FORM, shared by the Contact form section and by a content page whose template is "contact". Args: form (forms.contact), uid (makes the field ids unique), show_phone, show_subject, button_label, success_heading, success_text. The platform adds a signed form token and an off-screen honeypot through csrf_field; after a good post the page reloads with form.success, after a bad one with form.errors and the values to refill. !}
+<div class="card pg-form" id="contact-form">
+  {! if form.success !}
+    <div class="pg-sent" role="status">
+      <span class="pg-sent-ico" aria-hidden="true">{! "circle-check" | icon(40) !}</span>
+      <h2>{! success_heading !}</h2>
+      <p class="muted">{! form.message ?? success_text !}</p>
+    </div>
+  {! else !}
+    {! render "form-messages" form=form !}
+    <form class="form" action="{! form.action !}" method="post">
+      {! form.csrf_field !}
+      <div class="pg-two">
+        <div class="field"><label for="ct-name-{! uid !}">{! "pages.contact.name" | t !}</label><input id="ct-name-{! uid !}" name="name" type="text" autocomplete="name" required value="{! form.values.name !}"></div>
+        <div class="field"><label for="ct-email-{! uid !}">{! "pages.contact.email" | t !}</label><input id="ct-email-{! uid !}" name="email" type="email" autocomplete="email" required value="{! form.values.email !}"></div>
+      </div>
+      {! if show_phone !}<div class="field"><label for="ct-phone-{! uid !}">{! "pages.contact.phone" | t !} <span class="field-req">({! "pages.account.optional" | t !})</span></label><input id="ct-phone-{! uid !}" name="phone" type="tel" autocomplete="tel" value="{! form.values.phone !}"></div>{! end !}
+      {! if show_subject !}<div class="field"><label for="ct-subject-{! uid !}">{! "pages.contact.subject" | t !}</label><input id="ct-subject-{! uid !}" name="subject" type="text" value="{! form.values.subject !}"></div>{! end !}
+      <div class="field"><label for="ct-msg-{! uid !}">{! "pages.contact.message" | t !}</label><textarea id="ct-msg-{! uid !}" name="message" rows="6" required>{! form.values.message !}</textarea></div>
+      <div><button class="btn btn-solid" type="submit">{! button_label !}</button></div>
+    </form>
+  {! end !}
+</div>

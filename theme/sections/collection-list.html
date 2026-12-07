@@ -1,0 +1,60 @@
+{! schema !}
+{
+  "name": "Collection list",
+  "category": "products",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["collections"],
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Shop by collection" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "as_page_title", "type": "checkbox", "label": "Use the heading as the page title", "info": "Turn on when this is the main section of the page.", "default": false },
+    { "id": "limit", "type": "range", "label": "Collections to show", "default": 6, "min": 1, "max": 24 },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "3", "options": ["2", "3", "4"] },
+    { "id": "card_style", "type": "select", "label": "Card style", "info": "Below: title under the picture. Overlay: title on top of the picture.", "default": "below", "options": ["below", "overlay"] },
+    { "id": "image_ratio", "type": "select", "label": "Picture shape", "default": "landscape", "options": ["landscape", "square", "portrait"] },
+    { "id": "show_count", "type": "checkbox", "label": "Show the number of products", "default": true },
+    { "id": "count_text", "type": "text", "label": "Product count text", "info": "{n} becomes the number of products.", "default": "{n} products" },
+    { "id": "show_description", "type": "checkbox", "label": "Show a short description", "default": false },
+    { "id": "empty_text", "type": "text", "label": "Text when there are no collections", "default": "No collections yet." },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Collection grid" },
+    { "name": "Four collections", "settings": { "limit": 4, "columns": "4", "image_ratio": "square" } },
+    { "name": "Overlay collection cards", "settings": { "card_style": "overlay", "show_count": false } }
+  ],
+  "assets": ["section-collection-list.css"]
+}
+{! endschema !}
+{! #
+  Collection list: a grid of collection cards (picture, title, product count). Used on the Collections page and the home page.
+  Data: collections (each with handle, title, optional image, description and products).
+  Cards without a picture show a neutral tile (the title stays readable in both colour modes).
+  Customise: card style (title below or over the picture), picture shape and count text are settings; colours come from tokens. !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text is_title=section.settings.as_page_title !}
+    {! if collections.size > 0 !}
+      <ul class="grid cols-{! section.settings.columns !} clist clist-{! section.settings.card_style !} clist-r-{! section.settings.image_ratio !}">
+        {! for c in collections | limit(section.settings.limit) !}
+          <li>
+            <a class="clist-card" href="{! c | collection_url !}">
+              <span class="clist-media">{! if c.image !}<img src="{! c.image | image_url(640, "webp") !}" srcset="{! c.image | img_srcset("webp", 320, 480, 640, 960) !}" sizes="(min-width: 900px) 33vw, 100vw" alt="{! c.image.alt !}"{! if c.image.object_position !} style="object-position:{! c.image.object_position !}"{! end !} loading="lazy" decoding="async">{! end !}</span>
+              <span class="clist-body">
+                <span class="clist-title">{! c.title !}</span>
+                {! if section.settings.show_count and c.products.size > 0 !}<span class="clist-count">{! section.settings.count_text | replace("{n}", (c.products_count ?? c.products.size)) !}</span>{! end !}
+                {! if section.settings.show_description and c.description !}<span class="clist-desc">{! c.description | truncate(90) !}</span>{! end !}
+              </span>
+            </a>
+          </li>
+        {! end !}
+      </ul>
+    {! else !}
+      <p class="empty">{! section.settings.empty_text !}</p>
+    {! end !}
+  </div>
+<div class="container tree-extra">{! blocks !}</div>
+</section>

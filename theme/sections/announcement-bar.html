@@ -1,0 +1,37 @@
+{! schema !}
+{
+  "name": "Announcement bar",
+  "category": "navigation",
+  "settings": [
+    { "id": "show", "type": "checkbox", "label": "Show bar", "default": true },
+    { "id": "text", "type": "text", "label": "Message", "info": "Your own announcement, for example an offer or delivery news. The bar is hidden while this is empty.", "default": "" },
+    { "id": "link", "type": "url", "label": "Link (optional)", "info": "Makes the whole message a link." },
+    { "id": "text_2", "type": "text", "label": "Second message", "info": "Optional. With two or three messages the bar rotates by itself (it pauses on hover or focus, and shows all messages at once for visitors who prefer less motion).", "default": "" },
+    { "id": "link_2", "type": "url", "label": "Second message link" },
+    { "id": "text_3", "type": "text", "label": "Third message", "default": "" },
+    { "id": "link_3", "type": "url", "label": "Third message link" },
+    { "id": "icon", "type": "icon", "label": "Icon", "info": "Shown before every message.", "default": "" },
+    { "id": "seconds", "type": "range", "label": "Seconds per message", "default": 5, "min": 3, "max": 12 },
+    { "id": "background", "type": "color", "label": "Background", "info": "Leave empty to use the brand colour of the theme." },
+    { "id": "text_color", "type": "color", "label": "Text colour", "info": "Leave empty to use the theme's text-on-brand colour." }
+  ],
+  "presets": [ { "name": "Announcement bar" }, { "name": "Rotating announcements", "settings": { "icon": "truck" } } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-announcement.css"]
+}
+{! endschema !}
+{! # SECTION: ANNOUNCEMENT BAR. One to three short messages above the header. Rotation is pure CSS (assets/section-announcement.css): every message sits in the same grid cell and fades in turn, so there is no JavaScript and no layout jump. Colours default to the theme's brand colours (dark mode aware); set your own to override. !}
+{! if section.settings.show and section.settings.text !}
+{! assign an_n = 1 !}{! if section.settings.text_2 !}{! assign an_n = an_n + 1 !}{! end !}{! if section.settings.text_3 !}{! assign an_n = an_n + 1 !}{! end !}
+{! assign an_t = an_n * section.settings.seconds !}
+<div class="announcement ann ann-n{! an_n !} bg-primary" role="region" aria-label="{! "announcement.label" | t !}" style="--sp:{! section.settings.seconds !};--T:{! an_t !};{! if section.settings.background !}background:{! section.settings.background | css_color !};{! end !}{! if section.settings.text_color !}color:{! section.settings.text_color | css_color !};{! end !}">
+  <div class="container ann-track">
+    {! assign an_i = 0 !}
+    <p class="ann-slide" style="--i:{! an_i !}">{! if section.settings.icon !}<span class="ann-ico" aria-hidden="true">{! section.settings.icon | icon(16) !}</span>{! end !}{! if section.settings.link !}<a href="{! section.settings.link | safe_url !}">{! section.settings.text !}</a>{! else !}{! section.settings.text !}{! end !}</p>
+    {! if section.settings.text_2 !}{! assign an_i = an_i + 1 !}<p class="ann-slide" style="--i:{! an_i !}">{! if section.settings.icon !}<span class="ann-ico" aria-hidden="true">{! section.settings.icon | icon(16) !}</span>{! end !}{! if section.settings.link_2 !}<a href="{! section.settings.link_2 | safe_url !}">{! section.settings.text_2 !}</a>{! else !}{! section.settings.text_2 !}{! end !}</p>{! end !}
+    {! if section.settings.text_3 !}{! assign an_i = an_i + 1 !}<p class="ann-slide" style="--i:{! an_i !}">{! if section.settings.icon !}<span class="ann-ico" aria-hidden="true">{! section.settings.icon | icon(16) !}</span>{! end !}{! if section.settings.link_3 !}<a href="{! section.settings.link_3 | safe_url !}">{! section.settings.text_3 !}</a>{! else !}{! section.settings.text_3 !}{! end !}</p>{! end !}
+  </div>
+</div>
+{! elif editing and section.settings.show !}
+<p class="blk-c-empty">{! "marketing.builder.add_announcement" | t !}</p>
+{! end !}

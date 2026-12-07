@@ -1,0 +1,308 @@
+{! schema !}
+{
+  "name": "Product detail",
+  "category": "products",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["product", "products", "reviews", "customer"],
+  "settings": [
+    { "id": "show_vendor", "type": "checkbox", "label": "Show vendor", "default": true },
+    { "id": "show_rating", "type": "checkbox", "label": "Show rating summary", "default": true },
+    { "id": "show_description", "type": "checkbox", "label": "Show description", "default": true },
+    { "id": "description_style", "type": "select", "label": "Description style", "info": "Inline shows it above the buy button; Accordion folds it below the buy button.", "default": "inline", "options": ["inline", "accordion"] },
+    { "id": "show_stock", "type": "checkbox", "label": "Show stock level", "default": true },
+    { "id": "in_stock_text", "type": "text", "label": "In stock text", "default": "In stock" },
+    { "id": "low_stock_text", "type": "text", "label": "Low stock text", "info": "{n} becomes the number left.", "default": "Only {n} left" },
+    { "id": "low_stock_threshold", "type": "range", "label": "Low stock below", "info": "Show the low stock text when fewer than this many remain.", "default": 5, "min": 2, "max": 20 },
+    { "id": "sold_out_text", "type": "text", "label": "Sold out text", "default": "Sold out" },
+    { "id": "show_sku", "type": "checkbox", "label": "Show SKU", "default": true },
+    { "id": "sale_text", "type": "text", "label": "Sale badge text", "info": "{n} becomes the percentage saved. Leave empty to hide the badge.", "default": "Save {n}%" },
+    { "id": "gallery_layout", "type": "select", "label": "Gallery layout", "info": "Thumbnails: one large picture with a strip of small ones. Stacked: every picture in a grid on large screens.", "default": "thumbnails", "options": ["thumbnails", "stacked"] },
+    { "id": "gallery_ratio", "type": "select", "label": "Picture shape", "default": "square", "options": ["square", "portrait", "contain"] },
+    { "id": "enable_zoom", "type": "checkbox", "label": "Open pictures full screen with zoom", "default": true },
+    { "id": "option_style", "type": "select", "label": "Option picker", "info": "Colour options with a real colour name always show swatches.", "default": "pills", "options": ["pills", "dropdown"] },
+    { "id": "swatch_names", "type": "text", "label": "Swatch option names", "info": "Option names (comma separated) drawn as colour swatches when the value is a colour such as Red or #ff0000.", "default": "color, colour" },
+    { "id": "quantity_label", "type": "text", "label": "Quantity label", "default": "Quantity" },
+    { "id": "show_quantity", "type": "checkbox", "label": "Show quantity picker", "default": true },
+    { "id": "button_label", "type": "text", "label": "Add to cart button", "default": "Add to cart" },
+    { "id": "sold_out_button", "type": "text", "label": "Sold out button", "default": "Sold out" },
+    { "id": "add_behavior", "type": "select", "label": "After adding to cart", "info": "Stay: remain on the product and show a confirmation. Cart: open the cart.", "default": "stay", "options": ["stay", "cart"] },
+    { "id": "show_buy_now", "type": "checkbox", "label": "Show Buy it now button", "info": "Adds the product and opens the cart straight away.", "default": true },
+    { "id": "buy_now_label", "type": "text", "label": "Buy it now button", "default": "Buy it now" },
+    { "id": "sticky_bar", "type": "checkbox", "label": "Sticky add to cart bar on phones", "default": true },
+    { "id": "show_wishlist", "type": "checkbox", "label": "Show wishlist button", "default": true },
+    { "id": "wishlist_label", "type": "text", "label": "Wishlist button", "default": "Save to wishlist" },
+    { "id": "show_share", "type": "checkbox", "label": "Show share links", "default": true },
+    { "id": "shipping_note", "type": "richtext", "label": "Note under the button", "info": "Your own delivery or returns promise, if you want to show one.", "default": "" },
+    { "id": "show_reviews", "type": "checkbox", "label": "Show customer reviews", "info": "The reviews you approved, with your replies.", "default": true },
+    { "id": "reviews_heading", "type": "text", "label": "Reviews heading", "default": "Customer reviews" },
+    { "id": "show_review_form", "type": "checkbox", "label": "Show Write a review form", "info": "Only signed-in customers can write a review; visitors are asked to sign in.", "default": true },
+    { "id": "show_related", "type": "checkbox", "label": "Show related products", "default": true },
+    { "id": "related_heading", "type": "text", "label": "Related products heading", "default": "You may also like" },
+    { "id": "related_count", "type": "range", "label": "Related products to show", "default": 4, "min": 2, "max": 8 },
+    { "id": "structured_data", "type": "checkbox", "label": "Add search engine product data", "info": "Marks up name, price, stock and rating so Google can show rich results.", "default": true },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Product page" },
+    { "name": "Stacked gallery", "settings": { "gallery_layout": "stacked", "description_style": "accordion" } },
+    { "name": "Minimal product", "settings": { "show_stock": false, "show_vendor": false, "show_sku": false, "show_share": false, "show_related": false, "show_review_form": false } }
+  ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-product-detail.css", "section-collection-card.css", "section-product-detail.js", "section-collection-products.js"]
+}
+{! endschema !}
+{! #
+  Product detail: the whole product page (gallery, buy box, info, related products).
+  Data: product (variants, options, media, rating) and products (for related items), both declared in "needs".
+  Progressive enhancement: with JavaScript off the gallery is a swipeable strip, the options are one plain variant
+  dropdown and the form still posts to the cart. assets/section-product-detail.js upgrades it (thumbnails, option
+  pickers, live price and stock, quantity buttons, sticky bar, full screen zoom, copy link).
+  Customise: every label is a setting or a translation (locale keys product.* and catalog.*); colours, radius and
+  spacing come from the theme tokens. Product data for search engines is written as microdata (itemscope / itemprop)
+  on the elements themselves, no script needed.
+  Extra elements: drop library blocks into the section (accordion for shipping and returns, icon_text for trust badges). !}
+{! assign sel = (product.variants | where("is_default", true) | first) ?? (product.variants | first) !}
+{! if sel and not sel.available !}{! assign sel = (product.variants | where("available", true) | first) ?? sel !}{! end !}
+{! for v in product.variants !}{! if v.id == request.query.variant !}{! assign sel = v !}{! end !}{! end !}
+{! assign cur_price = (sel.price) ?? product.price !}
+{! assign cur_compare = product.compare_at_price !}{! if sel !}{! assign cur_compare = sel.compare_at_price !}{! end !}
+{! assign cur_avail = product.available !}{! if sel !}{! assign cur_avail = sel.available !}{! end !}
+{! assign cur_inv = (sel.inventory) ?? product.inventory ?? 0 !}
+{! assign cur_pct = 0 !}{! if cur_compare and cur_compare > cur_price !}{! assign cur_pct = ((cur_compare - cur_price) * 100 / cur_compare) | round !}{! end !}
+{! assign cur_sku = (sel.sku) ?? product.sku !}
+{! assign swatch_all = "," + (section.settings.swatch_names | downcase | replace(" ", "")) + "," !}
+{! assign has_options = (product.options.size ?? 0) > 0 and (product.variants.size ?? 0) > 1 !}
+{! assign sid = section.id !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container pd gal-{! section.settings.gallery_layout !}" data-pd
+       data-t-in="{! section.settings.in_stock_text !}" data-t-low="{! section.settings.low_stock_text !}" data-t-out="{! section.settings.sold_out_text !}" data-low="{! section.settings.low_stock_threshold !}"
+       data-t-save="{! section.settings.sale_text !}" data-t-add="{! section.settings.button_label !}" data-t-sold="{! section.settings.sold_out_button !}"
+       data-t-na="{! "product.unavailable" | t !}" data-t-copied="{! "product.copied" | t !}" data-t-count="{! "product.image_count" | t !}"
+       {! if section.settings.structured_data !}itemscope itemtype="https://schema.org/Product"{! end !}>
+
+    {! # ---- Gallery ---- !}
+    <div class="pd-media pd-r-{! section.settings.gallery_ratio !}">
+      {! if (product.media.size ?? 0) > 0 !}
+      <div class="pd-stage">
+        <ul class="pd-slides" tabindex="0" aria-label="{! "product.gallery" | t !}">
+          {! for m in product.media !}
+          <li class="pd-slide" data-zoom="{! m | image_url(2000, "webp") !}">
+            {! if section.settings.enable_zoom !}<button class="pd-zoom js-only" type="button" aria-label="{! "product.zoom" | t !}"></button>{! end !}
+            <img src="{! m | image_url(960, "webp") !}" srcset="{! m | img_srcset("webp", 480, 720, 960, 1280) !}" sizes="(min-width: 900px) 50vw, 100vw" alt="{! m.alt | default(product.title) !}" {! if (m.width ?? 0) > 0 !}width="{! m.width !}" height="{! m.height !}" {! end !}{! if loop.first !}fetchpriority="high" decoding="async"{! else !}loading="lazy" decoding="async"{! end !}{! if loop.first and section.settings.structured_data !} itemprop="image"{! end !}>
+          </li>
+          {! end !}
+        </ul>
+        {! if section.settings.sale_text !}<span class="pd-badge" data-pd-badge{! if cur_pct == 0 !} hidden{! end !}>{! section.settings.sale_text | replace("{n}", cur_pct) !}</span>{! end !}
+        {! if (product.media.size ?? 0) > 1 !}
+        <button class="pd-nav is-prev js-only" type="button" aria-label="{! "product.previous_image" | t !}">{! "chevron-left" | icon(22) !}</button>
+        <button class="pd-nav is-next js-only" type="button" aria-label="{! "product.next_image" | t !}">{! "chevron-right" | icon(22) !}</button>
+        {! end !}
+      </div>
+      {! if (product.media.size ?? 0) > 1 and section.settings.gallery_layout == "thumbnails" !}
+      <ul class="pd-thumbs js-only">
+        {! for m in product.media !}
+        <li><button class="pd-thumb" type="button" aria-label="{! "product.show_image" | t("n", loop.index) !}"{! if loop.first !} aria-current="true"{! end !}><img src="{! m | image_url(160, "webp") !}" alt="" width="80" height="80" loading="lazy" decoding="async"></button></li>
+        {! end !}
+      </ul>
+      {! end !}
+      {! elif product.image !}
+      <div class="pd-stage"><ul class="pd-slides"><li class="pd-slide"><img src="{! product.image | image_url(960, "webp") !}" alt="{! product.title !}" fetchpriority="high"{! if section.settings.structured_data !} itemprop="image"{! end !}></li></ul></div>
+      {! else !}
+      <div class="pd-stage"><div class="pd-empty"></div></div>
+      {! end !}
+    </div>
+
+    {! # ---- Buy box ---- !}
+    <div class="pd-info">
+      {! if section.settings.show_vendor and product.vendor !}<p class="eyebrow"{! if section.settings.structured_data !} itemprop="brand" itemscope itemtype="https://schema.org/Brand"{! end !}>{! if section.settings.structured_data !}<span itemprop="name">{! product.vendor !}</span>{! else !}{! product.vendor !}{! end !}</p>{! end !}
+      <h1 class="pd-title"{! if section.settings.structured_data !} itemprop="name"{! end !}>{! product.title !}</h1>
+      {! if section.settings.show_rating and (product.rating_count ?? 0) > 0 !}
+      <p class="pd-rating"{! if section.settings.structured_data !} itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating"{! end !}>
+        <span class="cc-stars" style="--r:{! product.rating !}" role="img" aria-label="{! "catalog.rated" | t("value", (product.rating | round(1))) !}">★★★★★</span>
+        <span class="pd-rating-n">{! "product.reviews" | t("count", product.rating_count) !}</span>
+        {! if section.settings.structured_data !}<meta itemprop="ratingValue" content="{! product.rating | round(1) !}"><meta itemprop="reviewCount" content="{! product.rating_count !}">{! end !}
+      </p>
+      {! end !}
+      <div class="pd-priceline"{! if section.settings.structured_data !} itemprop="offers" itemscope itemtype="https://schema.org/Offer"{! end !}>
+        <p class="pd-price" data-pd-price>{! render "price" amount=cur_price compare=cur_compare !}</p>
+        {! if section.settings.structured_data !}<meta itemprop="price" content="{! cur_price / 100 !}"><meta itemprop="priceCurrency" content="{! store.currency !}"><meta itemprop="availability" content="{! "https://schema.org/" !}{! if cur_avail !}InStock{! else !}OutOfStock{! end !}"><meta itemprop="sku" content="{! cur_sku !}">{! end !}
+      </div>
+      {! if section.settings.show_stock !}
+      <p class="pd-stock {! if not cur_avail !}is-out{! elif cur_inv > 0 and cur_inv < section.settings.low_stock_threshold !}is-low{! end !}" data-pd-stock role="status"><span class="pd-dot" aria-hidden="true"></span><span data-pd-stock-text>{! if not cur_avail !}{! section.settings.sold_out_text !}{! elif cur_inv > 0 and cur_inv < section.settings.low_stock_threshold !}{! section.settings.low_stock_text | replace("{n}", cur_inv) !}{! else !}{! section.settings.in_stock_text !}{! end !}</span></p>
+      {! end !}
+      {! if section.settings.show_description and product.description and section.settings.description_style == "inline" !}<div class="prose pd-desc"{! if section.settings.structured_data !} itemprop="description"{! end !}>{! product.description | richtext !}</div>{! end !}
+
+      {! # The form holds only the hidden fields; every control below points at it with form="..." so library blocks (which may hold forms of their own) never end up nested inside a form. !}
+      <form id="pd-form-{! sid !}" class="pd-form" action="{! forms.add_to_cart.action !}" method="post">
+        {! forms.add_to_cart.csrf_field !}
+      </form>
+      {! render "form-messages" form=forms.add_to_cart !}
+
+      {! if has_options !}
+      <div class="pd-opts js-only">
+        {! for option in product.options !}
+          {! assign oi = loop.index0 !}
+          {! assign is_sw = swatch_all contains ("," + (option.name | downcase | replace(" ", "")) + ",") !}
+          <fieldset class="pd-opt">
+            <legend>{! option.name !}</legend>
+            {! if section.settings.option_style == "dropdown" and not is_sw !}
+              <select class="pd-opt-select" data-i="{! oi !}" aria-label="{! option.name !}">
+                {! for val in option.values !}<option value="{! val !}"{! if sel and val == sel.option_values[oi] !} selected{! end !}>{! val !}</option>{! end !}
+              </select>
+            {! else !}
+              <div class="pd-vals">
+                {! for val in option.values !}
+                  <label class="pd-pill{! if is_sw and (val | css_color) !} is-swatch{! end !}"><input type="radio" name="o{! oi !}-{! sid !}" value="{! val !}" data-i="{! oi !}"{! if sel and val == sel.option_values[oi] !} checked{! end !}>{! if is_sw and (val | css_color) !}<span class="pd-sw" style="--sw:{! val | css_color !}"></span><span class="visually-hidden">{! val !}</span>{! else !}<span class="pd-pill-t">{! val !}</span>{! end !}</label>
+                {! end !}
+              </div>
+            {! end !}
+          </fieldset>
+        {! end !}
+      </div>
+      {! end !}
+      {! if (product.variants.size ?? 0) > 0 !}
+      <div class="field pd-fallback{! if has_options !} no-js-only{! else !} is-hidden{! end !}">
+        {! if has_options !}<label for="pd-var-{! sid !}">{! "product.variant" | t !}</label>{! end !}
+        <select id="pd-var-{! sid !}" name="variant_id" form="pd-form-{! sid !}" data-pd-var>
+          {! for v in product.variants !}
+            {! assign mi = "" !}{! if v.image !}{! for m in product.media !}{! if m.url == v.image.url !}{! assign mi = loop.index0 !}{! end !}{! end !}{! end !}
+            {! assign vpct = 0 !}{! if v.compare_at_price and v.compare_at_price > v.price !}{! assign vpct = ((v.compare_at_price - v.price) * 100 / v.compare_at_price) | round !}{! end !}
+            <option value="{! v.id !}" data-o="{! v.option_values | join("||") !}" data-p="{! v.price | money !}" data-c="{! if vpct > 0 !}{! v.compare_at_price | money !}{! end !}" data-pct="{! vpct !}" data-a="{! if v.available !}1{! else !}0{! end !}" data-q="{! v.inventory !}" data-m="{! mi !}" data-s="{! v.sku !}"{! if sel and v.id == sel.id !} selected{! end !}>{! v.title !}{! if not v.available !} ({! section.settings.sold_out_text !}){! end !}</option>
+          {! end !}
+        </select>
+      </div>
+      {! end !}
+
+      <div class="pd-buy">
+        {! if cur_avail and section.settings.show_quantity !}
+        <div class="field pd-qty">
+          <label for="qty-{! sid !}">{! section.settings.quantity_label !}</label>
+          <div class="pd-qty-box">
+            <button class="pd-qty-btn js-only" type="button" data-d="-1" aria-label="{! "product.decrease" | t !}">{! "minus" | icon(16) !}</button>
+            <input id="qty-{! sid !}" type="number" name="quantity" form="pd-form-{! sid !}" value="1" min="1" max="999" inputmode="numeric">
+            <button class="pd-qty-btn js-only" type="button" data-d="1" aria-label="{! "product.increase" | t !}">{! "plus" | icon(16) !}</button>
+          </div>
+        </div>
+        {! end !}
+        <div class="pd-actions">
+          <button class="btn btn-solid pd-add" type="submit" form="pd-form-{! sid !}"{! if section.settings.add_behavior == "stay" !} name="stay" value="1"{! end !} data-pd-add{! if not cur_avail !} disabled aria-disabled="true"{! end !}><span data-pd-add-t>{! if cur_avail !}{! section.settings.button_label !}{! else !}{! section.settings.sold_out_button !}{! end !}</span></button>
+          {! if section.settings.show_buy_now !}<button class="btn btn-outline pd-now" type="submit" form="pd-form-{! sid !}" data-pd-now{! if not cur_avail !} hidden{! end !}>{! section.settings.buy_now_label !}</button>{! end !}
+        </div>
+        {! if section.settings.show_wishlist !}
+        <form class="pd-wish" action="{! forms.wishlist.action !}" method="post">
+          {! forms.wishlist.csrf_field !}
+          <input type="hidden" name="action" value="{! "add" !}"><input type="hidden" name="product_id" value="{! product.id !}">
+          <button class="pd-link" type="submit">{! "heart" | icon(18) !}<span>{! section.settings.wishlist_label !}</span></button>
+        </form>
+        {! end !}
+      </div>
+
+      {! if section.settings.shipping_note !}<div class="prose muted pd-note">{! section.settings.shipping_note | richtext !}</div>{! end !}
+      {! if section.settings.show_sku and cur_sku !}<p class="pd-sku muted">{! "product.sku" | t !} <span data-pd-sku>{! cur_sku !}</span></p>{! end !}
+
+      {! if section.settings.show_share !}
+      <div class="pd-share">
+        <span class="pd-share-t">{! "product.share" | t !}</span>
+        {! if request.host !}
+          {! capture share_url !}{! "https://" !}{! request.host !}{! base_url !}{! request.path !}{! end !}
+          <a class="pd-ico" href="{! "https://wa.me/?text=" !}{! share_url | url_encode !}" target="_blank" rel="noopener noreferrer" aria-label="{! "social.whatsapp" | t !}">{! "whatsapp" | icon(18) !}</a>
+          <a class="pd-ico" href="{! "https://www.facebook.com/sharer/sharer.php?u=" !}{! share_url | url_encode !}" target="_blank" rel="noopener noreferrer" aria-label="{! "social.facebook" | t !}">{! "facebook" | icon(18) !}</a>
+          <a class="pd-ico" href="{! "https://x.com/intent/tweet?url=" !}{! share_url | url_encode !}&amp;text={! product.title | url_encode !}" target="_blank" rel="noopener noreferrer" aria-label="{! "social.x" | t !}">{! "x-twitter" | icon(18) !}</a>
+        {! end !}
+        <button class="pd-ico js-only" type="button" data-pd-copy aria-label="{! "product.copy_link" | t !}">{! "link" | icon(18) !}</button>
+        <span class="visually-hidden" role="status" data-pd-copied></span>
+      </div>
+      {! end !}
+
+      {! if section.settings.show_description and product.description and section.settings.description_style == "accordion" !}
+      <details class="pd-acc" open><summary>{! "product.description" | t !}</summary><div class="prose pd-desc"{! if section.settings.structured_data !} itemprop="description"{! end !}>{! product.description | richtext !}</div></details>
+      {! end !}
+
+      <div class="pd-extra">{! blocks !}</div>
+
+      {! if section.settings.show_review_form !}
+      <details class="pd-review"{! if forms.review.has_errors or forms.review.success !} open{! end !}>
+        <summary>{! "product.write_review" | t !}</summary>
+        {! render "form-messages" form=forms.review !}
+        {! if not customer !}
+        <p class="pd-review-signin"><a class="btn btn-outline" href="{! base_url !}/account/login?return_to={! ("/products/" + product.handle) | url_encode !}">{! "product.sign_in_to_review" | t !}</a></p>
+        {! else !}
+        <form class="form" action="{! forms.review.action !}" method="post">
+          {! forms.review.csrf_field !}
+          <input type="hidden" name="product_handle" value="{! product.handle !}">
+          <fieldset class="pd-stars">
+            <legend>{! "product.your_rating" | t !}</legend>
+            {! for n in "5,4,3,2,1" | split(",") !}<label><input type="radio" name="rating" value="{! n !}"{! if forms.review.values.rating == n !} checked{! end !}><span>{! n !}★</span></label>{! end !}
+          </fieldset>
+          {! render "field" id=("rv-title-" + sid) label=("product.review_title" | t) name="title" type="text" value=forms.review.values.title !}
+          {! render "field" id=("rv-body-" + sid) label=("product.review_body" | t) name="body" type="textarea" value=forms.review.values.body required=true !}
+          <button class="btn btn-outline" type="submit">{! "product.submit_review" | t !}</button>
+        </form>
+        {! end !}
+      </details>
+      {! end !}
+    </div>
+  </div>
+
+  {! # ---- Approved reviews and the store's replies (the platform hands out approved ones only) ---- !}
+  {! if section.settings.show_reviews and reviews and ((reviews.count ?? 0) > 0 or editing) !}
+  <div class="container pd-reviews" id="reviews">
+    <h2>{! section.settings.reviews_heading !}</h2>
+    {! if (reviews.count ?? 0) > 0 !}
+    <p class="muted"><span class="cc-stars" style="--r:{! reviews.average !}" role="img" aria-label="{! "catalog.rated" | t("value", (reviews.average | round(1))) !}">★★★★★</span> {! "product.reviews" | t("count", reviews.count) !}</p>
+    <ul class="pd-review-list">
+      {! for r in reviews.items !}
+      <li class="pd-review-item">
+        <p class="pd-review-head"><span class="cc-stars" style="--r:{! r.rating !}" role="img" aria-label="{! "catalog.rated" | t("value", r.rating) !}">★★★★★</span> <strong>{! r.author !}</strong>{! if r.verified !} <span class="muted">{! "product.verified_buyer" | t !}</span>{! end !}{! if r.created_at !} <span class="muted">{! r.created_at | date("long") !}</span>{! end !}</p>
+        {! if r.title !}<h3>{! r.title !}</h3>{! end !}
+        {! if r.body !}<p class="pd-review-body">{! r.body !}</p>{! end !}
+        {! if r.reply !}<div class="pd-review-reply"><p><strong>{! "product.store_reply" | t("store", store.name) !}</strong></p><div class="prose">{! r.reply | richtext !}</div></div>{! end !}
+      </li>
+      {! end !}
+    </ul>
+    {! if reviews.next_url !}<p><a class="btn btn-outline" href="{! reviews.next_url | safe_url !}" rel="nofollow">{! "product.more_reviews" | t !}</a></p>{! end !}
+    {! else !}
+    <p class="blk-c-empty">{! "marketing.builder.reviews_here" | t !}</p>
+    {! end !}
+  </div>
+  {! end !}
+
+  {! # ---- Related products: same product type first, then the newest others ---- !}
+  {! if section.settings.show_related !}
+  {! assign shown = "|" + product.handle + "|" !}{! assign n_rel = 0 !}
+  <div class="container pd-related">
+    {! render "section-head" heading=section.settings.related_heading !}
+    <div class="cc-wrap" data-cc-carousel>
+      <button class="cc-arrow is-prev" type="button" data-dir="-1" aria-label="{! "catalog.previous" | t !}">{! "chevron-left" | icon(20) !}</button>
+      <button class="cc-arrow is-next" type="button" data-dir="1" aria-label="{! "catalog.next" | t !}">{! "chevron-right" | icon(20) !}</button>
+      <div class="cc-track cols-4" data-cc-track role="region" tabindex="0" aria-label="{! section.settings.related_heading !}">
+        {! if product.type !}{! for p in products | where("type", product.type) | limit(60) !}{! if n_rel < section.settings.related_count and not (shown contains ("|" + p.handle + "|")) !}{! assign n_rel = n_rel + 1 !}{! assign shown = shown + p.handle + "|" !}{! render "catalog-card" item=p show_rating=true !}{! end !}{! end !}{! end !}
+        {! for p in products | limit(60) !}{! if n_rel < section.settings.related_count and not (shown contains ("|" + p.handle + "|")) !}{! assign n_rel = n_rel + 1 !}{! assign shown = shown + p.handle + "|" !}{! render "catalog-card" item=p show_rating=true !}{! end !}{! end !}
+      </div>
+    </div>
+  </div>
+  {! end !}
+
+  {! # ---- Sticky add to cart bar (phones). Hidden until the main button scrolls out of view. ---- !}
+  {! if section.settings.sticky_bar !}
+  <div class="pd-bar js-only" data-pd-bar inert>
+    <div class="container pd-bar-in">
+      <div class="pd-bar-t"><strong>{! product.title | truncate(40) !}</strong><span data-pd-bar-price>{! cur_price | money !}</span></div>
+      <button class="btn btn-solid" type="submit" form="pd-form-{! sid !}"{! if section.settings.add_behavior == "stay" !} name="stay" value="1"{! end !} data-pd-add2{! if not cur_avail !} disabled aria-disabled="true"{! end !}><span data-pd-add-t2>{! if cur_avail !}{! section.settings.button_label !}{! else !}{! section.settings.sold_out_button !}{! end !}</span></button>
+    </div>
+  </div>
+  {! end !}
+
+  {! if section.settings.enable_zoom and (product.media.size ?? 0) > 0 !}
+  <dialog class="pd-lb js-only" data-pd-lb aria-label="{! "product.gallery" | t !}">
+    <img class="pd-lb-img" alt="" src="data:,">
+    <button class="pd-lb-btn is-close" type="button" data-act="close" aria-label="{! "product.close" | t !}">{! "x" | icon(24) !}</button>
+    {! if (product.media.size ?? 0) > 1 !}
+    <button class="pd-lb-btn is-prev" type="button" data-act="-1" aria-label="{! "product.previous_image" | t !}">{! "chevron-left" | icon(24) !}</button>
+    <button class="pd-lb-btn is-next" type="button" data-act="1" aria-label="{! "product.next_image" | t !}">{! "chevron-right" | icon(24) !}</button>
+    {! end !}
+    <p class="pd-lb-count" aria-live="polite"></p>
+  </dialog>
+  {! end !}
+</section>

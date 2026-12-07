@@ -1,0 +1,17 @@
+/* Orisell starter: form styles for the newsletter and contact sections and form blocks. Fields come from the shared .field/.form
+   rules in theme.css; this file adds the inline email row, the split layout and the small print.
+   Customising: .newsletter-form is a wrapping flex row (input grows, button stays), .blk-nl-stack stacks them,
+   .nl-split / .contact lay text and form side by side from 900px. Inputs keep a 44px minimum height (touch target). */
+.newsletter-form{display:flex;flex-wrap:wrap;gap:.75rem;max-inline-size:34rem}
+.text-center .newsletter-form{margin-inline:auto;justify-content:center}
+.newsletter-form input{flex:1 1 14rem;inline-size:auto}
+.bg-primary .newsletter-form input{border-color:transparent}
+.blk-nl-stack{flex-direction:column;max-inline-size:none}
+.blk-nl-stack input{flex:none;inline-size:100%}
+.form-note{margin-block-start:.75rem;font-size:.85rem;color:var(--c-muted)}
+.bg-primary .form-note,.bg-dark .form-note,.on-dark .form-note{color:inherit;opacity:.9}
+.nl-body .alert{margin-block-end:0}
+.nl-split{display:grid;gap:1.5rem;align-items:center}
+@media(min-width:900px){.nl-split{grid-template-columns:1fr 1fr;gap:4rem}.nl-split .section-head{margin-block-end:0}.nl-split .newsletter-form{margin-inline:0;max-inline-size:none}.nl-split.container{text-align:start}}
+.contact{display:grid;gap:calc(2rem*var(--space-scale));align-items:start}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr;gap:calc(4rem*var(--space-scale))}}

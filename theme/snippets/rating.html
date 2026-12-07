@@ -1,0 +1,5 @@
+{! # STAR RATING. Args: value (0-5, e.g. 4.5), count (number of reviews, optional). Draws nothing without a value. The stars are decorative text coloured by .stars in theme.css; the meaning is in the aria-label. !}
+{! if value !}
+{! assign stars_value = value | round(1) !}
+<span class="rating"><span class="stars" style="--rating:{! stars_value !}" role="img" aria-label="{! "rating.label" | t("value", stars_value) !}">★★★★★</span>{! if count !}<span>{! "rating.count" | t("count", count) !}</span>{! end !}</span>
+{! end !}

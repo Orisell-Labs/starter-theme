@@ -1,0 +1,22 @@
+{! schema !}
+{
+  "name": "Badge",
+  "icon": "tag",
+  "category": "text",
+  "settings": [
+    { "id": "text", "type": "text", "label": "Text", "default": "New" },
+    { "id": "icon", "type": "icon", "label": "Icon", "info": "Optional icon before the text.", "default": "" },
+    { "id": "color", "type": "select", "label": "Colour", "default": "primary", "options": ["primary", "sale", "dark", "muted", "outline"] },
+    { "id": "size", "type": "select", "label": "Size", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] }
+  ],
+  "presets": [
+    { "name": "Badge" },
+    { "name": "Sale badge", "settings": { "text": "Sale", "color": "sale", "icon": "badge-percent" } },
+    { "name": "Bestseller badge", "settings": { "text": "Featured", "color": "dark", "icon": "flame" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Badge: a small pill label such as New, Sale or Bestseller. Settings: text, optional icon, colour (primary, sale, dark, muted, outline), size and alignment. Colours come from the theme tokens so they follow light and dark mode. Style: assets/blocks.css (.blk-badge). !}
+<div class="blk blk-badge-wrap blk-align-{! block.settings.align !}"><span class="blk-badge blk-badge-{! block.settings.color !} blk-badge-{! block.settings.size !}">{! if block.settings.icon !}<span class="blk-badge-icon" aria-hidden="true">{! block.settings.icon | icon(14) !}</span>{! end !}{! block.settings.text !}</span></div>

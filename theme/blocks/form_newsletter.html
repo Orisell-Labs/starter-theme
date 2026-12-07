@@ -1,0 +1,35 @@
+{! schema !}
+{
+  "name": "Newsletter form",
+  "icon": "mail",
+  "category": "forms",
+  "settings": [
+    { "id": "email_label", "type": "text", "label": "Email field label", "default": "Email address" },
+    { "id": "placeholder", "type": "text", "label": "Email placeholder", "default": "you@example.com" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Subscribe" },
+    { "id": "success_text", "type": "text", "label": "Message after subscribing", "default": "Thanks for subscribing!" },
+    { "id": "layout", "type": "select", "label": "Layout", "default": "inline", "options": ["inline", "stack"] },
+    { "id": "privacy_text", "type": "text", "label": "Small print under the form", "info": "For example: We respect your privacy. Unsubscribe at any time.", "default": "" }
+  ],
+  "presets": [ { "name": "Newsletter form" }, { "name": "Stacked newsletter form", "settings": { "layout": "stack" } } ],
+  "assets": ["blocks.css", "section-forms.css"]
+}
+{! endschema !}
+{! # Newsletter form: an email field and a button that posts to the platform newsletter route (forms.newsletter.action) with the CSRF field and the
+   honeypot the platform prints. Settings: field label (visually hidden but read by screen readers), placeholder, button label, success message,
+   layout (inline or stacked) and optional small print. Errors and the success state come from forms.newsletter, announced with role=alert / status.
+   Style: assets/section-forms.css (.newsletter-form). !}
+<div class="blk blk-form">
+  {! if forms.newsletter.success !}
+    <p class="alert alert-ok" role="status">{! forms.newsletter.message ?? block.settings.success_text !}</p>
+  {! else !}
+    {! render "form-messages" form=forms.newsletter !}
+    <form class="newsletter-form blk-nl-{! block.settings.layout !}" action="{! forms.newsletter.action !}" method="post">
+      {! forms.newsletter.csrf_field !}
+      <label class="visually-hidden" for="nl-{! block.id !}">{! block.settings.email_label !}</label>
+      <input id="nl-{! block.id !}" type="email" name="email" value="{! forms.newsletter.values.email !}" placeholder="{! block.settings.placeholder !}" autocomplete="email" required>
+      <button class="btn btn-solid" type="submit">{! block.settings.button_label !}</button>
+    </form>
+    {! if block.settings.privacy_text !}<p class="form-note">{! block.settings.privacy_text !}</p>{! end !}
+  {! end !}
+</div>

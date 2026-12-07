@@ -1,0 +1,55 @@
+{! schema !}
+{
+  "name": "Logo list",
+  "category": "social-proof",
+  "legacy": true,
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "" },
+    { "id": "size", "type": "select", "label": "Logo height", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "grayscale", "type": "checkbox", "label": "Show logos in grey", "default": true },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "small", "options": ["none", "small", "medium", "large"] }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "id": "image", "type": "image", "label": "Logo image" },
+        { "id": "name", "type": "text", "label": "Brand name", "info": "Used as the image description, or shown as text when there is no image.", "default": "" },
+        { "id": "link", "type": "url", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    { "name": "Press logos", "blocks": [
+      { "type": "logo" },
+      { "type": "logo" },
+      { "type": "logo" },
+      { "type": "logo" }
+    ] }
+  ],
+  "assets": ["section-logo-list.css"]
+}
+{! endschema !}
+{! # Logo list (legacy typed section; new pages use the Logo list preset of the Custom section or the scrolling Marquee block). Settings: heading,
+   logo height, grey logos (colour on hover/focus), background and spacing. Each Logo block has an image (its brand name is the alt text), the name
+   (shown as text when there is no image) and an optional link. Images are lazy with explicit height. Style: assets/section-logo-list.css (.logos). !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !}">
+  <div class="container">
+    {! if section.settings.heading !}<h2 class="eyebrow text-center">{! section.settings.heading !}</h2>{! end !}
+    <ul class="logos logos-{! section.settings.size !}{! if section.settings.grayscale !} is-gray{! end !}">
+      {! for block in section.blocks !}
+        {! if block.settings.image or block.settings.name !}
+        <li>
+          {! if block.settings.link !}<a href="{! block.settings.link | safe_url !}">{! end !}
+          {! if block.settings.image !}<img src="{! block.settings.image | image_url(240, "webp") !}" alt="{! block.settings.name !}" width="160" height="40" loading="lazy" decoding="async">{! else !}<span class="logo-name">{! block.settings.name !}</span>{! end !}
+          {! if block.settings.link !}</a>{! end !}
+        </li>
+        {! elif editing !}<li class="blk-c-empty">{! "marketing.builder.add_logo" | t !}</li>
+        {! end !}
+      {! end !}
+    </ul>
+  </div>
+</section>

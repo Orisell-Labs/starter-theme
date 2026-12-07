@@ -1,0 +1,33 @@
+{! schema !}
+{
+  "name": "List",
+  "icon": "list",
+  "category": "text",
+  "settings": [
+    { "id": "items", "type": "textarea", "label": "Items", "info": "One item per line.", "default": "" },
+    { "id": "style", "type": "select", "label": "Marker", "default": "check", "options": ["bullets", "check", "icon", "numbers", "none"] },
+    { "id": "icon", "type": "icon", "label": "Marker icon", "info": "Used when the marker is Icon.", "default": "circle-check" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "1", "options": ["1", "2"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center"] }
+  ],
+  "presets": [
+    { "name": "Checklist" },
+    { "name": "Icon list", "settings": { "style": "icon", "icon": "truck" } },
+    { "name": "Numbered steps", "settings": { "style": "numbers", "items": "Choose your product\nCheck out\nReceive your order" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # List: bullet, check, icon or numbered lines, one item per line. Settings: items, style, icon, columns (1 or 2) and alignment. Real ul/ol markup, so screen readers announce the item count. Style: assets/blocks.css (.blk-list). !}
+{! set items = block.settings.items | split("\n") !}
+{! if not block.settings.items !}
+{! if editing !}<div class="blk blk-list blk-c-empty">{! "marketing.builder.add_list" | t !}</div>{! end !}
+{! elif block.settings.style == "numbers" !}
+<ol class="blk blk-list blk-list-numbers blk-list-cols-{! block.settings.columns !} blk-align-{! block.settings.align !}">
+  {! for line in items !}{! if line | strip !}<li>{! line | strip !}</li>{! end !}{! end !}
+</ol>
+{! else !}
+<ul class="blk blk-list blk-list-{! block.settings.style !} blk-list-cols-{! block.settings.columns !} blk-align-{! block.settings.align !}">
+  {! for line in items !}{! if line | strip !}<li>{! if block.settings.style == "icon" and block.settings.icon !}<span class="blk-list-ico" aria-hidden="true">{! block.settings.icon | icon(18) !}</span>{! end !}{! line | strip !}</li>{! end !}{! end !}
+</ul>
+{! end !}

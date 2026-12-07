@@ -1,0 +1,18 @@
+{! schema !}
+{
+  "name": "Icon",
+  "icon": "sparkles",
+  "category": "media",
+  "settings": [
+    { "id": "icon", "type": "icon", "label": "Icon", "info": "Drawn from the icon library chosen in Theme settings.", "default": "star" },
+    { "id": "size", "type": "select", "label": "Size", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "style", "type": "select", "label": "Style", "default": "circle", "options": ["plain", "circle", "square"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "label", "type": "text", "label": "Description", "info": "Read aloud by screen readers. Leave empty when the icon is only decoration.", "default": "" }
+  ],
+  "presets": [ { "name": "Icon" }, { "name": "Plain large icon", "settings": { "style": "plain", "size": "large", "icon": "heart" } } ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Icon: one decorative or meaningful icon from the icon library chosen in Theme settings. Settings: icon, size, style (plain, circle, square), alignment and an optional label; with a label the icon is announced as an image, without one it is hidden from screen readers. Style: assets/blocks.css (.blk-icon). !}
+<div class="blk blk-icon-wrap blk-align-{! block.settings.align !}"><span class="blk-icon blk-icon-{! block.settings.style !} blk-icon-{! block.settings.size !}"{! if block.settings.label !} role="img" aria-label="{! block.settings.label !}"{! else !} aria-hidden="true"{! end !}>{! render "icon" name=block.settings.icon !}</span></div>

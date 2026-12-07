@@ -1,0 +1,413 @@
+{
+  "layout": {
+    "skip": "مواد پر جائیں"
+  },
+  "a11y": {
+    "close": "بند کریں"
+  },
+  "form": {
+    "required": "ضروری"
+  },
+  "nav": {
+    "home": "ہوم",
+    "shop": "خریداری",
+    "collections": "کلیکشنز",
+    "contact": "رابطہ",
+    "search": "تلاش"
+  },
+  "header": {
+    "menu": "مینو",
+    "open_menu": "مینو کھولیں",
+    "open_submenu": "{title} کا ذیلی مینو دکھائیں",
+    "view_all": "{title} سب دیکھیں",
+    "cart_items": {
+      "one": "کارٹ میں {count} آئٹم",
+      "other": "کارٹ میں {count} آئٹمز"
+    }
+  },
+  "announcement": {
+    "label": "اعلانات"
+  },
+  "search": {
+    "label": "اسٹور میں تلاش کریں",
+    "placeholder": "مصنوعات تلاش کریں",
+    "submit": "تلاش",
+    "filter": "نتائج فلٹر کریں",
+    "tab_all": "سب",
+    "tab_product": "مصنوعات",
+    "tab_article": "مضامین",
+    "tab_page": "صفحات",
+    "kind_product": "پروڈکٹ",
+    "kind_article": "مضمون",
+    "kind_page": "صفحہ",
+    "kind_collection": "کلیکشن",
+    "too_short": "تلاش کے لیے چند حروف مزید لکھیں۔",
+    "tips": "ہجے چیک کریں یا کوئی عمومی لفظ آزمائیں۔",
+    "prompt": "جو چاہیے وہ لکھیں اور تلاش دبائیں۔"
+  },
+  "cart_drawer": {
+    "title": "آپ کی کارٹ",
+    "line": "{quantity} × {price}",
+    "remove": "{title} ہٹائیں",
+    "subtotal": "ذیلی کل",
+    "note": "ٹیکس اور ڈلیوری چیک آؤٹ پر شمار ہوں گے۔",
+    "checkout": "چیک آؤٹ",
+    "view": "کارٹ دیکھیں",
+    "empty": "آپ کی کارٹ خالی ہے",
+    "empty_text": "دکان دیکھیں اور اپنی پسند کی چیز شامل کریں۔",
+    "continue": "خریداری جاری رکھیں"
+  },
+  "price": {
+    "sale": "سیل کی قیمت",
+    "regular": "اصل قیمت",
+    "save": "{percent}% بچت",
+    "from": "سے شروع"
+  },
+  "product": {
+    "sold_out": "فروخت ہو چکا",
+    "sale": "سیل",
+    "gallery": "مصنوعات کی تصاویر",
+    "zoom": "تصویر پوری اسکرین پر کھولیں",
+    "close": "بند کریں",
+    "previous_image": "پچھلی تصویر",
+    "next_image": "اگلی تصویر",
+    "show_image": "تصویر {n} دکھائیں",
+    "image_count": "تصویر {n} از {total}",
+    "unavailable": "یہ امتزاج دستیاب نہیں",
+    "copied": "لنک کاپی ہو گیا",
+    "copy_link": "لنک کاپی کریں",
+    "share": "شیئر کریں",
+    "reviews": {
+      "one": "{count} جائزہ",
+      "other": "{count} جائزے"
+    },
+    "variant": "انتخاب",
+    "decrease": "مقدار کم کریں",
+    "increase": "مقدار بڑھائیں",
+    "sku": "ایس کے یو:",
+    "description": "تفصیل",
+    "write_review": "جائزہ لکھیں",
+    "your_rating": "آپ کی ریٹنگ",
+    "review_title": "جائزے کا عنوان",
+    "review_body": "آپ کا جائزہ",
+    "review_name": "آپ کا نام",
+    "review_email": "آپ کا ای میل",
+    "submit_review": "جائزہ بھیجیں",
+    "sign_in_to_review": "جائزہ لکھنے کے لیے سائن اِن کریں",
+    "verified_buyer": "تصدیق شدہ خریدار",
+    "store_reply": "{store} کا جواب",
+    "more_reviews": "مزید جائزے"
+  },
+  "rating": {
+    "label": "5 میں سے {value} ریٹنگ",
+    "count": {
+      "one": "{count} جائزہ",
+      "other": "{count} جائزے"
+    }
+  },
+  "breadcrumbs": {
+    "label": "نیویگیشن راستہ",
+    "home": "ہوم"
+  },
+  "pagination": {
+    "label": "صفحہ بندی",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "page": "صفحہ {number}"
+  },
+  "payment": {
+    "label": "ادائیگی کے طریقے",
+    "visa": "ویزا",
+    "mastercard": "ماسٹر کارڈ",
+    "paypal": "پے پال",
+    "card": "کارڈز",
+    "cod": "کیش آن ڈیلیوری",
+    "bank": "بینک ٹرانسفر",
+    "wallet": "موبائل والٹ"
+  },
+  "social": {
+    "facebook": "فیس بک",
+    "instagram": "انسٹاگرام",
+    "tiktok": "ٹک ٹاک",
+    "youtube": "یوٹیوب",
+    "x": "ایکس",
+    "whatsapp": "واٹس ایپ",
+    "pinterest": "پنٹرسٹ",
+    "linkedin": "لنکڈ اِن"
+  },
+  "catalog": {
+    "sold_out": "ختم ہو گیا",
+    "save": "{n}% بچت",
+    "rated": "5 میں سے {value} ریٹنگ",
+    "from": "شروع",
+    "add": "کارٹ میں ڈالیں",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "products": "مصنوعات"
+  },
+  "collection": {
+    "sort_manual": "نمایاں",
+    "sort_best_selling": "سب سے زیادہ بکنے والے",
+    "sort_price_asc": "قیمت: کم سے زیادہ",
+    "sort_price_desc": "قیمت: زیادہ سے کم",
+    "sort_title_asc": "نام: الف سے ے",
+    "sort_title_desc": "نام: ے سے الف",
+    "sort_newest": "نئے پہلے",
+    "sort_oldest": "پرانے پہلے",
+    "apply": "لاگو کریں",
+    "active": "فعال ترتیب",
+    "remove": "ترتیب ہٹائیں",
+    "loaded": "{n} مزید مصنوعات لوڈ ہو گئیں",
+    "pagination": "مزید مصنوعات",
+    "first_page": "پہلے صفحے پر واپس",
+    "continue": "خریداری جاری رکھیں",
+    "products": {
+      "one": "{count} پروڈکٹ",
+      "other": "{count} مصنوعات"
+    }
+  },
+  "marketing": {
+    "slideshow": {
+      "prev": "پچھلی سلائیڈ",
+      "next": "اگلی سلائیڈ",
+      "pause": "سلائیڈ شو روکیں",
+      "play": "سلائیڈ شو چلائیں",
+      "goto": "سلائیڈ {n} از {total} پر جائیں",
+      "slide": "سلائیڈ {n} از {total}"
+    },
+    "banner": {
+      "pause_video": "پس منظر کی ویڈیو روکیں",
+      "play_video": "پس منظر کی ویڈیو چلائیں"
+    },
+    "builder": {
+      "add_slides": "اس سلائیڈ شو میں بینر، اقتباسات یا تصاویر شامل کریں۔",
+      "add_to_banner": "اس بینر میں عنوان، متن یا بٹن شامل کریں۔",
+      "add_to_marquee": "اس پٹی میں لوگو یا مختصر جملے شامل کریں۔",
+      "add_to_bento": "اس گرڈ میں تصاویر شامل کریں۔",
+      "add_quote": "اپنے کسی گاہک کی اصل رائے لکھیں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_text": "یہاں اپنا متن لکھیں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_feature": "عنوان اور ایک جملہ شامل کریں، مثلاً ترسیل یا واپسی کی شرط۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_list": "ہر سطر میں ایک چیز لکھیں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_answer": "جواب لکھیں۔ خریدار یہ سوال جواب لکھنے کے بعد ہی دیکھیں گے۔",
+      "add_rating": "ستارے اور متن منتخب کریں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_image": "تصویر منتخب کریں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_video": "ویڈیو فائل منتخب کریں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_logo": "لوگو منتخب کریں یا نام لکھیں۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔",
+      "add_announcement": "اپنا اعلان لکھیں۔ تب تک یہ پٹی چھپی رہے گی۔",
+      "reviews_here": "آپ کے منظور کردہ جائزے یہاں دکھائی دیں گے۔ یہ نوٹ صرف ایڈیٹر میں دکھائی دیتا ہے۔"
+    }
+  },
+  "pages": {
+    "cart": {
+      "items": {
+        "one": "{count} آئٹم",
+        "other": "{count} آئٹمز"
+      },
+      "remove": "ہٹائیں",
+      "update": "کارٹ اپ ڈیٹ کریں",
+      "decrease": "{title} کی مقدار کم کریں",
+      "increase": "{title} کی مقدار بڑھائیں",
+      "quantity_for": "{title} کی مقدار",
+      "price_changed": "اس آئٹم کی قیمت بدل گئی ہے۔",
+      "unavailable": "یہ آئٹم اب دستیاب نہیں ہے۔",
+      "incentive_left": "{title} حاصل کرنے کے لیے {amount} مزید شامل کریں",
+      "bogo_left": "{title} حاصل کرنے کے لیے {count} مزید آئٹم شامل کریں",
+      "bogo_done": "{title} مل گیا",
+      "bogo_next": "ایک اور {title} کے لیے {count} مزید آئٹم شامل کریں",
+      "code_label": "ڈسکاؤنٹ کوڈ",
+      "code_apply": "لاگو کریں",
+      "code_not_applied": "لاگو نہیں ہوا",
+      "code_remove": "کوڈ {code} ہٹائیں",
+      "subtotal": "ذیلی کل",
+      "discount": "رعایت",
+      "shipping": "ترسیل",
+      "free": "مفت",
+      "tax": "ٹیکس",
+      "total": "کل",
+      "sold_out": "ختم ہو گیا"
+    },
+    "account": {
+      "email": "ای میل ایڈریس",
+      "password": "پاس ورڈ",
+      "first_name": "پہلا نام",
+      "last_name": "آخری نام",
+      "name": "نام",
+      "phone": "فون",
+      "optional": "اختیاری",
+      "show_password": "پاس ورڈ دکھائیں",
+      "hide_password": "پاس ورڈ چھپائیں",
+      "password_hint": "کم از کم 8 حروف استعمال کریں۔",
+      "marketing": "مجھے نئی مصنوعات اور آفرز کے بارے میں ای میل کریں۔",
+      "forgot_button": "ری سیٹ لنک بھیجیں",
+      "reset_title": "نیا پاس ورڈ منتخب کریں",
+      "reset_text": "اپنے اکاؤنٹ کے لیے نیا پاس ورڈ درج کریں۔",
+      "new_password": "نیا پاس ورڈ",
+      "reset_button": "نیا پاس ورڈ محفوظ کریں",
+      "current_password": "موجودہ پاس ورڈ",
+      "save_password": "پاس ورڈ اپ ڈیٹ کریں",
+      "verify_notice": "براہ کرم ہماری بھیجی گئی ای میل کے لنک سے {email} کی تصدیق کریں۔",
+      "orders_count": {
+        "one": "{count} آرڈر",
+        "other": "{count} آرڈرز"
+      },
+      "addresses_count": {
+        "one": "{count} پتہ",
+        "other": "{count} پتے"
+      },
+      "default_address": "ڈیفالٹ پتہ"
+    },
+    "orders": {
+      "number": "آرڈر {number}",
+      "items": {
+        "one": "{count} آئٹم",
+        "other": "{count} آئٹمز"
+      },
+      "view": "آرڈر {number} دیکھیں"
+    },
+    "order": {
+      "placed_on": "{date} کو دیا گیا",
+      "cancelled_on": "یہ آرڈر {date} کو منسوخ کر دیا گیا۔",
+      "step_placed": "آرڈر دیا گیا",
+      "step_shipped": "روانہ کر دیا گیا",
+      "step_delivered": "پہنچا دیا گیا",
+      "pending": "زیر التوا",
+      "qty": {
+        "one": "مقدار {count}",
+        "other": "مقدار {count}"
+      },
+      "payment": "ادائیگی",
+      "delivery": "ترسیل"
+    },
+    "addresses": {
+      "company": "کمپنی",
+      "line1": "پتہ",
+      "line2": "اپارٹمنٹ، سوئٹ وغیرہ",
+      "city": "شہر",
+      "region": "صوبہ",
+      "postal_code": "پوسٹل کوڈ",
+      "country": "ملک",
+      "make_default": "اسے میرا ڈیفالٹ پتہ بنائیں",
+      "default": "ڈیفالٹ",
+      "set_default": "ڈیفالٹ بنائیں",
+      "edit": "ترمیم",
+      "update": "تبدیلیاں محفوظ کریں",
+      "delete": "پتہ حذف کریں"
+    },
+    "article": {
+      "reading_time": {
+        "one": "{count} منٹ کا مطالعہ",
+        "other": "{count} منٹ کا مطالعہ"
+      },
+      "by": "از {author}",
+      "by_prefix": "از",
+      "written_by": "تحریر: {author}",
+      "breadcrumb": "راستہ",
+      "tags": "ٹیگز",
+      "share_on": "{network} پر شیئر کریں",
+      "share_email": "ای میل سے شیئر کریں",
+      "copy_link": "لنک کاپی کریں",
+      "copied": "لنک کاپی ہو گیا"
+    },
+    "blog": {
+      "filter": "ٹیگ کے مطابق پوسٹس فلٹر کریں",
+      "pagination": "بلاگ کے صفحات"
+    },
+    "contact": {
+      "name": "آپ کا نام",
+      "email": "ای میل ایڈریس",
+      "phone": "فون",
+      "subject": "موضوع",
+      "message": "ہم آپ کی کیسے مدد کر سکتے ہیں؟",
+      "send": "پیغام بھیجیں",
+      "sent": "پیغام بھیج دیا گیا",
+      "sent_text": "شکریہ، آپ کا پیغام بھیج دیا گیا ہے۔"
+    },
+    "notfound": {
+      "search_label": "اسٹور میں تلاش کریں",
+      "search_placeholder": "مصنوعات تلاش کریں",
+      "search_button": "تلاش"
+    },
+    "checkout": {
+      "title": "چیک آؤٹ",
+      "back_to_cart": "کارٹ پر واپس",
+      "empty_title": "آپ کی کارٹ خالی ہے",
+      "empty_text": "چیک آؤٹ سے پہلے کارٹ میں کچھ شامل کریں۔",
+      "contact": "رابطہ",
+      "name": "پورا نام",
+      "email": "ای میل",
+      "phone": "فون",
+      "have_account": "کیا آپ کا اکاؤنٹ ہے؟",
+      "sign_in": "سائن اِن کریں",
+      "address": "ڈیلیوری کا پتہ",
+      "country": "ملک",
+      "country_name": "ملک",
+      "country_hint": "دو حرفی کوڈ، مثلاً PK",
+      "city": "شہر",
+      "line1": "پتہ",
+      "line2": "اپارٹمنٹ، سوٹ وغیرہ (اختیاری)",
+      "province": "صوبہ یا ریاست",
+      "postal": "پوسٹل کوڈ",
+      "shipping": "ڈیلیوری کا طریقہ",
+      "shipping_hint": "ڈیلیوری کے اختیارات دیکھنے کے لیے اوپر شہر درج کریں۔",
+      "payment": "ادائیگی",
+      "payment_none": "اس وقت ادائیگی کا کوئی طریقہ دستیاب نہیں۔ براہ کرم اسٹور سے رابطہ کریں۔",
+      "note": "آرڈر کا نوٹ (اختیاری)",
+      "marketing": "مجھے خبریں اور آفرز ای میل کریں",
+      "code_label": "ڈسکاؤنٹ کوڈ",
+      "code_apply": "لاگو کریں",
+      "code_remove": "کوڈ {code} ہٹائیں",
+      "code_not_applied": "لاگو نہیں ہوا",
+      "summary": "آرڈر کا خلاصہ",
+      "fee": "ادائیگی کی فیس",
+      "rounding": "راؤنڈنگ",
+      "free": "مفت",
+      "update": "ٹوٹل اپ ڈیٹ کریں",
+      "place": "آرڈر دیں",
+      "updated": "آرڈر کا ٹوٹل اپ ڈیٹ ہو گیا: {total}",
+      "errors_title": "براہ کرم درج ذیل درست کریں",
+      "unavailable": "{title} آپ کی منتخب کردہ مقدار میں اب دستیاب نہیں۔",
+      "eta": "{min} سے {max} دن",
+      "eta_one": "تقریباً {max} دن",
+      "qty": "تعداد {count}",
+      "secure": "محفوظ چیک آؤٹ",
+      "edit_cart": "کارٹ میں ترمیم",
+      "on_delivery": "ملنے پر ادائیگی کریں",
+      "continue_shopping": "خریداری جاری رکھیں"
+    },
+    "thankyou": {
+      "title": "شکریہ",
+      "title_name": "شکریہ، {name}",
+      "order_received": "آپ کا آرڈر {number} موصول ہو گیا۔",
+      "email_sent": "تصدیقی پیغام {email} پر بھیجا جا رہا ہے۔",
+      "needs_confirmation": "بھیجنے سے پہلے ہم آپ کو فون کر کے آرڈر کی تصدیق کریں گے۔",
+      "pay_heading": "اپنی ادائیگی مکمل کریں",
+      "pay_text": "آپ کا آرڈر درج ہو گیا ہے۔ تصدیق کے لیے ابھی ادائیگی کریں۔",
+      "pay_button": "ابھی ادائیگی کریں",
+      "pay_status": "ادائیگی کی حالت دیکھیں",
+      "instructions": "ادائیگی کیسے کریں",
+      "items": "آپ کا آرڈر",
+      "delivery": "ڈیلیوری",
+      "payment": "ادائیگی",
+      "track": "اپنا آرڈر ٹریک کریں",
+      "continue": "خریداری جاری رکھیں",
+      "total": "ٹوٹل"
+    },
+    "track": {
+      "title": "اپنا آرڈر ٹریک کریں",
+      "intro": "اپنا آرڈر نمبر اور آرڈر کرتے وقت استعمال کیا گیا فون نمبر یا ای میل درج کریں۔",
+      "number": "آرڈر نمبر",
+      "contact": "آرڈر پر درج فون یا ای میل",
+      "find": "میرا آرڈر تلاش کریں",
+      "not_found": "ہمیں وہ آرڈر نہیں ملا۔ تفصیل چیک کر کے دوبارہ کوشش کریں۔",
+      "placed": "آرڈر کی تاریخ {date}",
+      "items": "اشیاء",
+      "carrier": "کوریئر",
+      "destination": "ڈیلیوری کا مقام",
+      "another": "دوسرا آرڈر تلاش کریں",
+      "payment": "ادائیگی",
+      "total": "ٹوٹل",
+      "step_done": "مکمل",
+      "step_next": "اگلا"
+    }
+  }
+}

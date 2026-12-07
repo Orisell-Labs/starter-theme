@@ -1,0 +1,2 @@
+{! # BADGE pill. Args: text (required), tone (default, sale, new, soldout, success). Place it inside a .badge-stack to float it over a picture. !}
+{! if text !}<span class="badge{! if tone and tone != "default" !} badge-{! tone !}{! end !}">{! text !}</span>{! end !}

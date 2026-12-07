@@ -1,0 +1,105 @@
+{! schema !}
+{
+  "name": "Search results",
+  "category": "commerce",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["search", "pagination", "collections"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Search" },
+    { "id": "placeholder", "type": "text", "label": "Search box placeholder", "default": "Search our products" },
+    { "id": "button_label", "type": "text", "label": "Search button", "default": "Search" },
+    { "id": "results_text", "type": "text", "label": "Results text", "info": "{n} is the number of results and {q} the search words.", "default": "{n} results for {q}" },
+    { "id": "empty_text", "type": "text", "label": "No results text", "default": "Nothing matched your search. Try different words." },
+    { "id": "show_tabs", "type": "checkbox", "label": "Show All / Products / Articles / Pages tabs", "default": true },
+    { "id": "show_suggestions", "type": "checkbox", "label": "Suggest collections when there is nothing to show", "default": true },
+    { "id": "suggestions_heading", "type": "text", "label": "Suggestions heading", "default": "Popular collections" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "4", "options": ["3", "4", "5"] },
+    { "id": "show_rating", "type": "checkbox", "label": "Show rating on products", "default": true },
+    { "id": "sold_out_label", "type": "text", "label": "Sold out badge", "default": "Sold out" },
+    { "id": "next_label", "type": "text", "label": "Next page button", "default": "More results" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Search page" }, { "name": "Products only search", "settings": { "show_tabs": false, "columns": "3" } } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-search-results.css", "section-collection-card.css"]
+}
+{! endschema !}
+{! #
+  Search page: search box, type tabs, product grid, articles / pages / collections list, suggestions and paging.
+  Data: search (terms, count, products = full product objects in rank order, items = every hit with kind/title/url/excerpt,
+  has_more) and pagination (next_url), plus collections for the suggestions.
+  Tabs link to ?q=...&type=product|article|page; the platform filters by type. Paging is keyset ("More results" link).
+  The page is noindex and rate limited by the platform. Customise: labels are settings or translations (search.*, catalog.*). !}
+{! assign st = request.query.type ?? "" !}
+{! assign q_enc = search.terms | url_encode !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container srch">
+    <header class="section-head"><h1>{! section.settings.heading !}</h1></header>
+    <form class="srch-form" action="{! forms.search.action !}" method="get" role="search">
+      <label class="visually-hidden" for="srch-q-{! section.id !}">{! section.settings.heading !}</label>
+      <input id="srch-q-{! section.id !}" type="search" name="q" value="{! search.terms !}" placeholder="{! section.settings.placeholder !}" autocomplete="off" enterkeyhint="search">
+      {! if st !}<input type="hidden" name="type" value="{! st !}">{! end !}
+      <button class="btn btn-solid" type="submit">{! "search" | icon(18) !}<span>{! section.settings.button_label !}</span></button>
+    </form>
+
+    {! if search.terms !}
+      {! if section.settings.show_tabs !}
+      <nav class="srch-tabs" aria-label="{! "search.filter" | t !}">
+        {! for tab in "all,product,article,page" | split(",") !}
+          {! assign on = (st == tab) or (st == "" and tab == "all") !}
+          <a class="srch-tab" href="{! forms.search.action !}?q={! q_enc !}{! if tab != "all" !}&amp;type={! tab !}{! end !}"{! if on !} aria-current="page"{! end !}>{! ("search.tab_" + tab) | t !}</a>
+        {! end !}
+      </nav>
+      {! end !}
+      {! if search.too_short !}
+        <p class="empty" role="status">{! "search.too_short" | t !}</p>
+      {! else !}
+        <p class="muted srch-count" role="status">{! section.settings.results_text | replace("{n}", (search.count ?? 0)) | replace("{q}", search.terms) !}</p>
+        {! if search.products.size > 0 !}
+        <div class="grid products cols-{! section.settings.columns !}">
+          {! for p in search.products | limit(48) !}{! render "catalog-card" item=p sold_out_label=section.settings.sold_out_label show_rating=section.settings.show_rating !}{! end !}
+        </div>
+        {! end !}
+        {! assign others = search.items | where("kind", "article") !}
+        {! assign pages_hits = search.items | where("kind", "page") !}
+        {! assign col_hits = search.items | where("kind", "collection") !}
+        {! if others.size > 0 or pages_hits.size > 0 or col_hits.size > 0 !}
+        <ul class="srch-list">
+          {! for it in search.items | limit(48) !}
+            {! if it.kind != "product" !}
+            <li class="srch-item">
+              {! if it.image !}<img class="srch-thumb" src="{! it.image | image_url(160, "webp") !}" alt="" width="80" height="80" loading="lazy" decoding="async">{! end !}
+              <div>
+                <p class="eyebrow">{! ("search.kind_" + it.kind) | t !}</p>
+                <h2 class="srch-title"><a href="{! it.url !}">{! it.title !}</a></h2>
+                {! if it.excerpt !}<p class="muted">{! it.excerpt | truncate(160) !}</p>{! end !}
+              </div>
+            </li>
+            {! end !}
+          {! end !}
+        </ul>
+        {! end !}
+        {! if search.products.size == 0 and others.size == 0 and pages_hits.size == 0 and col_hits.size == 0 !}
+          <div class="empty">
+            <p>{! section.settings.empty_text !}</p>
+            <p class="muted">{! "search.tips" | t !}</p>
+          </div>
+        {! end !}
+        {! if pagination.has_next !}<nav class="col-pager" aria-label="{! "collection.pagination" | t !}"><a class="btn btn-outline" rel="next" href="{! pagination.next_url !}">{! section.settings.next_label !}</a>{! if pagination.cursor !}<a class="btn btn-soft" href="{! pagination.first_url !}">{! "collection.first_page" | t !}</a>{! end !}</nav>{! end !}
+      {! end !}
+    {! else !}
+      <p class="muted srch-hint">{! "search.prompt" | t !}</p>
+    {! end !}
+
+    {! if section.settings.show_suggestions and collections.size > 0 and (not search.terms or search.products.size == 0) !}
+    <div class="srch-sugg">
+      <h2 class="srch-sugg-t">{! section.settings.suggestions_heading !}</h2>
+      <ul class="srch-chips">
+        {! for c in collections | limit(8) !}<li><a class="srch-chip" href="{! c | collection_url !}">{! c.title !}</a></li>{! end !}
+      </ul>
+    </div>
+    {! end !}
+  </div>
+<div class="container tree-extra">{! blocks !}</div>
+</section>

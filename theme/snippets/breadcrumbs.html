@@ -1,0 +1,11 @@
+{! # BREADCRUMBS. Args: current (this page, required), parent_label + parent_url (optional middle step), grand_label + grand_url (optional step above that). "Home" is always the first step. Use at most once per page, above the h1. !}
+{! if current !}
+<nav class="breadcrumbs" aria-label="{! "breadcrumbs.label" | t !}">
+  <ol>
+    <li><a href="{! render "href" target="home" !}">{! "breadcrumbs.home" | t !}</a></li>
+    {! if grand_label !}<li><a href="{! render "href" url=grand_url !}">{! grand_label !}</a></li>{! end !}
+    {! if parent_label !}<li><a href="{! render "href" url=parent_url !}">{! parent_label !}</a></li>{! end !}
+    <li><span aria-current="page">{! current !}</span></li>
+  </ol>
+</nav>
+{! end !}

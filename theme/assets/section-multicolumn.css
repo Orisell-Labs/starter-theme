@@ -1,0 +1,17 @@
+/* Orisell starter: "Multicolumn" (legacy section). Columns are .mc-col cells of the theme grid (.grid.cols-N).
+   Customising: .mc-card puts each column on a card; .mc-r-* sets the image shape; .mc-swipe turns the grid into a swipeable
+   scroll-snap row on phones (no JavaScript); .mc-ico is the round icon badge (uses the brand colour). */
+.mc-col{display:grid;gap:.75rem;align-content:start}
+.text-center .mc-col{justify-items:center}
+.mc-img{inline-size:100%;max-inline-size:20rem;border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover;background:var(--c-border)}
+.mc-r-square .mc-img{aspect-ratio:1}.mc-r-portrait .mc-img{aspect-ratio:3/4}
+.mc-ico{display:inline-flex;align-items:center;justify-content:center;inline-size:3rem;block-size:3rem;border-radius:50%;color:var(--c-primary);background:color-mix(in srgb,var(--c-primary) 14%,var(--c-surface))}
+.bg-primary .mc-ico{color:var(--c-primary-text);background:rgba(255,255,255,.16)}
+.mc-card .mc-col{background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem}
+.mc-card .mc-col .muted,.mc-card .mc-col a{color:inherit}
+.mc-col h3{font-size:1.15rem}
+@media(max-width:599px){
+  .mc-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block-end:.5rem}
+  .mc-swipe::-webkit-scrollbar{display:none}
+  .mc-swipe>*{flex:0 0 82%;scroll-snap-align:start}
+}

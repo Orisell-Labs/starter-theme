@@ -1,0 +1,23 @@
+/* Orisell starter: testimonial styles. Used by the legacy "Testimonials" section (.quote cards, optional swipe row) and by the
+   Quote block's star rating (.q-stars).
+
+   Customising: the star colour is the --q-star variable (default: a warm gold that passes 3:1 on light and dark surfaces);
+   the swipe layout of the section is a plain scroll-snap row, so it works without JavaScript. */
+.quote{margin:0;display:grid;gap:1rem;align-content:space-between;color:var(--c-text)}
+.quote blockquote{margin:0;font-size:1.05rem}
+.quote figcaption{display:flex;gap:.75rem;align-items:center;font-size:.9rem}
+.quote img{inline-size:3rem;block-size:3rem;border-radius:50%;object-fit:cover}
+.quote-plain{background:none;border:0;box-shadow:none;padding:0}
+.q-stars{display:flex;gap:.15rem;margin:0;color:var(--q-star,#b7791f)}
+.blk-align-center .q-stars,.text-center .q-stars{justify-content:center}
+.q-star{display:inline-flex}
+.q-star svg{fill:currentColor}
+.q-stars+blockquote{margin-block-start:0}
+[data-scheme=dark] .q-stars{--q-star:#f6c453}
+@media(prefers-color-scheme:dark){[data-scheme=auto] .q-stars{--q-star:#f6c453}}
+/* legacy section: swipe row on phones, optional */
+@media(max-width:699px){
+  .quotes-swipe{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block-end:.5rem}
+  .quotes-swipe::-webkit-scrollbar{display:none}
+  .quotes-swipe>*{flex:0 0 85%;scroll-snap-align:start}
+}

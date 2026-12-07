@@ -1,0 +1,18 @@
+{! # Address form fields (used by sections/addresses.html for "add" and "edit"). Arguments: addr (an address object, or forms.address.values to refill), pfx (unique id prefix). Field names are the platform's: first_name last_name company phone line1 line2 city region postal_code country is_default. !}
+<div class="acct-two">
+  <div class="field"><label for="{! pfx !}-first">{! "pages.account.first_name" | t !}</label><input id="{! pfx !}-first" name="first_name" type="text" autocomplete="given-name" required value="{! addr.first_name !}"></div>
+  <div class="field"><label for="{! pfx !}-last">{! "pages.account.last_name" | t !}</label><input id="{! pfx !}-last" name="last_name" type="text" autocomplete="family-name" value="{! addr.last_name !}"></div>
+</div>
+<div class="field"><label for="{! pfx !}-company">{! "pages.addresses.company" | t !} <span class="field-req">({! "pages.account.optional" | t !})</span></label><input id="{! pfx !}-company" name="company" type="text" autocomplete="organization" value="{! addr.company !}"></div>
+<div class="field"><label for="{! pfx !}-line1">{! "pages.addresses.line1" | t !}</label><input id="{! pfx !}-line1" name="line1" type="text" autocomplete="address-line1" required value="{! addr.line1 !}"></div>
+<div class="field"><label for="{! pfx !}-line2">{! "pages.addresses.line2" | t !} <span class="field-req">({! "pages.account.optional" | t !})</span></label><input id="{! pfx !}-line2" name="line2" type="text" autocomplete="address-line2" value="{! addr.line2 !}"></div>
+<div class="acct-two">
+  <div class="field"><label for="{! pfx !}-city">{! "pages.addresses.city" | t !}</label><input id="{! pfx !}-city" name="city" type="text" autocomplete="address-level2" required value="{! addr.city !}"></div>
+  <div class="field"><label for="{! pfx !}-region">{! "pages.addresses.region" | t !}</label><input id="{! pfx !}-region" name="region" type="text" autocomplete="address-level1" value="{! addr.region !}"></div>
+</div>
+<div class="acct-two">
+  <div class="field"><label for="{! pfx !}-postal">{! "pages.addresses.postal_code" | t !}</label><input id="{! pfx !}-postal" name="postal_code" type="text" autocomplete="postal-code" value="{! addr.postal_code !}"></div>
+  <div class="field"><label for="{! pfx !}-country">{! "pages.addresses.country" | t !}</label><input id="{! pfx !}-country" name="country" type="text" autocomplete="country-name" required value="{! addr.country !}"></div>
+</div>
+<div class="field"><label for="{! pfx !}-phone">{! "pages.account.phone" | t !} <span class="field-req">({! "pages.account.optional" | t !})</span></label><input id="{! pfx !}-phone" name="phone" type="tel" autocomplete="tel" value="{! addr.phone !}"></div>
+<label class="acct-check"><input type="checkbox" name="is_default" value="1"{! if addr.is_default !} checked{! end !}><span>{! "pages.addresses.make_default" | t !}</span></label>

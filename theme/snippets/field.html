@@ -1,0 +1,12 @@
+{! # FORM FIELD: label + control + optional hint and error, wired with aria-describedby. Args: id (unique, required), name, label, type (text, email, tel, password, number, search, textarea ...), value, autocomplete, placeholder, required (true), hint (help text under the field), error (error text; sets aria-invalid), rows (textarea), inputmode, min, max. !}
+{! capture desc !}{! if hint !}{! id !}-hint {! end !}{! if error !}{! id !}-err{! end !}{! end !}
+<div class="field">
+  <label for="{! id !}">{! label !}{! if required !} <span class="field-req">({! "form.required" | t !})</span>{! end !}</label>
+  {! if type == "textarea" !}
+    <textarea id="{! id !}" name="{! name !}" rows="{! rows | default(5) !}"{! if required !} required{! end !}{! if placeholder !} placeholder="{! placeholder !}"{! end !}{! if error !} aria-invalid="true"{! end !}{! if desc | strip !} aria-describedby="{! desc | strip !}"{! end !}>{! if value !}{! value !}{! end !}</textarea>
+  {! else !}
+    <input id="{! id !}" name="{! name !}" type="{! type | default("text") !}"{! if value !} value="{! value !}"{! end !}{! if autocomplete !} autocomplete="{! autocomplete !}"{! end !}{! if inputmode !} inputmode="{! inputmode !}"{! end !}{! if min !} min="{! min !}"{! end !}{! if max !} max="{! max !}"{! end !}{! if placeholder !} placeholder="{! placeholder !}"{! end !}{! if required !} required{! end !}{! if error !} aria-invalid="true"{! end !}{! if desc | strip !} aria-describedby="{! desc | strip !}"{! end !}>
+  {! end !}
+  {! if hint !}<p class="field-hint" id="{! id !}-hint">{! hint !}</p>{! end !}
+  {! if error !}<p class="field-error" id="{! id !}-err">{! error !}</p>{! end !}
+</div>

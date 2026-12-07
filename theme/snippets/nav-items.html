@@ -1,0 +1,40 @@
+{! # NAVIGATION ITEMS (<li> elements) for the header, from a store menu. Args: items (menu.items), mode ("desktop" = bar with dropdown or mega panels, "mobile" = drawer with <details> accordions), mega (true = full-width mega panel, false = small dropdown), here (the current page address, marks aria-current), promo_image / promo_heading / promo_link / promo_label (optional card inside mega panels).
+   Markup contract used by assets/section-header.css and section-header.js: .hd-item.has-sub > a.hd-link + button.hd-sub-toggle[aria-expanded] + .hd-sub. Menus nest three levels: top item, column title, column links. Without JavaScript the panels still open on hover and keyboard focus (CSS :hover and :focus-within). !}
+{! for item in items | limit(10) !}
+  {! assign kids = item.children !}
+  {! assign sid = "hd-sub-" + loop.index !}
+  {! if mode == "mobile" !}
+    {! if kids and kids.size > 0 !}
+    <li><details class="hd-acc"><summary>{! item.title ?? item.label !}<span class="hd-chev" aria-hidden="true">{! "chevron-down" | icon(18) !}</span></summary>
+      <ul>
+        <li><a href="{! item.href | safe_url !}">{! "header.view_all" | t("title", item.title ?? item.label) !}</a></li>
+        {! for kid in kids | limit(12) !}
+          <li><a href="{! kid.href | safe_url !}"{! if kid.new_tab !} target="_blank" rel="noopener"{! end !}>{! kid.title ?? kid.label !}</a>
+          {! if kid.children and kid.children.size > 0 !}<ul>{! for g in kid.children | limit(12) !}<li><a href="{! g.href | safe_url !}"{! if g.new_tab !} target="_blank" rel="noopener"{! end !}>{! g.title ?? g.label !}</a></li>{! end !}</ul>{! end !}</li>
+        {! end !}
+      </ul></details></li>
+    {! else !}
+    <li><a class="hd-mlink" href="{! item.href | safe_url !}"{! if item.new_tab !} target="_blank" rel="noopener"{! end !}{! if item.href == here !} aria-current="page"{! end !}>{! item.title ?? item.label !}</a></li>
+    {! end !}
+  {! else !}
+    {! if kids and kids.size > 0 !}
+    <li class="hd-item has-sub"><a class="hd-link" href="{! item.href | safe_url !}"{! if item.new_tab !} target="_blank" rel="noopener"{! end !}{! if item.href == here !} aria-current="page"{! end !}>{! item.title ?? item.label !}</a><button class="hd-sub-toggle" type="button" aria-expanded="false" aria-controls="{! sid !}"><span class="visually-hidden">{! "header.open_submenu" | t("title", item.title ?? item.label) !}</span><span class="hd-chev" aria-hidden="true">{! "chevron-down" | icon(16) !}</span></button>
+      <div class="hd-sub" id="{! sid !}">
+        <div class="hd-sub-in{! if mega !} container{! end !}">
+          <ul class="hd-cols">
+            {! for kid in kids | limit(12) !}
+              <li class="hd-col"><a class="hd-sub-link hd-col-title" href="{! kid.href | safe_url !}"{! if kid.new_tab !} target="_blank" rel="noopener"{! end !}>{! kid.title ?? kid.label !}</a>
+              {! if kid.children and kid.children.size > 0 !}<ul>{! for g in kid.children | limit(12) !}<li><a class="hd-sub-link" href="{! g.href | safe_url !}"{! if g.new_tab !} target="_blank" rel="noopener"{! end !}>{! g.title ?? g.label !}</a></li>{! end !}</ul>{! end !}</li>
+            {! end !}
+          </ul>
+          {! if mega and (promo_heading or promo_label) !}
+          <a class="hd-promo" href="{! render "href" url=promo_link !}">{! if promo_image !}<img src="{! promo_image | image_url(480, "webp") !}" alt="" width="240" height="160" loading="lazy" decoding="async">{! end !}{! if promo_heading !}<strong>{! promo_heading !}</strong>{! end !}{! if promo_label !}<span class="link-arrow">{! promo_label !}</span>{! end !}</a>
+          {! end !}
+        </div>
+      </div>
+    </li>
+    {! else !}
+    <li class="hd-item"><a class="hd-link" href="{! item.href | safe_url !}"{! if item.new_tab !} target="_blank" rel="noopener"{! end !}{! if item.href == here !} aria-current="page"{! end !}>{! item.title ?? item.label !}</a></li>
+    {! end !}
+  {! end !}
+{! end !}

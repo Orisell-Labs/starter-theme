@@ -1,0 +1,30 @@
+{! schema !}
+{
+  "name": "Link",
+  "icon": "link",
+  "category": "actions",
+  "settings": [
+    { "id": "label", "type": "text", "label": "Link text", "info": "Shown before any elements placed inside the link.", "default": "Learn more" },
+    { "id": "icon", "type": "icon", "label": "Icon", "info": "Optional icon before the link text.", "default": "" },
+    { "id": "icon_only", "type": "checkbox", "label": "Show only the icon", "info": "The link text stays available to screen readers.", "default": false },
+    { "id": "page", "type": "select", "label": "Goes to", "default": "home", "options": ["home", "collection", "collections", "cart", "account", "search", "wishlist", "contact"] },
+    { "id": "url", "type": "url", "label": "Custom link", "info": "Overrides the page above." },
+    { "id": "new_tab", "type": "checkbox", "label": "Open in a new tab", "default": false },
+    { "id": "display", "type": "select", "label": "Display", "info": "Block makes everything inside the link clickable, such as a whole card.", "default": "inline", "options": ["inline", "block"] },
+    { "id": "style", "type": "select", "label": "Look", "default": "plain", "options": ["plain", "underline", "muted"] }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Text link" },
+    { "name": "Clickable card", "settings": { "display": "block", "label": "", "style": "plain" }, "blocks": [
+      { "type": "image", "settings": { "ratio": "landscape" } },
+      { "type": "heading", "settings": { "text": "Card title", "level": "h3" } }
+    ] }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Link: a text or icon link, or a wrapper that turns any blocks placed inside it into one clickable area (for example a whole card). Settings: label, page or custom link, new tab, display, style, optional icon (icon only keeps the label for screen readers). Style: assets/blocks.css (.blk-link). !}
+{! capture u !}{! render "href" target=block.settings.page url=block.settings.url !}{! end !}
+<a class="blk blk-link blk-link-{! block.settings.display !} blk-link-{! block.settings.style !}" href="{! u !}"{! if block.settings.new_tab !} target="_blank" rel="noopener"{! end !}>{! if block.settings.icon !}<span class="blk-link-ico" aria-hidden="true">{! block.settings.icon | icon(18) !}</span>{! end !}{! if block.settings.icon and block.settings.icon_only !}<span class="visually-hidden">{! block.settings.label !}</span>{! else !}{! block.settings.label !}{! end !}{! blocks !}</a>

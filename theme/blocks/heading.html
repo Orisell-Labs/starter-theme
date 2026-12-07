@@ -1,0 +1,29 @@
+{! schema !}
+{
+  "name": "Heading",
+  "icon": "heading",
+  "category": "text",
+  "settings": [
+    { "id": "text", "type": "text", "label": "Text", "default": "Your heading" },
+    { "id": "level", "type": "select", "label": "Heading level", "info": "h1 is the page title (one per page); lower levels are sub-headings.", "default": "h2", "options": ["h1", "h2", "h3", "h4"] },
+    { "id": "size", "type": "select", "label": "Text size", "info": "Changes how big it looks without changing its place in the page outline.", "default": "auto", "options": ["auto", "small", "medium", "large", "xlarge"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "eyebrow", "type": "text", "label": "Small text above", "default": "" }
+  ],
+  "presets": [
+    { "name": "Heading" },
+    { "name": "Small heading", "settings": { "level": "h3" } },
+    { "name": "Page title", "settings": { "level": "h1", "text": "Page title" } },
+    { "name": "Heading with eyebrow", "settings": { "eyebrow": "New", "text": "This season's picks" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Heading: a title with an optional small line above it (eyebrow). Settings: text, level (h1 to h4; use h1 once per page), size (auto follows the level), alignment and eyebrow. Choose the level for document structure and the size for looks. Style: assets/blocks.css (.blk-heading, .blk-hs-*). !}
+{! set hl = "h2" !}{! if block.settings.level == "h1" or block.settings.level == "h3" or block.settings.level == "h4" !}{! set hl = block.settings.level !}{! end !}
+{! if block.settings.text or block.settings.eyebrow !}
+<div class="blk blk-heading blk-hs-{! block.settings.size !} blk-align-{! block.settings.align !}">
+  {! if block.settings.eyebrow !}<p class="eyebrow">{! block.settings.eyebrow !}</p>{! end !}
+  {! if block.settings.text !}<{! hl !}>{! block.settings.text !}</{! hl !}>{! end !}
+</div>
+{! elif editing !}<div class="blk blk-heading blk-c-empty">{! "marketing.builder.add_text" | t !}</div>{! end !}

@@ -1,0 +1,74 @@
+{! schema !}
+{
+  "name": "Multicolumn",
+  "category": "content",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Why shop with us" },
+    { "id": "text", "type": "text", "label": "Intro text", "default": "" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "3", "options": ["2", "3", "4"] },
+    { "id": "align", "type": "select", "label": "Text alignment", "default": "center", "options": ["start", "center"] },
+    { "id": "style", "type": "select", "label": "Column style", "default": "plain", "options": ["plain", "card"] },
+    { "id": "image_ratio", "type": "select", "label": "Image shape", "default": "landscape", "options": ["landscape", "square", "portrait"] },
+    { "id": "swipe", "type": "checkbox", "label": "Swipe sideways on phones", "info": "Columns sit in one scrollable row on small screens instead of stacking.", "default": false },
+    { "id": "bg", "type": "select", "label": "Background", "default": "default", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "id": "icon", "type": "icon", "label": "Icon", "info": "Shown above the heading when there is no image.", "default": "" },
+        { "id": "image", "type": "image", "label": "Image" },
+        { "id": "image_alt", "type": "text", "label": "Image description", "default": "" },
+        { "id": "heading", "type": "text", "label": "Heading", "default": "" },
+        { "id": "text", "type": "richtext", "label": "Text", "default": "" },
+        { "id": "link_label", "type": "text", "label": "Link text", "default": "" },
+        { "id": "link_page", "type": "select", "label": "Link goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+        { "id": "link_url", "type": "url", "label": "Custom link" }
+      ]
+    }
+  ],
+  "accepts": ["*"],
+  "max_blocks": 8,
+  "presets": [
+    { "name": "Three benefits", "blocks": [
+      { "type": "column", "settings": { "icon": "truck" } },
+      { "type": "column", "settings": { "icon": "rotate-ccw" } },
+      { "type": "column", "settings": { "icon": "shield-check" } }
+    ] },
+    { "name": "Two columns", "settings": { "columns": "2", "align": "start" }, "blocks": [
+      { "type": "column", "settings": { "icon": "sparkles" } },
+      { "type": "column", "settings": { "icon": "truck" } }
+    ] }
+  ],
+  "assets": ["section-multicolumn.css"]
+}
+{! endschema !}
+{! # Multicolumn (legacy typed section; new pages use Features presets of the Custom section). Settings: heading block, 2-4 columns,
+   alignment, plain or card style, image shape, optional swipe row on phones. Each Column block has an icon or image, heading, richtext and an
+   optional link; library blocks may also be dropped in. Images are lazy with width/height. Style: assets/section-multicolumn.css (.mc-*). !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !} text-{! section.settings.align !}">
+  <div class="container">
+    {! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}
+    <div class="grid cols-{! section.settings.columns !} mc-grid mc-{! section.settings.style !} mc-r-{! section.settings.image_ratio !}{! if section.settings.swipe !} mc-swipe{! end !}">
+      {! for block in section.blocks !}
+        {! if block.type == "column" !}
+        {! capture u !}{! render "href" target=block.settings.link_page url=block.settings.link_url !}{! end !}
+        <div class="mc-col">
+          {! if block.settings.icon and not block.settings.image !}<span class="mc-ico" aria-hidden="true">{! block.settings.icon | icon(28) !}</span>{! end !}
+          {! if block.settings.image !}<img class="mc-img" src="{! block.settings.image | image_url(480, "webp") !}" srcset="{! block.settings.image | img_srcset("webp", 320, 480, 720) !}" sizes="(min-width: 900px) 30vw, 90vw" alt="{! block.settings.image_alt !}" loading="lazy" decoding="async" width="480" height="320">{! end !}
+          {! if block.settings.heading !}<h3>{! block.settings.heading !}</h3>{! end !}
+          <div class="prose">{! block.settings.text | richtext !}</div>
+          {! if editing and not block.settings.heading and not block.settings.text !}<p class="blk-c-empty">{! "marketing.builder.add_feature" | t !}</p>{! end !}
+          {! if block.settings.link_label !}<p><a href="{! u !}">{! block.settings.link_label !}</a></p>{! end !}
+        </div>
+        {! else !}
+        <div class="mc-col">{! render_block block !}</div>
+        {! end !}
+      {! end !}
+    </div>
+  </div>
+</section>

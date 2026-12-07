@@ -1,0 +1,17 @@
+{
+  "sections": [
+    {
+      "id": "maintenance-main",
+      "type": "page-message",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Back soon",
+        "text": "<p>We are making a few improvements. Please check back in a little while.</p>",
+        "icon": "clock",
+        "show_search": false,
+        "show_collections": false,
+        "button_label": ""
+      }
+    }
+  ]
+}

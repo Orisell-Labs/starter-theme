@@ -1,0 +1,83 @@
+{! schema !}
+{
+  "name": "Address book",
+  "category": "account",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["customer"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Addresses" },
+    { "id": "back_label", "type": "text", "label": "Back to account link", "default": "Back to my account" },
+    { "id": "empty_text", "type": "text", "label": "No addresses text", "default": "You have not saved an address yet." },
+    { "id": "form_heading", "type": "text", "label": "Add address heading", "default": "Add a new address" },
+    { "id": "button_label", "type": "text", "label": "Add address button", "default": "Save address" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Address book" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-account.css", "section-account.js"]
+}
+{! endschema !}
+{! # Address book (forms.address). One POST route, told apart by the hidden "action": save (default; with an id it edits, without it adds), default (make default), delete. Each saved address has its own <details> edit form; the add form refills from forms.address.values after an error. !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container">
+    <header class="section-head"><h1>{! section.settings.heading !}</h1><p><a href="{! base_url !}/account{! url_query !}">{! section.settings.back_label !}</a></p></header>
+    {! render "form-messages" form=forms.address !}
+    <div class="acct-cols">
+      <div>
+        {! if customer.addresses.size ?? 0 !}
+          <ul class="acct-addresses" role="list">
+            {! for a in customer.addresses | limit(30) !}
+              <li class="card acct-address">
+                <address class="acct-address-body">
+                  {! if a.is_default !}<span class="acct-badge">{! "pages.addresses.default" | t !}</span>{! end !}
+                  <strong>{! a.name !}</strong>
+                  {! if a.company !}<span>{! a.company !}</span>{! end !}
+                  <span>{! a.line1 !}{! if a.line2 !}, {! a.line2 !}{! end !}</span>
+                  <span>{! a.city !}{! if a.region !}, {! a.region !}{! end !} {! a.postal_code !}</span>
+                  {! if a.country !}<span>{! a.country !}</span>{! end !}
+                  {! if a.phone !}<span class="muted">{! a.phone !}</span>{! end !}
+                </address>
+                <div class="acct-address-actions">
+                  {! unless a.is_default !}
+                    <form action="{! forms.address.action !}" method="post">
+                      {! forms.address.csrf_field !}
+                      <input type="hidden" name="action" value="{! "default" !}"><input type="hidden" name="id" value="{! a.id !}">
+                      <button class="acct-link" type="submit">{! "pages.addresses.set_default" | t !}<span class="visually-hidden">: {! a.name !}</span></button>
+                    </form>
+                  {! end !}
+                </div>
+                <details class="acct-edit">
+                  <summary>{! "pages.addresses.edit" | t !}<span class="visually-hidden">: {! a.name !}</span></summary>
+                  <form class="form" action="{! forms.address.action !}" method="post">
+                    {! forms.address.csrf_field !}
+                    <input type="hidden" name="action" value="{! "save" !}"><input type="hidden" name="id" value="{! a.id !}">
+                    {! render "account-address-fields" addr=a pfx=("ad-" + a.id) !}
+                    <div class="btn-row"><button class="btn btn-solid" type="submit">{! "pages.addresses.update" | t !}</button></div>
+                  </form>
+                  <form class="acct-delete" action="{! forms.address.action !}" method="post">
+                    {! forms.address.csrf_field !}
+                    <input type="hidden" name="action" value="{! "delete" !}"><input type="hidden" name="id" value="{! a.id !}">
+                    <button class="acct-link acct-danger" type="submit"><span aria-hidden="true">{! "trash-2" | icon(16) !}</span>{! "pages.addresses.delete" | t !}<span class="visually-hidden">: {! a.name !}</span></button>
+                  </form>
+                </details>
+              </li>
+            {! end !}
+          </ul>
+        {! else !}
+          <p class="empty">{! section.settings.empty_text !}</p>
+        {! end !}
+      </div>
+      <div class="card">
+        <h2>{! section.settings.form_heading !}</h2>
+        <form class="form" action="{! forms.address.action !}" method="post">
+          {! forms.address.csrf_field !}
+          <input type="hidden" name="action" value="{! "save" !}">
+          {! render "account-address-fields" addr=forms.address.values pfx="ad-new" !}
+          <div><button class="btn btn-solid" type="submit">{! section.settings.button_label !}</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{! schema !}
+{
+  "name": "Text",
+  "icon": "text",
+  "category": "text",
+  "settings": [
+    { "id": "content", "type": "richtext", "label": "Text", "info": "Nothing is shown on the store while this is empty.", "default": "" },
+    { "id": "size", "type": "select", "label": "Text size", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "muted", "type": "checkbox", "label": "Use the secondary text colour", "default": false }
+  ],
+  "presets": [
+    { "name": "Paragraph" },
+    { "name": "Lead paragraph", "settings": { "size": "large" } },
+    { "name": "Small print", "settings": { "size": "small", "muted": true } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Text: formatted paragraphs, lists and links (the richtext filter removes anything unsafe). Settings: content, size, alignment, muted colour. Style: assets/blocks.css (.blk-text, .prose). !}
+{! if block.settings.content !}<div class="blk blk-text prose blk-size-{! block.settings.size !} blk-align-{! block.settings.align !}{! if block.settings.muted !} muted{! end !}">{! block.settings.content | richtext !}</div>{! elif editing !}<div class="blk blk-text blk-c-empty">{! "marketing.builder.add_text" | t !}</div>{! end !}

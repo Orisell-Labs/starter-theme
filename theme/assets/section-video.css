@@ -1,0 +1,13 @@
+/* Orisell starter: "Video" (legacy section) styles. The frame keeps its shape before the file loads (no layout jump).
+   .video-wide 16:9, .video-standard 4:3, .video-square, .video-tall 9:16 (max 28rem wide, centred). The pause button of an autoplaying
+   video reuses .bn-vpause from section-hero.css. Reduced motion: the autoplaying video is not started by section-hero.js. */
+.video-frame{position:relative;overflow:hidden;box-shadow:var(--shadow);background:#000}
+.video-frame.is-rounded{border-radius:var(--radius)}
+.video-frame video,.video-empty{inline-size:100%;aspect-ratio:16/9;object-fit:cover;background:var(--c-border);display:block}
+.video-standard video,.video-standard .video-empty{aspect-ratio:4/3}
+.video-square video,.video-square .video-empty{aspect-ratio:1}
+.video-tall{max-inline-size:28rem;margin-inline:auto}.video-tall video,.video-tall .video-empty{aspect-ratio:9/16}
+.video-frame .bn-vpause{position:absolute;inset-block-start:.75rem;inset-inline-end:.75rem;z-index:1;display:inline-flex;align-items:center;justify-content:center;inline-size:2.75rem;block-size:2.75rem;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.video-frame .bn-vpause[hidden]{display:none}
+.video-frame .bn-ic-play{display:none}.video-frame.is-paused .bn-ic-pause{display:none}.video-frame.is-paused .bn-ic-play{display:inline-flex}
+.video-frame .bn-ic-pause{inline-size:.7rem;block-size:.9rem;border-inline:.22rem solid currentColor}

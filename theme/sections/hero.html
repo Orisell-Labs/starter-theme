@@ -1,0 +1,68 @@
+{! schema !}
+{
+  "name": "Hero banner",
+  "category": "hero",
+  "legacy": true,
+  "accepts": ["*"],
+  "max_blocks": 8,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Welcome to our store" },
+    { "id": "subheading", "type": "richtext", "label": "Text", "default": "<p>Browse our products and collections.</p>" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Shop now" },
+    { "id": "button_page", "type": "select", "label": "Button goes to", "default": "collection", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "button_url", "type": "url", "label": "Button custom link", "info": "Overrides the page above." },
+    { "id": "button2_label", "type": "text", "label": "Second button label", "default": "" },
+    { "id": "button2_page", "type": "select", "label": "Second button goes to", "default": "collections", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "button2_url", "type": "url", "label": "Second button custom link" },
+    { "id": "image", "type": "image", "label": "Background image", "info": "Wide photos work best (about 1600 x 700)." },
+    { "id": "mobile_image", "type": "image", "label": "Phone image", "info": "Optional taller crop for small screens." },
+    { "id": "image_alt", "type": "text", "label": "Image description", "info": "Leave empty when the image is only decoration.", "default": "" },
+    { "id": "bg_video", "type": "url", "label": "Background video", "info": "An MP4 or WebM file from your Files library. Plays muted and looping with a pause button; the background image is its poster." },
+    { "id": "overlay", "type": "checkbox", "label": "Darken image for readable text", "default": true },
+    { "id": "align", "type": "select", "label": "Text alignment", "default": "center", "options": ["start", "center", "end"] },
+    { "id": "height", "type": "select", "label": "Height", "default": "medium", "options": ["small", "medium", "tall", "screen"] },
+    { "id": "bg", "type": "select", "label": "Background when there is no image", "default": "primary", "options": ["default", "surface", "primary"] }
+  ],
+  "presets": [
+    { "name": "Centered hero" },
+    { "name": "Left-aligned hero", "settings": { "align": "start", "height": "tall", "heading": "Browse our shop" } },
+    { "name": "Simple banner", "settings": { "height": "small", "bg": "surface", "button_label": "", "heading": "Shop our collection" } }
+  ],
+  "assets": ["section-hero.css", "section-hero.js"]
+}
+{! endschema !}
+{! # Hero banner (legacy typed section, kept so existing stores render unchanged; new pages use the Banner and Slideshow blocks).
+   Settings: heading / eyebrow / subheading / two buttons, a background image (+ phone crop) or looping background video with a
+   pause button, overlay, alignment (start, center, end), height (small, medium, tall, screen) and a colour fallback.
+   The picture is the page's largest image, so it loads first (fetchpriority high) with srcset for every screen size.
+   Style: assets/section-hero.css (.hero-*). Video start/pause: assets/section-hero.js. !}
+{! capture url1 !}{! render "href" target=section.settings.button_page url=section.settings.button_url !}{! end !}
+{! capture url2 !}{! render "href" target=section.settings.button2_page url=section.settings.button2_url !}{! end !}
+{! assign media = section.settings.image or section.settings.bg_video !}
+{! set dark = media and section.settings.overlay !}
+<section class="hero hero-{! section.settings.height !} {! if media !}has-image{! else !}bg-{! section.settings.bg !}{! end !} {! if dark !}on-dark{! end !} text-{! section.settings.align !}"{! if section.settings.bg_video !} data-bn-video{! end !}>
+  {! if section.settings.image !}
+    <picture>
+      {! if section.settings.mobile_image !}<source media="(max-width: 699px)" srcset="{! section.settings.mobile_image | img_srcset("webp", 480, 720, 960) !}" sizes="100vw">{! end !}
+      <img class="hero-media" src="{! section.settings.image | image_url(1600, "webp") !}" srcset="{! section.settings.image | img_srcset("webp", 640, 1024, 1600, 2200) !}" sizes="100vw" alt="{! section.settings.image_alt !}" width="1600" height="700" fetchpriority="high">
+    </picture>
+  {! end !}
+  {! if section.settings.bg_video !}
+    <video class="hero-media bn-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"{! if section.settings.image !} poster="{! section.settings.image | image_url(1600, "webp") !}"{! end !}><source src="{! section.settings.bg_video | safe_url !}"></video>
+    <button type="button" class="bn-vpause" data-bn-pause hidden aria-label="{! "marketing.banner.pause_video" | t !}" data-l-pause="{! "marketing.banner.pause_video" | t !}" data-l-play="{! "marketing.banner.play_video" | t !}"><span class="bn-ic-pause" aria-hidden="true"></span><span class="bn-ic-play" aria-hidden="true">{! "play" | icon(18) !}</span></button>
+  {! end !}
+  {! if media and section.settings.overlay !}<span class="hero-shade" aria-hidden="true"></span>{! end !}
+  <div class="container hero-body">
+    {! if section.settings.eyebrow !}<p class="eyebrow">{! section.settings.eyebrow !}</p>{! end !}
+    <h1>{! section.settings.heading !}</h1>
+    <div class="hero-text prose">{! section.settings.subheading | richtext !}</div>
+    {! if section.settings.button_label or section.settings.button2_label !}
+    <div class="btn-row">
+      {! render "button" label=section.settings.button_label url=url1 style="solid" !}
+      {! render "button" label=section.settings.button2_label url=url2 style="outline" !}
+    </div>
+    {! end !}
+    {! blocks !}
+  </div>
+</section>

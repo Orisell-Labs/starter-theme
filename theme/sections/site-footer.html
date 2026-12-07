@@ -1,0 +1,15 @@
+{! schema !}
+{
+  "name": "Site footer",
+  "category": "navigation",
+  "legacy": true,
+  "settings": [],
+  "accepts": ["*"],
+  "max_blocks": 6,
+  "presets": [
+    {"name":"Footer with columns","blocks":[{"type":"container","settings":{"tag":"footer","bg":"surface","border":"thin","border_side":"top","padding_top":"large","padding_bottom":"medium"},"blocks":[{"type":"container","settings":{"width":"boxed","gap":"large"},"blocks":[{"type":"container","settings":{"layout":"grid","columns":"4","gap":"xlarge","align":"start"},"blocks":[{"type":"container","settings":{"gap":"small"},"blocks":[{"type":"logo","settings":{}},{"type":"text","settings":{"content":"<p>Thanks for stopping by.</p>","muted":true}},{"type":"social_links","settings":{}}]},{"type":"container","settings":{"gap":"small"},"blocks":[{"type":"heading","settings":{"text":"Explore","level":"h3","size":"small"}},{"type":"menu","settings":{"layout":"column","gap":"small","aria_label":"Footer menu"}}]},{"type":"container","settings":{"gap":"small"},"blocks":[{"type":"heading","settings":{"text":"Help","level":"h3","size":"small"}},{"type":"link","settings":{"label":"Contact us","page":"contact","style":"plain","icon":"mail"}},{"type":"link","settings":{"label":"Track your order","page":"account","style":"plain","icon":"truck"}},{"type":"link","settings":{"label":"Search","page":"search","style":"plain","icon":"search"}}]},{"type":"container","settings":{"gap":"small"},"blocks":[{"type":"heading","settings":{"text":"Stay in touch","level":"h3","size":"small"}},{"type":"text","settings":{"content":"<p>News about our products in your inbox.</p>","muted":true,"size":"small"}},{"type":"form_newsletter","settings":{"layout":"stack"}}]}]},{"type":"divider","settings":{"spacing":"small"}},{"type":"text","settings":{"content":"<p>All rights reserved.</p>","size":"small","muted":true}}]}]}]}
+  ],
+  "limits": { "max_per_page": 1 }
+}
+{! endschema !}
+{! blocks !}

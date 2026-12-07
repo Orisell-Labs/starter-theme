@@ -1,0 +1,113 @@
+{
+ "sections": [
+  {
+   "id": "hero-main",
+   "type": "custom",
+   "settings": {
+    "width": "bleed",
+    "padding": "none"
+   },
+   "blocks": [
+    {
+     "id": "hero-bg",
+     "type": "banner",
+     "settings": {
+      "bg": "primary",
+      "height": "large",
+      "align": "center",
+      "content_width": "narrow",
+      "priority": true
+     },
+     "blocks": [
+      {
+       "id": "hero-heading",
+       "type": "heading",
+       "settings": {
+        "text": "Welcome to our store",
+        "level": "h1",
+        "size": "xlarge"
+       }
+      },
+      {
+       "id": "hero-text",
+       "type": "text",
+       "settings": {
+        "content": "<p>Browse our products and collections.</p>",
+        "size": "large"
+       }
+      },
+      {
+       "id": "b1",
+       "type": "buttons",
+       "settings": {
+        "label1": "Shop now",
+        "page1": "collection",
+        "style1": "solid",
+        "label2": "Browse collections",
+        "page2": "collections",
+        "style2": "outline",
+        "align": "center",
+        "icon1": "arrow-right"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "featured-main",
+   "type": "featured-products",
+   "settings": {
+    "heading": "Featured products"
+   }
+  },
+  {
+   "id": "collections-main",
+   "type": "collection-list",
+   "settings": {}
+  },
+  {
+   "id": "newsletter-main",
+   "type": "custom",
+   "settings": {
+    "width": "narrow",
+    "padding": "medium",
+    "bg": "primary",
+    "align": "center"
+   },
+   "blocks": [
+    {
+     "id": "b2",
+     "type": "container",
+     "settings": {
+      "gap": "medium",
+      "align": "stretch",
+      "text_align": "center"
+     },
+     "blocks": [
+      {
+       "id": "b3",
+       "type": "heading",
+       "settings": {
+        "text": "Join our newsletter",
+        "level": "h2"
+       }
+      },
+      {
+       "id": "b4",
+       "type": "text",
+       "settings": {
+        "content": "<p>Get news about our products by email.</p>"
+       }
+      },
+      {
+       "id": "b5",
+       "type": "form_newsletter",
+       "settings": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

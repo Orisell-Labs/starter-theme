@@ -1,0 +1,26 @@
+/* Content pages: generic page, contact, 404 / maintenance message, password page.
+   Tokens and logical properties only (dark mode and RTL follow the theme). */
+.pg-head{display:grid;gap:.75rem}
+.pg-lead{font-size:1.2rem;line-height:1.6;color:var(--c-muted)}
+.pg-updated{font-size:.88rem}
+.pg-body{font-size:1.05rem;line-height:1.75}
+.pg-body table{inline-size:100%;border-collapse:collapse}.pg-body th,.pg-body td{padding:.6rem;border:1px solid var(--c-border);text-align:start}
+.pg-body blockquote{margin-inline:0;padding-inline-start:1.25rem;border-inline-start:4px solid var(--c-primary);color:var(--c-muted)}
+.pg-blocks:not(:empty){margin-block-start:calc(2rem*var(--space-scale))}
+/* contact */
+.pg-two{display:grid;gap:1rem}@media(min-width:560px){.pg-two{grid-template-columns:1fr 1fr}}
+.pg-info{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.75rem}
+.pg-info li{display:flex;align-items:center;gap:.75rem}.pg-info [aria-hidden]{color:var(--c-primary);display:inline-flex}
+.pg-info a{color:inherit}
+.pg-sent{display:grid;gap:.6rem;justify-items:center;text-align:center;padding-block:1.5rem}.pg-sent-ico{color:var(--c-primary)}
+/* 404, maintenance, password */
+.pg-msg-ico{display:inline-flex;margin-block-end:.75rem;color:var(--c-primary)}
+.pg-msg-text{margin-block:1rem 1.5rem}
+.pg-msg-btn{margin-block-start:1.5rem}
+.pg-search{display:flex;gap:.5rem;max-inline-size:28rem;margin-inline:auto}.pg-search input{flex:1;min-inline-size:0}
+.pg-gate{max-inline-size:24rem;margin-inline:auto;text-align:start}
+.gate-message{color:var(--c-muted);margin-block-end:1rem}
+.pg-popular{margin-block-start:calc(3rem*var(--space-scale));text-align:center}.pg-popular h2{font-size:1.2rem;margin-block-end:1rem}
+.pg-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;list-style:none;margin:0;padding:0}
+.pg-chip{display:inline-block;padding:.45rem 1rem;border:1.5px solid var(--c-border);border-radius:99px;color:var(--c-text);text-decoration:none;font-weight:500}
+.pg-chip:hover{border-color:var(--c-primary);color:var(--c-primary)}

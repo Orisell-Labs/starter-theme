@@ -1,0 +1,42 @@
+{! schema !}
+{
+  "name": "Page content",
+  "category": "content",
+  "needs": ["page"],
+  "accepts": ["*"],
+  "max_blocks": 24,
+  "settings": [
+    { "id": "show_title", "type": "checkbox", "label": "Show the page title", "default": true },
+    { "id": "show_excerpt", "type": "checkbox", "label": "Show the page summary as an intro", "default": true },
+    { "id": "show_updated", "type": "checkbox", "label": "Show the last updated date", "default": false },
+    { "id": "updated_label", "type": "text", "label": "Last updated text", "info": "{date} becomes the date.", "default": "Last updated {date}" },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "start", "options": ["start", "center"] },
+    { "id": "width", "type": "select", "label": "Width", "default": "narrow", "options": ["narrow", "wide"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Page body" },
+    { "name": "FAQ page", "settings": { "width": "narrow" }, "blocks": [
+      { "type": "accordion", "settings": { "title": "How long does delivery take?", "style": "card" }, "blocks": [ { "type": "text", "settings": { "content": "", "muted": true } } ] },
+      { "type": "accordion", "settings": { "title": "Can I return an item?", "style": "card" }, "blocks": [ { "type": "text", "settings": { "content": "", "muted": true } } ] },
+      { "type": "accordion", "settings": { "title": "How can I track my order?", "style": "card" }, "blocks": [ { "type": "text", "settings": { "content": "", "muted": true } } ] }
+    ] }
+  ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-page.css", "section-forms.css"]
+}
+{! endschema !}
+{! # Generic content page (about, shipping policy, FAQ ...). page: title, body (sanitised HTML), excerpt, updated_at, template. A page whose template is "contact" (every new store gets one) shows the contact form under the text. Extra blocks (accordion for an FAQ, images) render under the body. !}
+{! assign updated_txt = page.updated_at | date("long") !}
+<section class="section pad-{! section.settings.padding !} text-{! section.settings.align !}">
+  <div class="{! if section.settings.width == "wide" !}container{! else !}container-narrow{! end !}">
+    <header class="section-head pg-head">
+      {! if section.settings.show_title !}<h1>{! page.title ?? page_title !}</h1>{! end !}
+      {! if section.settings.show_excerpt and page.excerpt !}<p class="pg-lead">{! page.excerpt !}</p>{! end !}
+      {! if section.settings.show_updated and page.updated_at !}<p class="pg-updated muted">{! section.settings.updated_label | replace("{date}", updated_txt) !}</p>{! end !}
+    </header>
+    <div class="prose pg-body">{! page.body | richtext !}</div>
+    {! if page.template == "contact" !}{! render "contact-form" form=forms.contact uid=section.id show_phone=true show_subject=false button_label=("pages.contact.send" | t) success_heading=("pages.contact.sent" | t) success_text=("pages.contact.sent_text" | t) !}{! end !}
+    <div class="pg-blocks">{! blocks !}</div>
+  </div>
+</section>

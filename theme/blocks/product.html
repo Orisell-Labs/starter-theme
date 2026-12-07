@@ -1,0 +1,37 @@
+{! schema !}
+{
+  "name": "Product",
+  "icon": "shopping-bag",
+  "category": "commerce",
+  "needs": ["products"],
+  "settings": [
+    { "id": "handle", "type": "text", "label": "Product handle", "info": "The last part of the product's address, e.g. canvas-tote. Leave empty for the newest product.", "default": "" },
+    { "id": "show_price", "type": "checkbox", "label": "Show price", "default": true },
+    { "id": "show_rating", "type": "checkbox", "label": "Show rating", "default": true },
+    { "id": "hover_image", "type": "checkbox", "label": "Show the second picture on hover", "default": true },
+    { "id": "show_button", "type": "checkbox", "label": "Show button", "default": true },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "View product" },
+    { "id": "sold_out_label", "type": "text", "label": "Sold out badge", "default": "Sold out" },
+    { "id": "empty_text", "type": "text", "label": "Text when the product is not found", "default": "Pick a product to show here." },
+    { "id": "width", "type": "select", "label": "Width", "default": "medium", "options": ["small", "medium", "wide"] }
+  ],
+  "presets": [
+    { "name": "Product card" },
+    { "name": "Product without button", "settings": { "show_button": false } }
+  ],
+  "assets": ["blocks.css", "section-collection-card.css"]
+}
+{! endschema !}
+{! #
+  Product block: one product card (picture, title, price, rating, optional button) for any section that accepts blocks.
+  Data: products (handle empty = the newest product). The card is snippets/catalog-card.html, styled by section-collection-card.css.
+  Customise: which details show and the button label are settings; colours come from the theme tokens. !}
+{! if block.settings.handle !}{! set item = products | where("handle", block.settings.handle) | first !}{! else !}{! set item = products | first !}{! end !}
+<div class="blk blk-product blk-w-{! block.settings.width !}">
+  {! if item !}
+    {! render "catalog-card" item=item sold_out_label=block.settings.sold_out_label show_rating=block.settings.show_rating hover=block.settings.hover_image no_price=(not block.settings.show_price) !}
+    {! if block.settings.show_button and block.settings.button_label !}<p class="btn-row">{! render "button" label=block.settings.button_label url=item | product_url style="outline" !}</p>{! end !}
+  {! elif editing !}
+    <p class="empty">{! block.settings.empty_text !}</p>
+  {! end !}
+</div>

@@ -1,0 +1,14 @@
+{! # PAGINATION for lists. Arg: pager = the `pagination` object (the page that calls this declares "pagination" in its schema needs). Shows previous / numbered pages / next, or only previous / next for cursor lists. Draws nothing when there is one page. !}
+{! if pager and (pager.has_previous or pager.has_next) !}
+<nav class="pagination" aria-label="{! "pagination.label" | t !}">
+  {! if pager.has_previous !}<a class="page-link" rel="prev" href="{! pager.previous_url | safe_url !}"><span aria-hidden="true">‹</span> {! "pagination.previous" | t !}</a>{! end !}
+  {! if pager.parts and pager.parts.size > 0 !}
+  <ul>
+    {! for part in pager.parts !}
+      <li>{! if part.gap !}<span class="page-gap" aria-hidden="true">…</span>{! elif part.current !}<span class="page-link" aria-current="page"><span class="visually-hidden">{! "pagination.page" | t("number", part.page) !}</span><span aria-hidden="true">{! part.label !}</span></span>{! else !}<a class="page-link" href="{! part.url | safe_url !}" aria-label="{! "pagination.page" | t("number", part.page) !}">{! part.label !}</a>{! end !}</li>
+    {! end !}
+  </ul>
+  {! end !}
+  {! if pager.has_next !}<a class="page-link" rel="next" href="{! pager.next_url | safe_url !}">{! "pagination.next" | t !} <span aria-hidden="true">›</span></a>{! end !}
+</nav>
+{! end !}

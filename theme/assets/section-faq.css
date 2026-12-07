@@ -1,0 +1,18 @@
+/* Orisell starter: FAQ styles for the legacy "FAQ" section (.faq-*). The accordion is a native <details>/<summary>: keyboard and
+   screen reader support come from the browser, and the +/x marker is drawn with CSS only.
+   Customising: .faq-card gives every question its own card; .faq-split puts the heading beside the questions from 900px;
+   the marker is the ::after rule on summary. Reduced motion removes the rotation animation. */
+.faq{border-block-start:1px solid var(--c-border)}
+.faq-item{border-block-end:1px solid var(--c-border)}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 0;font-weight:600;min-block-size:3rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:1.4rem;line-height:1;transition:transform .2s;flex:none}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-answer{padding-block-end:1.25rem;color:var(--c-muted)}
+.bg-primary .faq-answer{color:inherit}
+.faq-card{border:0;display:grid;gap:.75rem}
+.faq-card .faq-item{border:1px solid var(--c-border);border-radius:var(--radius);background:var(--c-surface);color:var(--c-text);padding-inline:1.25rem}
+.faq-card .faq-answer{color:var(--c-muted)}
+.faq-split{display:grid;gap:1.5rem}
+@media(min-width:900px){.faq-split{grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start}.faq-split .faq-head{position:sticky;inset-block-start:6rem}}
+@media(prefers-reduced-motion:reduce){.faq-item summary::after{transition:none}}

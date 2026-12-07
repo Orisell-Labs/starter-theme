@@ -1,0 +1,38 @@
+{! schema !}
+{
+  "name": "Menu",
+  "icon": "menu",
+  "category": "navigation",
+  "needs": ["menu", "menus"],
+  "settings": [
+    { "id": "handle", "type": "text", "label": "Menu handle", "info": "The menu to show, as named in Navigation. Leave empty for the main menu.", "default": "" },
+    { "id": "layout", "type": "select", "label": "Direction", "default": "row", "options": ["row", "column"] },
+    { "id": "gap", "type": "select", "label": "Space between links", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "inherit", "options": ["inherit", "start", "center", "end"] },
+    { "id": "show_children", "type": "checkbox", "label": "Show sub-menu links", "default": false },
+    { "id": "aria_label", "type": "text", "label": "Accessible name", "default": "Main menu" }
+  ],
+  "presets": [
+    { "name": "Main menu" },
+    { "name": "Footer menu", "settings": { "layout": "column", "gap": "small", "aria_label": "Footer menu" } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Menu: a navigation menu from Navigation (by handle; empty uses the main menu), as a row or a column, with optional dropdown children. Falls back to Home, Shop, Collections and Contact when the store has no menu. Settings: handle, layout, gap, alignment, show children, accessible name. Style: assets/blocks.css (.blk-menu). !}
+{! if block.settings.handle !}{! set m = menus[block.settings.handle] !}{! else !}{! set m = menu !}{! end !}
+<nav class="blk blk-menu blk-menu-{! block.settings.layout !} blk-menu-gap-{! block.settings.gap !} blk-align-{! block.settings.align !}" aria-label="{! block.settings.aria_label !}">
+  <ul>
+    {! if m and m.items.size > 0 !}
+      {! for item in m.items !}
+        <li><a href="{! item.href | safe_url !}"{! if item.new_tab !} target="_blank" rel="noopener"{! end !}>{! item.title ?? item.label !}</a>
+        {! if block.settings.show_children and item.children.size > 0 !}<ul>{! for sub in item.children !}<li><a href="{! sub.href | safe_url !}"{! if sub.new_tab !} target="_blank" rel="noopener"{! end !}>{! sub.title ?? sub.label !}</a></li>{! end !}</ul>{! end !}</li>
+      {! end !}
+    {! else !}
+      <li><a href="{! render "href" target="home" !}">{! "nav.home" | t !}</a></li>
+      <li><a href="{! render "href" target="collection" !}">{! "nav.shop" | t !}</a></li>
+      <li><a href="{! render "href" target="collections" !}">{! "nav.collections" | t !}</a></li>
+      <li><a href="{! render "href" target="contact" !}">{! "nav.contact" | t !}</a></li>
+    {! end !}
+  </ul>
+</nav>

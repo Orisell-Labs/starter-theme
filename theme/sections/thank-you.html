@@ -1,0 +1,86 @@
+{! schema !}
+{
+  "name": "Order confirmation",
+  "category": "commerce",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["confirmation"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "" },
+    { "id": "show_items", "type": "checkbox", "label": "List the items", "default": true },
+    { "id": "show_track", "type": "checkbox", "label": "Link to order tracking", "default": true },
+    { "id": "help_text", "type": "richtext", "label": "Help text", "default": "<p>Questions about this order? Get in touch and quote the order number.</p>" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Order confirmation" } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-checkout.css"]
+}
+{! endschema !}
+{! # Thank-you page (/checkout/thank-you/<token>). confirmation.* is the customer view of the order. An order that waits for an online payment (confirmation.can_pay) shows a "Pay now" form that posts to the payments route; cash on delivery and bank transfer show their instructions instead. !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container co-thanks">
+    <header class="co-thanks-head">
+      <span class="co-thanks-ico" aria-hidden="true">{! "circle-check" | icon(48) !}</span>
+      {! if section.settings.heading !}<h1>{! section.settings.heading !}</h1>
+      {! elif confirmation.name !}<h1>{! "pages.thankyou.title_name" | t("name", confirmation.name) !}</h1>
+      {! else !}<h1>{! "pages.thankyou.title" | t !}</h1>{! end !}
+      <p class="co-thanks-lead">{! "pages.thankyou.order_received" | t("number", confirmation.number) !}</p>
+      {! if confirmation.email_masked !}<p class="muted">{! "pages.thankyou.email_sent" | t("email", confirmation.email_masked) !}</p>{! end !}
+    </header>
+    {! if confirmation.needs_confirmation !}<div class="alert alert-ok" role="status"><p>{! "pages.thankyou.needs_confirmation" | t !}</p></div>{! end !}
+    {! if confirmation.can_pay !}
+      <div class="card co-pay">
+        <h2>{! "pages.thankyou.pay_heading" | t !}</h2>
+        <p class="muted">{! "pages.thankyou.pay_text" | t !}</p>
+        <form action="{! confirmation.pay_url !}" method="post">
+          <input type="hidden" name="retry" value="1">
+          <button class="btn btn-solid btn-lg" type="submit">{! "pages.thankyou.pay_button" | t !} · {! confirmation.total | money !}</button>
+        </form>
+        <p><a href="{! confirmation.status_url !}">{! "pages.thankyou.pay_status" | t !}</a></p>
+      </div>
+    {! end !}
+    {! if confirmation.payment_instructions !}
+      <div class="card"><h2>{! "pages.thankyou.instructions" | t !}</h2><p class="co-instructions">{! confirmation.payment_instructions !}</p></div>
+    {! end !}
+    <div class="co-thanks-grid">
+      {! if section.settings.show_items !}
+        <div class="card">
+          <h2>{! "pages.thankyou.items" | t !}</h2>
+          <ul class="ord-lines" role="list">
+            {! for i in confirmation.items | limit(100) !}
+              <li class="ord-line"><div><p class="ord-line-title">{! i.title !}</p>{! if i.variant_title and i.variant_title != "Default Title" !}<p class="muted">{! i.variant_title !}</p>{! end !}<p class="muted">{! "pages.checkout.qty" | t("count", i.quantity) !}</p></div><p class="price">{! i.line_total | money !}</p></li>
+            {! end !}
+          </ul>
+          <dl class="ord-totals">
+            <div class="ord-row"><dt>{! "pages.cart.subtotal" | t !}</dt><dd>{! confirmation.subtotal | money !}</dd></div>
+            {! if confirmation.discount !}<div class="ord-row ord-discount"><dt>{! "pages.cart.discount" | t !}</dt><dd>−{! confirmation.discount | money !}</dd></div>{! end !}
+            {! if confirmation.shipping !}<div class="ord-row"><dt>{! "pages.cart.shipping" | t !}</dt><dd>{! confirmation.shipping | money !}</dd></div>{! end !}
+            {! if confirmation.fee !}<div class="ord-row"><dt>{! "pages.checkout.fee" | t !}</dt><dd>{! confirmation.fee | money !}</dd></div>{! end !}
+            {! if confirmation.tax !}<div class="ord-row"><dt>{! "pages.cart.tax" | t !}</dt><dd>{! confirmation.tax | money !}</dd></div>{! end !}
+            <div class="ord-row ord-total"><dt>{! "pages.thankyou.total" | t !}</dt><dd>{! confirmation.total | money !}</dd></div>
+          </dl>
+        </div>
+      {! end !}
+      <div class="ord-side">
+        {! if confirmation.delivery_city or confirmation.delivery_method !}
+          <div class="card"><h2>{! "pages.thankyou.delivery" | t !}</h2>
+            <dl class="acct-dl">
+              {! if confirmation.delivery_city !}<div><dt>{! "pages.checkout.city" | t !}</dt><dd>{! confirmation.delivery_city !}</dd></div>{! end !}
+              {! if confirmation.delivery_method !}<div><dt>{! "pages.checkout.shipping" | t !}</dt><dd>{! confirmation.delivery_method !}</dd></div>{! end !}
+            </dl>
+          </div>
+        {! end !}
+        {! if confirmation.payment_label !}
+          <div class="card"><h2>{! "pages.thankyou.payment" | t !}</h2><p>{! confirmation.payment_label !}</p></div>
+        {! end !}
+        <div class="prose muted">{! section.settings.help_text | richtext !}</div>
+      </div>
+    </div>
+    <p class="btn-row co-thanks-links">
+      {! if section.settings.show_track !}<a class="btn btn-outline" href="{! base_url !}/orders/status">{! "pages.thankyou.track" | t !}</a>{! end !}
+      <a class="btn btn-solid" href="{! base_url !}/{! url_query !}">{! "pages.thankyou.continue" | t !}</a>
+    </p>
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

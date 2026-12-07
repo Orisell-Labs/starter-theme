@@ -1,0 +1,45 @@
+{! schema !}
+{
+  "name": "Product grid",
+  "icon": "grid-2x2",
+  "category": "commerce",
+  "needs": ["products"],
+  "settings": [
+    { "id": "handle", "type": "text", "label": "Collection handle", "info": "Products of this collection, e.g. new-arrivals. Leave empty for all products.", "default": "" },
+    { "id": "limit", "type": "range", "label": "Products to show", "default": 4, "min": 1, "max": 12 },
+    { "id": "layout", "type": "select", "label": "Layout", "default": "grid", "options": ["grid", "carousel"] },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "4", "options": ["2", "3", "4", "5"] },
+    { "id": "image_ratio", "type": "select", "label": "Picture shape", "default": "square", "options": ["square", "portrait", "landscape"] },
+    { "id": "show_rating", "type": "checkbox", "label": "Show rating", "default": true },
+    { "id": "sold_out_label", "type": "text", "label": "Sold out badge", "default": "Sold out" },
+    { "id": "empty_text", "type": "text", "label": "Text when there are no products", "default": "No products to show yet." }
+  ],
+  "presets": [ { "name": "Product grid" }, { "name": "Six products", "settings": { "limit": 6, "columns": "3" } }, { "name": "Product carousel", "settings": { "layout": "carousel", "limit": 8 } } ],
+  "assets": ["blocks.css", "section-collection-card.css", "section-collection-products.js"]
+}
+{! endschema !}
+{! #
+  Product grid block: a grid or carousel of product cards from one collection (or all products) inside any section that accepts blocks.
+  Data: products / collections_by_handle. Cards: snippets/catalog-card.html (styles in section-collection-card.css);
+  the carousel arrows come from assets/section-collection-products.js, the swipe is plain CSS scroll-snap.
+  Customise: collection handle, count, layout, columns and picture shape are settings; colours come from the theme tokens. !}
+{! if block.settings.handle !}{! set col = collections_by_handle[block.settings.handle] !}{! set list = col.products !}{! else !}{! set list = products !}{! end !}
+<div class="blk blk-product-grid">
+  {! if list and list.size > 0 !}
+    {! if block.settings.layout == "carousel" !}
+    <div class="cc-wrap cc-r-{! block.settings.image_ratio !}" data-cc-carousel>
+      <button class="cc-arrow is-prev" type="button" data-dir="-1" aria-label="{! "catalog.previous" | t !}">{! "chevron-left" | icon(20) !}</button>
+      <button class="cc-arrow is-next" type="button" data-dir="1" aria-label="{! "catalog.next" | t !}">{! "chevron-right" | icon(20) !}</button>
+      <div class="cc-track cols-{! block.settings.columns !}" data-cc-track role="region" tabindex="0" aria-label="{! "catalog.products" | t !}">
+        {! for p in list | limit(block.settings.limit) !}{! render "catalog-card" item=p sold_out_label=block.settings.sold_out_label show_rating=block.settings.show_rating !}{! end !}
+      </div>
+    </div>
+    {! else !}
+    <div class="grid products cols-{! block.settings.columns !} cc-r-{! block.settings.image_ratio !}">
+      {! for p in list | limit(block.settings.limit) !}{! render "catalog-card" item=p sold_out_label=block.settings.sold_out_label show_rating=block.settings.show_rating !}{! end !}
+    </div>
+    {! end !}
+  {! else !}
+    <p class="empty">{! block.settings.empty_text !}</p>
+  {! end !}
+</div>

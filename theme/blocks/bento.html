@@ -1,0 +1,47 @@
+{! schema !}
+{
+  "name": "Bento grid",
+  "icon": "layout-grid",
+  "category": "media",
+  "settings": [
+    { "id": "pattern", "type": "select", "label": "Pattern", "info": "How the cells share the space on wide screens. Feature: one big cell and four small. Wide: two wide cells. Tall: two tall cells around a wide one.", "default": "feature", "options": ["feature", "wide", "tall", "even"] },
+    { "id": "row_height", "type": "select", "label": "Row height", "default": "medium", "options": ["small", "medium", "large"] },
+    { "id": "gap", "type": "select", "label": "Space between cells", "default": "small", "options": ["none", "small", "medium"] },
+    { "id": "rounded", "type": "checkbox", "label": "Rounded corners", "default": true }
+  ],
+  "accepts": ["image", "banner", "container", "quote", "icon_text", "collection", "video", "text", "heading"],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Bento: one big and four small", "blocks": [
+      { "type": "image", "settings": { "alt": "Main picture", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture two", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture three", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture four", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture five", "ratio": "natural" } }
+    ] },
+    { "name": "Bento: wide cells", "settings": { "pattern": "wide" }, "blocks": [
+      { "type": "image", "settings": { "alt": "Picture one", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture two", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture three", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture four", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture five", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture six", "ratio": "natural" } }
+    ] },
+    { "name": "Bento: tall cells", "settings": { "pattern": "tall", "row_height": "large" }, "blocks": [
+      { "type": "image", "settings": { "alt": "Picture one", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture two", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture three", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture four", "ratio": "natural" } },
+      { "type": "image", "settings": { "alt": "Picture five", "ratio": "natural" } }
+    ] }
+  ],
+  "assets": ["blocks.css", "section-gallery.css"]
+}
+{! endschema !}
+{! # Bento grid: pictures (or banners, cards, quotes ...) in a magazine-style grid of cells of different sizes, in pure CSS.
+   The first cells get the big sizes of the chosen pattern; add or remove cells freely, the rest fill in (grid-auto-flow: dense).
+   On phones the grid becomes two columns. Settings: pattern, row_height, gap, rounded. Style: assets/section-gallery.css (.bt-*). !}
+<div class="blk bt bt-{! block.settings.pattern !} bt-row-{! block.settings.row_height !} bt-gap-{! block.settings.gap !}{! if block.settings.rounded !} bt-round{! end !}">
+  {! blocks !}
+  {! if editing and block.blocks.size == 0 !}<p class="blk-c-empty">{! "marketing.builder.add_to_bento" | t !}</p>{! end !}
+</div>

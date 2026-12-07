@@ -1,0 +1,100 @@
+{! schema !}
+{
+  "name": "Collection grid",
+  "category": "products",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["collection", "pagination"],
+  "settings": [
+    { "id": "show_banner", "type": "checkbox", "label": "Show collection picture as a banner", "default": true },
+    { "id": "show_description", "type": "checkbox", "label": "Show collection description", "default": true },
+    { "id": "count_text", "type": "text", "label": "Product count text", "info": "{n} becomes the number of products. Leave empty to hide.", "default": "{n} products" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "4", "options": ["3", "4", "5"] },
+    { "id": "mobile_columns", "type": "select", "label": "Columns on phones", "default": "2", "options": ["1", "2"] },
+    { "id": "image_ratio", "type": "select", "label": "Picture shape", "default": "square", "options": ["square", "portrait", "landscape"] },
+    { "id": "image_fit", "type": "select", "label": "Picture fit", "info": "Cover fills the frame and may crop; Contain shows the whole picture.", "default": "cover", "options": ["cover", "contain"] },
+    { "id": "hover_image", "type": "checkbox", "label": "Show the second picture on hover", "default": true },
+    { "id": "show_vendor", "type": "checkbox", "label": "Show vendor", "default": false },
+    { "id": "show_rating", "type": "checkbox", "label": "Show rating", "default": true },
+    { "id": "quick_add", "type": "checkbox", "label": "Show Add button on products without options", "default": false },
+    { "id": "quick_label", "type": "text", "label": "Add button text", "default": "Add to cart" },
+    { "id": "sold_out_label", "type": "text", "label": "Sold out badge", "default": "Sold out" },
+    { "id": "show_sort", "type": "checkbox", "label": "Show sort menu", "default": true },
+    { "id": "sort_label", "type": "text", "label": "Sort menu label", "default": "Sort by" },
+    { "id": "show_stock_filter", "type": "checkbox", "label": "Show In stock only switch", "info": "Hides sold out products on the page without reloading.", "default": true },
+    { "id": "stock_filter_label", "type": "text", "label": "In stock only label", "default": "In stock only" },
+    { "id": "load_more_label", "type": "text", "label": "Load more button", "default": "Load more" },
+    { "id": "empty_text", "type": "text", "label": "Text when there are no products", "default": "There are no products in this collection yet." },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Collection page grid" },
+    { "name": "Wide grid", "settings": { "columns": "5", "show_stock_filter": false } },
+    { "name": "Portrait pictures", "settings": { "image_ratio": "portrait", "columns": "3" } }
+  ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-collection-products.css", "section-collection-card.css", "section-collection-products.js"]
+}
+{! endschema !}
+{! #
+  Collection page: banner, title, sort menu, product grid, "Load more" (or next page link).
+  Data: collection (paginated products, products_count) and pagination (next_url, cursor) from the platform.
+  Sort: a plain GET form (?sort=price_asc ...). The platform understands manual, best_selling, price_asc, price_desc,
+  title_asc, title_desc, newest and oldest. Paging is keyset based: only "next" exists, so the button is a real link that
+  assets/section-collection-products.js upgrades to an in-page load (appending the next products).
+  The "In stock only" switch is a client-side convenience for the products already on the page.
+  Customise: every label is a setting or a translation (locale keys collection.* and catalog.*). !}
+{! assign cur_sort = request.query.sort ?? collection.sort_order !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container col" data-cc-col>
+    {! if section.settings.show_banner and collection.image !}
+    <div class="col-banner"><img src="{! collection.image | image_url(1600, "webp") !}" srcset="{! collection.image | img_srcset("webp", 640, 960, 1280, 1600) !}" sizes="100vw" alt="{! collection.image.alt !}"{! if collection.image.object_position !} style="object-position:{! collection.image.object_position !}"{! end !} fetchpriority="high" decoding="async"></div>
+    {! end !}
+    <header class="section-head">
+      <h1>{! collection.title !}</h1>
+      {! if section.settings.show_description and collection.description !}<div class="prose col-desc">{! collection.description | richtext !}</div>{! end !}
+    </header>
+    {! render "form-messages" form=forms.add_to_cart !}
+    {! if collection.products.size > 0 !}
+    <div class="col-bar">
+      {! if section.settings.show_sort !}
+      <form class="col-sort" method="get" action="{! base_url !}/collections/{! collection.handle | url_encode !}">
+        <label for="sort-{! section.id !}">{! section.settings.sort_label !}</label>
+        <select id="sort-{! section.id !}" name="sort" data-cc-sort>
+          {! for so in "manual,best_selling,price_asc,price_desc,title_asc,title_desc,newest,oldest" | split(",") !}<option value="{! so !}"{! if so == cur_sort !} selected{! end !}>{! ("collection.sort_" + so) | t !}</option>{! end !}
+        </select>
+        <button class="btn btn-soft col-go" type="submit">{! "collection.apply" | t !}</button>
+      </form>
+      {! end !}
+      {! if section.settings.show_stock_filter !}
+      <label class="col-check js-only"><input type="checkbox" data-cc-stock><span>{! section.settings.stock_filter_label !}</span></label>
+      {! end !}
+      {! if section.settings.count_text !}<p class="col-count muted">{! section.settings.count_text | replace("{n}", (collection.products_count ?? collection.products.size)) !}</p>{! end !}
+    </div>
+    {! if request.query.sort and request.query.sort == cur_sort !}
+    <ul class="col-chips" aria-label="{! "collection.active" | t !}">
+      <li><a class="col-chip" href="{! base_url !}/collections/{! collection.handle | url_encode !}">{! ("collection.sort_" + cur_sort) | t !}<span class="visually-hidden"> {! "collection.remove" | t !}</span><span aria-hidden="true">×</span></a></li>
+    </ul>
+    {! end !}
+    <div class="grid products cols-{! section.settings.columns !} cc-m{! section.settings.mobile_columns !} cc-r-{! section.settings.image_ratio !} cc-fit-{! section.settings.image_fit !}" data-cc-grid>
+      {! for p in collection.products !}
+        {! render "catalog-card" item=p sold_out_label=section.settings.sold_out_label show_vendor=section.settings.show_vendor show_rating=section.settings.show_rating hover=section.settings.hover_image quick_add=section.settings.quick_add quick_label=section.settings.quick_label !}
+      {! end !}
+    </div>
+    <p class="visually-hidden" role="status" data-cc-status data-t="{! "collection.loaded" | t !}"></p>
+    {! if pagination.has_next or pagination.cursor !}
+    <nav class="col-pager" aria-label="{! "collection.pagination" | t !}">
+      {! if pagination.cursor !}<a class="btn btn-outline" href="{! pagination.first_url !}">{! "collection.first_page" | t !}</a>{! end !}
+      {! if pagination.has_next !}<a class="btn btn-solid" rel="next" href="{! pagination.next_url !}" data-cc-more>{! section.settings.load_more_label !}</a>{! end !}
+    </nav>
+    {! end !}
+    {! else !}
+    <div class="empty">
+      <p>{! section.settings.empty_text !}</p>
+      {! assign home_url = base_url + "/" + url_query !}
+      <p class="btn-row">{! render "button" label=("collection.continue" | t) url=home_url style="solid" !}</p>
+    </div>
+    {! end !}
+  </div>
+  <div class="container tree-extra">{! blocks !}</div>
+</section>

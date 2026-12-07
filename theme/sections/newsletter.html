@@ -1,0 +1,45 @@
+{! schema !}
+{
+  "name": "Newsletter",
+  "category": "forms",
+  "legacy": true,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Join our newsletter" },
+    { "id": "text", "type": "text", "label": "Text", "default": "Get news about our products by email." },
+    { "id": "email_label", "type": "text", "label": "Email field label", "default": "Email address" },
+    { "id": "placeholder", "type": "text", "label": "Email placeholder", "default": "you@example.com" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Subscribe" },
+    { "id": "success_text", "type": "text", "label": "Message after subscribing", "default": "Thanks for subscribing!" },
+    { "id": "privacy_text", "type": "text", "label": "Small print under the form", "info": "For example: We respect your privacy. Unsubscribe at any time.", "default": "" },
+    { "id": "layout", "type": "select", "label": "Layout", "info": "Split puts the text beside the form on wide screens.", "default": "stacked", "options": ["stacked", "split"] },
+    { "id": "align", "type": "select", "label": "Alignment", "default": "center", "options": ["start", "center"] },
+    { "id": "bg", "type": "select", "label": "Background", "default": "primary", "options": ["default", "surface", "primary"] },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Newsletter signup" }, { "name": "Light newsletter", "settings": { "bg": "surface" } } ],
+  "assets": ["section-forms.css"]
+}
+{! endschema !}
+{! # Newsletter (legacy typed section; new pages use the Newsletter presets of the Custom section). Settings: heading block, field label and placeholder,
+   button label, success message, small print, stacked or split layout, alignment, background, spacing. Posts to the platform newsletter route with the
+   CSRF field and honeypot from forms.newsletter; after a redirect the form shows the success message. Style: assets/section-forms.css. !}
+<section class="section bg-{! section.settings.bg !} pad-{! section.settings.padding !} text-{! section.settings.align !}">
+  <div class="{! if section.settings.layout == "split" !}container nl-split{! else !}container-narrow{! end !}">
+    <div class="nl-head">{! render "section-head" eyebrow=section.settings.eyebrow heading=section.settings.heading text=section.settings.text !}</div>
+    <div class="nl-body">
+    {! if forms.newsletter.success !}
+      <p class="alert alert-ok" role="status">{! forms.newsletter.message ?? section.settings.success_text !}</p>
+    {! else !}
+      {! render "form-messages" form=forms.newsletter !}
+      <form class="newsletter-form" action="{! forms.newsletter.action !}" method="post">
+        {! forms.newsletter.csrf_field !}
+        <label class="visually-hidden" for="nl-{! section.id !}">{! section.settings.email_label !}</label>
+        <input id="nl-{! section.id !}" type="email" name="email" value="{! forms.newsletter.values.email !}" placeholder="{! section.settings.placeholder !}" autocomplete="email" required>
+        <button class="btn btn-solid" type="submit">{! section.settings.button_label !}</button>
+      </form>
+      {! if section.settings.privacy_text !}<p class="form-note">{! section.settings.privacy_text !}</p>{! end !}
+    {! end !}
+    </div>
+  </div>
+</section>

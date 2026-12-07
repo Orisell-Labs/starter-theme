@@ -1,0 +1,41 @@
+{! schema !}
+{
+  "name": "Collection",
+  "icon": "layout-grid",
+  "category": "commerce",
+  "settings": [
+    { "id": "handle", "type": "text", "label": "Collection handle", "info": "The last part of the collection's address, e.g. new-arrivals.", "default": "all" },
+    { "id": "heading", "type": "text", "label": "Heading override", "info": "Leave empty to use the collection's title.", "default": "" },
+    { "id": "text", "type": "text", "label": "Text", "default": "" },
+    { "id": "link_label", "type": "text", "label": "Link text", "default": "Shop the collection" },
+    { "id": "show_image", "type": "checkbox", "label": "Show the collection image", "default": true },
+    { "id": "show_count", "type": "checkbox", "label": "Show the number of products", "default": false },
+    { "id": "empty_text", "type": "text", "label": "Text when the collection is not found", "default": "Pick a collection to show here." }
+  ],
+  "presets": [
+    { "name": "Collection card" },
+    { "name": "Collection link only", "settings": { "show_image": false } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! #
+  Collection block: a card linking to one collection (picture, title, optional text, product count and link text).
+  Data: collections_by_handle. Customise: handle, heading override, text, link text and which parts show are settings;
+  colours and radius come from the theme tokens (styles in blocks.css). !}
+{! set col = collections_by_handle[block.settings.handle] !}
+<div class="blk blk-collection">
+  {! if col !}
+    <a class="blk-collection-card card" href="{! col | collection_url !}">
+      {! if block.settings.show_image and col.image !}<img src="{! col.image | image_url(640, "webp") !}" srcset="{! col.image | img_srcset("webp", 320, 640, 960) !}" sizes="(min-width: 900px) 33vw, 100vw" alt="" loading="lazy" decoding="async">{! end !}
+      <span class="blk-collection-body">
+        <strong>{! block.settings.heading | default(col.title) !}</strong>
+        {! if block.settings.text !}<span class="muted">{! block.settings.text !}</span>{! end !}
+        {! if block.settings.show_count !}<span class="muted">{! "collection.products" | t("count", (col.products_count ?? col.products.size)) !}</span>{! end !}
+        {! if block.settings.link_label !}<span class="blk-collection-link">{! block.settings.link_label !}</span>{! end !}
+      </span>
+    </a>
+  {! elif editing !}
+    <p class="empty">{! block.settings.empty_text !}</p>
+  {! end !}
+</div>

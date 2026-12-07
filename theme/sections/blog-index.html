@@ -1,0 +1,76 @@
+{! schema !}
+{
+  "name": "Blog page",
+  "category": "blog",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["blog", "pagination"],
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "info": "Leave empty to use the blog's title.", "default": "" },
+    { "id": "intro", "type": "text", "label": "Intro text", "info": "Leave empty to use the blog's description.", "default": "" },
+    { "id": "show_featured", "type": "checkbox", "label": "Feature the newest post", "default": true },
+    { "id": "show_tags", "type": "checkbox", "label": "Show tag filters", "default": true },
+    { "id": "all_label", "type": "text", "label": "All posts filter", "default": "All posts" },
+    { "id": "columns", "type": "select", "label": "Columns on desktop", "default": "3", "options": ["2", "3", "4"] },
+    { "id": "show_date", "type": "checkbox", "label": "Show date", "default": true },
+    { "id": "show_excerpt", "type": "checkbox", "label": "Show excerpt", "default": true },
+    { "id": "show_author", "type": "checkbox", "label": "Show author", "default": false },
+    { "id": "show_time", "type": "checkbox", "label": "Show reading time", "default": true },
+    { "id": "read_more", "type": "text", "label": "Read more text", "default": "Read more" },
+    { "id": "next_label", "type": "text", "label": "Older posts link", "default": "Older posts" },
+    { "id": "first_label", "type": "text", "label": "Back to newest link", "default": "Back to newest posts" },
+    { "id": "empty_text", "type": "text", "label": "No posts text", "default": "No posts yet. Check back soon." },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [ { "name": "Blog with featured post" }, { "name": "Two column blog", "settings": { "columns": "2", "show_featured": false } } ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-article.css"]
+}
+{! endschema !}
+{! # Blog listing. blog.articles is one page (12) of the blog; pagination is keyset (only next_url). ?tag=<handle> filters; tag chips are collected from the posts on this page. The newest post is shown large on the first unfiltered page. Cards come from snippets/article-card.html. !}
+{! assign tag = blog.tag ?? request.query.tag !}
+{! # pagination only exists on the real blog route, so it is read inside conditions (no warning when absent) !}
+{! assign first_page = true !}{! if pagination.cursor or tag !}{! assign first_page = false !}{! end !}
+{! assign seen = "|" !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container">
+    <header class="section-head">
+      <h1>{! section.settings.heading | default(blog.title) !}</h1>
+      {! if section.settings.intro or blog.description !}<p>{! section.settings.intro | default(blog.description) !}</p>{! end !}
+    </header>
+    {! if section.settings.show_tags !}
+      <nav class="art-tags" aria-label="{! "pages.blog.filter" | t !}">
+        <a class="art-chip{! unless tag !} is-active{! end !}" href="{! (blog.url ?? (base_url + "/blogs/" + blog.handle)) | safe_url !}"{! unless tag !} aria-current="page"{! end !}>{! section.settings.all_label !}</a>
+        {! for tg in blog.tags | limit(40) !}
+          <a class="art-chip{! if tg.active !} is-active{! end !}" href="{! tg.url | safe_url !}"{! if tg.active !} aria-current="page"{! end !}>{! tg.name !}</a>
+        {! end !}
+        {! unless blog.tags.size ?? 0 !}{! for a in blog.articles | limit(48) !}{! for tg in a.tags | limit(10) !}
+          {! unless seen contains ("|" + tg.handle + "|") !}
+            {! assign seen = seen + tg.handle + "|" !}
+            <a class="art-chip{! if tag == tg.handle !} is-active{! end !}" href="{! (blog.url ?? (base_url + "/blogs/" + blog.handle)) | safe_url !}?tag={! tg.handle | url_encode !}"{! if tag == tg.handle !} aria-current="page"{! end !}>{! tg.name !}</a>
+          {! end !}
+        {! end !}{! end !}{! end !}
+      </nav>
+    {! end !}
+    {! if blog.articles.size ?? 0 !}
+      <div class="art-grid cols-{! section.settings.columns !}">
+        {! for a in blog.articles | limit(48) !}
+          {! if loop.first and first_page and section.settings.show_featured !}
+            {! render "article-card" item=a blog_handle=blog.handle level=2 featured=true show_date=section.settings.show_date show_excerpt=section.settings.show_excerpt show_author=section.settings.show_author show_time=section.settings.show_time read_more=section.settings.read_more !}
+          {! else !}
+            {! render "article-card" item=a blog_handle=blog.handle level=2 show_date=section.settings.show_date show_excerpt=section.settings.show_excerpt show_author=section.settings.show_author show_time=section.settings.show_time read_more=section.settings.read_more !}
+          {! end !}
+        {! end !}
+      </div>
+      {! if pagination.next_url or pagination.cursor !}
+        <nav class="art-pager" aria-label="{! "pages.blog.pagination" | t !}">
+          {! if pagination.cursor !}<a class="btn btn-outline" href="{! pagination.first_url | safe_url !}">{! section.settings.first_label !}</a>{! end !}
+          {! if pagination.next_url !}<a class="btn btn-solid" href="{! pagination.next_url | safe_url !}" rel="next">{! section.settings.next_label !}</a>{! end !}
+        </nav>
+      {! end !}
+    {! else !}
+      <p class="empty">{! section.settings.empty_text !}</p>
+    {! end !}
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

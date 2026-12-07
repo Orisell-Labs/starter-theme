@@ -1,0 +1,32 @@
+{! schema !}
+{
+  "name": "Image",
+  "icon": "image",
+  "category": "media",
+  "settings": [
+    { "id": "image", "type": "image", "label": "Image" },
+    { "id": "alt", "type": "text", "label": "Image description", "info": "Leave empty when the image is only decoration.", "default": "" },
+    { "id": "width", "type": "select", "label": "Width", "default": "full", "options": ["small", "medium", "wide", "full"] },
+    { "id": "ratio", "type": "select", "label": "Shape", "default": "natural", "options": ["natural", "square", "landscape", "portrait"] },
+    { "id": "rounded", "type": "checkbox", "label": "Rounded corners", "default": true },
+    { "id": "caption", "type": "text", "label": "Caption", "default": "" },
+    { "id": "priority", "type": "checkbox", "label": "Load first (above the fold)", "info": "Turn on for the main picture at the top of a page.", "default": false },
+    { "id": "link", "type": "url", "label": "Link", "info": "Opens when the image is clicked." }
+  ],
+  "presets": [
+    { "name": "Image" },
+    { "name": "Square thumbnail", "settings": { "width": "small", "ratio": "square" } },
+    { "name": "Wide banner", "settings": { "width": "full", "ratio": "landscape", "rounded": false } }
+  ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Image: a picture with srcset for every screen size, a description for screen readers (alt), optional caption and link. Settings: image, alt, width, ratio (natural keeps the picture shape; others crop), rounded corners, caption, link, priority (load first: use only for the top picture of the page). Lazy-loaded by default. Style: assets/blocks.css (.blk-image). !}
+{! if block.settings.image or editing !}
+<figure class="blk blk-image blk-w-{! block.settings.width !} blk-ratio-{! block.settings.ratio !}{! if block.settings.rounded !} blk-rounded{! end !}">
+  {! if block.settings.link !}<a href="{! block.settings.link | safe_url !}">{! end !}
+  {! if block.settings.image !}<img src="{! block.settings.image | image_url(1200, "webp") !}" srcset="{! block.settings.image | img_srcset("webp", 480, 900, 1200) !}" sizes="(min-width: 900px) 60vw, 100vw" alt="{! block.settings.alt !}"{! if block.settings.priority !} fetchpriority="high"{! else !} loading="lazy"{! end !}>{! else !}<span class="blk-image-empty" role="img" aria-label="{! "marketing.builder.add_image" | t !}"></span>{! end !}
+  {! if block.settings.link !}</a>{! end !}
+  {! if block.settings.caption !}<figcaption class="muted">{! block.settings.caption !}</figcaption>{! end !}
+</figure>
+{! end !}

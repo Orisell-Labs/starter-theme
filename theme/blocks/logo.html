@@ -1,0 +1,17 @@
+{! schema !}
+{
+  "name": "Logo",
+  "icon": "store",
+  "category": "navigation",
+  "settings": [
+    { "id": "image", "type": "image", "label": "Logo image", "info": "Replaces the logo text when set. Leave empty to use the logo from Theme settings." },
+    { "id": "alt", "type": "text", "label": "Logo image description", "default": "Store logo" },
+    { "id": "text", "type": "text", "label": "Logo text", "info": "Leave empty to use the store name.", "default": "" },
+    { "id": "height", "type": "range", "label": "Image height (px)", "default": 40, "min": 20, "max": 120 }
+  ],
+  "presets": [ { "name": "Logo" } ],
+  "assets": ["blocks.css"]
+}
+{! endschema !}
+{! # Logo: the store logo (Theme settings > Brand, or an image set here) linking to the home page, or the store name as text. Settings: image, alt, text, height. Style: assets/blocks.css (.blk-logo). !}
+<a class="blk blk-logo logo" href="{! base_url !}/{! url_query !}">{! assign logo_src = block.settings.image | default(tokens.logo) !}{! if logo_src !}<img src="{! logo_src | image_url(360, "webp") !}" alt="{! block.settings.alt !}" height="{! block.settings.height !}" style="block-size:{! block.settings.height !}px">{! else !}{! block.settings.text | default(store.name) !}{! end !}</a>

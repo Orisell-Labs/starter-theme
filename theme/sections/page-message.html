@@ -1,0 +1,55 @@
+{! schema !}
+{
+  "name": "Message page",
+  "category": "system",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "needs": ["collections"],
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Small heading above", "default": "404" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Page not found" },
+    { "id": "text", "type": "richtext", "label": "Text", "default": "<p>The page you are looking for does not exist or has moved.</p>" },
+    { "id": "icon", "type": "icon", "label": "Icon", "default": "search" },
+    { "id": "show_search", "type": "checkbox", "label": "Show a search box", "default": true },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Back to the shop" },
+    { "id": "button_page", "type": "select", "label": "Button goes to", "default": "home", "options": ["home", "collection", "collections", "cart", "account", "search", "contact"] },
+    { "id": "button_url", "type": "url", "label": "Button custom link" },
+    { "id": "show_collections", "type": "checkbox", "label": "Show popular collections", "default": true },
+    { "id": "collections_heading", "type": "text", "label": "Collections heading", "default": "Popular collections" },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "large", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Not found page" },
+    { "name": "Back soon page", "settings": { "eyebrow": "", "heading": "Back soon", "text": "<p>We are making a few improvements. Please check back in a little while.</p>", "icon": "clock", "show_search": false, "show_collections": false, "button_label": "" } }
+  ],
+  "assets": ["section-page.css"]
+}
+{! endschema !}
+{! # 404 and maintenance. On a 404 visitors get a search box and the store's collections to find their way; the "Back soon" preset switches both off and has no button. The password / maintenance gate pages render without store data, so every list is guarded. !}
+{! capture url1 !}{! render "href" target=section.settings.button_page url=section.settings.button_url !}{! end !}
+<section class="section pad-{! section.settings.padding !} text-center">
+  <div class="container-narrow">
+    {! if section.settings.icon !}<span class="pg-msg-ico" aria-hidden="true">{! section.settings.icon | icon(44) !}</span>{! end !}
+    {! if section.settings.eyebrow !}<p class="eyebrow">{! section.settings.eyebrow !}</p>{! end !}
+    <h1>{! section.settings.heading !}</h1>
+    {! if forms.gate.message !}<p class="prose gate-message">{! forms.gate.message !}</p>{! end !}
+    <div class="prose pg-msg-text">{! section.settings.text | richtext !}</div>
+    {! if section.settings.show_search and forms.search.action !}
+      <form class="pg-search" action="{! forms.search.action !}" method="get" role="search">
+        <label class="visually-hidden" for="nf-search-{! section.id !}">{! "pages.notfound.search_label" | t !}</label>
+        <input id="nf-search-{! section.id !}" type="search" name="q" autocomplete="off" placeholder="{! "pages.notfound.search_placeholder" | t !}">
+        <button class="btn btn-solid" type="submit">{! "pages.notfound.search_button" | t !}</button>
+      </form>
+    {! end !}
+    {! if section.settings.button_label !}<p class="pg-msg-btn">{! render "button" label=section.settings.button_label url=url1 !}</p>{! end !}
+  </div>
+  {! if section.settings.show_collections and collections.size ?? 0 !}
+    <div class="container pg-popular">
+      <h2>{! section.settings.collections_heading !}</h2>
+      <ul class="pg-chips" role="list">
+        {! for c in collections | limit(8) !}<li><a class="pg-chip" href="{! c | collection_url !}">{! c.title !}</a></li>{! end !}
+      </ul>
+    </div>
+  {! end !}
+  <div class="container tree-extra">{! blocks !}</div>
+</section>

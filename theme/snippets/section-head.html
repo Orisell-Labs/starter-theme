@@ -1,0 +1,8 @@
+{! # Standard section heading block. Args: eyebrow (small caps line), heading, text, is_title (true = h1 for the page title, otherwise h2). Draws nothing when all are empty. !}
+{! if heading or text or eyebrow !}
+<header class="section-head">
+  {! if eyebrow !}<p class="eyebrow">{! eyebrow !}</p>{! end !}
+  {! if heading and is_title !}<h1>{! heading !}</h1>{! elif heading !}<h2>{! heading !}</h2>{! end !}
+  {! if text !}<p>{! text !}</p>{! end !}
+</header>
+{! end !}

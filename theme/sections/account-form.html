@@ -1,0 +1,101 @@
+{! schema !}
+{
+  "name": "Sign in or register",
+  "category": "account",
+  "accepts": ["*"],
+  "max_blocks": 20,
+  "settings": [
+    { "id": "mode", "type": "select", "label": "Form", "info": "Sign in (also handles forgot and reset password) or create an account.", "default": "login", "options": ["login", "register"] },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Sign in" },
+    { "id": "text", "type": "text", "label": "Text under the heading", "default": "Welcome back. Sign in to see your orders and check out faster." },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Sign in" },
+    { "id": "switch_text", "type": "text", "label": "Text before the other form link", "default": "New here?" },
+    { "id": "switch_label", "type": "text", "label": "Link to the other form", "default": "Create an account" },
+    { "id": "forgot_heading", "type": "text", "label": "Forgot password link", "default": "Forgot your password?" },
+    { "id": "forgot_text", "type": "text", "label": "Forgot password text", "default": "Enter your email and we will send you a link to choose a new password." },
+    { "id": "done_heading", "type": "text", "label": "After registering: heading", "default": "Check your email" },
+    { "id": "done_text", "type": "text", "label": "After registering: text", "default": "We sent you a link to confirm your address. Open it to finish creating your account." },
+    { "id": "padding", "type": "select", "label": "Spacing", "default": "medium", "options": ["none", "small", "medium", "large"] }
+  ],
+  "presets": [
+    { "name": "Sign in" },
+    { "name": "Create account", "settings": { "mode": "register", "heading": "Create an account", "text": "Track orders and check out faster.", "button_label": "Create account", "switch_text": "Already have an account?", "switch_label": "Sign in" } }
+  ],
+  "limits": { "max_per_page": 1 },
+  "assets": ["section-account.css", "section-account.js"]
+}
+{! endschema !}
+{! # One section, three flows. login: forms.login, plus "forgot password" (forms.password, field email, a details disclosure) and the RESET state: the storefront renders the login page at /account/reset?token= with forms.password.values.mode == "reset" and puts the token in forms.password.csrf_field. register: forms.register (first_name, last_name, email, phone, password, accepts_marketing); after a successful post forms.register.success shows the "check your email" card. !}
+{! assign reg = section.settings.mode == "register" !}
+{! assign resetting = forms.password.values.mode == "reset" !}
+<section class="section pad-{! section.settings.padding !}">
+  <div class="container acct-narrow">
+    <div class="acct-card card">
+      {! if reg and forms.register.success !}
+        <div class="acct-done">
+          <span class="acct-done-ico" aria-hidden="true">{! "mail" | icon(40) !}</span>
+          <h1>{! section.settings.done_heading !}</h1>
+          <p class="muted">{! forms.register.message ?? section.settings.done_text !}</p>
+          <p><a class="btn btn-outline" href="{! base_url !}/account/login{! url_query !}">{! section.settings.switch_label !}</a></p>
+        </div>
+      {! elif resetting !}
+        <header class="acct-head"><h1>{! "pages.account.reset_title" | t !}</h1><p class="muted">{! "pages.account.reset_text" | t !}</p></header>
+        {! render "form-messages" form=forms.password !}
+        <form class="form" action="{! forms.password.action !}" method="post">
+          {! forms.password.csrf_field !}
+          <div class="field">
+            <label for="reset-password">{! "pages.account.new_password" | t !}</label>
+            <div class="acct-pw"><input id="reset-password" name="password" type="password" autocomplete="new-password" required><button class="acct-pw-btn" type="button" hidden data-pw-toggle data-show="{! "pages.account.show_password" | t !}" data-hide="{! "pages.account.hide_password" | t !}" aria-label="{! "pages.account.show_password" | t !}" aria-pressed="false">{! "eye" | icon(18) !}</button></div>
+          </div>
+          <button class="btn btn-solid" type="submit">{! "pages.account.reset_button" | t !}</button>
+        </form>
+      {! elif reg !}
+        <header class="acct-head"><h1>{! section.settings.heading !}</h1>{! if section.settings.text !}<p class="muted">{! section.settings.text !}</p>{! end !}</header>
+        {! render "form-messages" form=forms.register !}
+        <form class="form" action="{! forms.register.action !}" method="post">
+          {! forms.register.csrf_field !}
+          <div class="acct-two">
+            <div class="field"><label for="reg-first">{! "pages.account.first_name" | t !}</label><input id="reg-first" name="first_name" type="text" autocomplete="given-name" required value="{! forms.register.values.first_name !}"></div>
+            <div class="field"><label for="reg-last">{! "pages.account.last_name" | t !}</label><input id="reg-last" name="last_name" type="text" autocomplete="family-name" value="{! forms.register.values.last_name !}"></div>
+          </div>
+          <div class="field"><label for="reg-email">{! "pages.account.email" | t !}</label><input id="reg-email" name="email" type="email" autocomplete="email" required value="{! forms.register.values.email !}"></div>
+          <div class="field"><label for="reg-phone">{! "pages.account.phone" | t !} <span class="field-req">({! "pages.account.optional" | t !})</span></label><input id="reg-phone" name="phone" type="tel" autocomplete="tel" value="{! forms.register.values.phone !}"></div>
+          <div class="field">
+            <label for="reg-password">{! "pages.account.password" | t !}</label>
+            <div class="acct-pw"><input id="reg-password" name="password" type="password" autocomplete="new-password" required aria-describedby="reg-password-hint"><button class="acct-pw-btn" type="button" hidden data-pw-toggle data-show="{! "pages.account.show_password" | t !}" data-hide="{! "pages.account.hide_password" | t !}" aria-label="{! "pages.account.show_password" | t !}" aria-pressed="false">{! "eye" | icon(18) !}</button></div>
+            <p class="acct-hint muted" id="reg-password-hint">{! "pages.account.password_hint" | t !}</p>
+          </div>
+          <label class="acct-check"><input type="checkbox" name="accepts_marketing" value="1"{! if forms.register.values.accepts_marketing !} checked{! end !}><span>{! "pages.account.marketing" | t !}</span></label>
+          <button class="btn btn-solid" type="submit">{! section.settings.button_label !}</button>
+        </form>
+      {! else !}
+        <header class="acct-head"><h1>{! section.settings.heading !}</h1>{! if section.settings.text !}<p class="muted">{! section.settings.text !}</p>{! end !}</header>
+        {! if forms.password.success and forms.password.message !}<div class="alert alert-ok" role="status"><p>{! forms.password.message !}</p></div>{! end !}
+        {! render "form-messages" form=forms.login !}
+        <form class="form" action="{! forms.login.action !}" method="post">
+          {! forms.login.csrf_field !}
+          <div class="field"><label for="login-email">{! "pages.account.email" | t !}</label><input id="login-email" name="email" type="email" autocomplete="email" required value="{! forms.login.values.email !}"></div>
+          <div class="field">
+            <label for="login-password">{! "pages.account.password" | t !}</label>
+            <div class="acct-pw"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button class="acct-pw-btn" type="button" hidden data-pw-toggle data-show="{! "pages.account.show_password" | t !}" data-hide="{! "pages.account.hide_password" | t !}" aria-label="{! "pages.account.show_password" | t !}" aria-pressed="false">{! "eye" | icon(18) !}</button></div>
+          </div>
+          <button class="btn btn-solid" type="submit">{! section.settings.button_label !}</button>
+        </form>
+        <details class="acct-forgot"{! if forms.password.has_errors !} open{! end !}>
+          <summary>{! section.settings.forgot_heading !}</summary>
+          <p class="muted">{! section.settings.forgot_text !}</p>
+          {! if forms.password.has_errors !}{! render "form-messages" form=forms.password !}{! end !}
+          <form class="form" action="{! forms.password.action !}" method="post">
+            {! forms.password.csrf_field !}
+            <div class="field"><label for="forgot-email">{! "pages.account.email" | t !}</label><input id="forgot-email" name="email" type="email" autocomplete="email" required></div>
+            <button class="btn btn-outline" type="submit">{! "pages.account.forgot_button" | t !}</button>
+          </form>
+        </details>
+      {! end !}
+    </div>
+    {! if not resetting and not forms.register.success !}
+      <p class="acct-switch">{! section.settings.switch_text !} <a href="{! base_url !}/account/{! if reg !}login{! else !}register{! end !}{! url_query !}">{! section.settings.switch_label !}</a></p>
+    {! end !}
+    <div class="tree-extra">{! blocks !}</div>
+  </div>
+</section>

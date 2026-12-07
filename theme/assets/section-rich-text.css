@@ -1,0 +1,7 @@
+/* Orisell starter: "Rich text" (legacy section) styles. Replaces the inline style attributes the section used to carry, so a strict
+   Content-Security-Policy can forbid inline styles. .rt-large enlarges the text; .rt-cols-2 flows long text into two columns from 900px
+   (paragraphs never split across columns). Spacing between text and button is .rt-body margin and .rt-actions margin. */
+.rt-body{margin-block-start:1rem}
+.rt-actions{margin-block-start:1.5rem}
+.rt-large{font-size:1.2rem}
+@media(min-width:900px){.rt-cols-2{column-count:2;column-gap:3rem}.rt-cols-2>*{break-inside:avoid}}
