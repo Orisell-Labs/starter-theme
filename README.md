@@ -4,8 +4,6 @@ The theme [Orisell](https://orisell.com) gives new stores. Copy it, make it your
 
 It is a complete theme, not a skeleton: home, product, collection, cart, checkout, customer account, blog, search and error pages are all there.
 
-> **Orisell is open by invitation for now.** You need an access code to create an account: write to [hello@orisell.com](mailto:hello@orisell.com).
-
 ## Quick start
 
 **1. Get a copy.** Download or clone this repository. The theme is the `theme` folder; everything outside it is just for you.
