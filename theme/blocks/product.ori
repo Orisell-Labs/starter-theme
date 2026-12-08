@@ -24,7 +24,7 @@
 {! endschema !}
 {! #
   Product block: one product card (picture, title, price, rating, optional button) for any section that accepts blocks.
-  Data: products (handle empty = the newest product). The card is snippets/catalog-card.html, styled by section-collection-card.css.
+  Data: products (handle empty = the newest product). The card is snippets/catalog-card.ori, styled by section-collection-card.css.
   Customise: which details show and the button label are settings; colours come from the theme tokens. !}
 {! if block.settings.handle !}{! set item = products | where("handle", block.settings.handle) | first !}{! else !}{! set item = products | first !}{! end !}
 <div class="blk blk-product blk-w-{! block.settings.width !}">

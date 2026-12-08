@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Orilet templates are HTML with {! !} tags: highlight them as HTML on GitHub
+*.ori linguist-language=HTML

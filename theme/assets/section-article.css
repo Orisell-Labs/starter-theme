@@ -1,4 +1,4 @@
-/* Blog index and article page (sections/blog-index.html, sections/article.html, snippets/article-card.html).
+/* Blog index and article page (sections/blog-index.ori, sections/article.ori, snippets/article-card.ori).
    Tokens and logical properties only: dark mode and RTL follow the theme. */
 .art-grid{display:grid;gap:calc(2rem*var(--space-scale)) var(--gap);grid-template-columns:1fr}
 @media(min-width:600px){.art-grid{grid-template-columns:repeat(2,1fr)}}

@@ -1,10 +1,12 @@
 # Orisell Starter theme
 
+**Orilet: Orisell Language for Expressive Templates**
+
 The theme [Orisell](https://orisell.com) gives new stores. Copy it, make it yours, zip it, upload it.
 
 It is a complete theme, not a skeleton: home, product, collection, cart, checkout, customer account, blog, search and error pages are all there.
 
-Its templates are written in [Orilet](https://github.com/Orisell-Labs/theme-docs/blob/main/docs/03-template-language.md) (Orisell Language for Expressive Templates), the Orisell template language.
+Its templates are written in [Orilet](https://github.com/Orisell-Labs/theme-docs/blob/main/docs/03-template-language.md), the Orisell template language, and are the `.ori` files in `layouts`, `sections`, `blocks` and `snippets`. Themes written earlier with `.html` templates keep working.
 
 ## Quick start
 
@@ -40,12 +42,24 @@ Or in Windows File Explorer, right-click the `theme` folder and compress it to a
 - **Do not upload the "Download ZIP" file from GitHub.** It contains this README next to the theme. Zip the `theme` folder yourself.
 - **Do not use `Compress-Archive` in Windows PowerShell 5.1.** It writes backslashes inside the ZIP, which the platform refuses.
 
+## Editor setup
+
+Any text editor works. Orilet is HTML with `{! ... !}` tags, so tell your editor to treat `.ori` files as HTML. In VS Code, add this to your `settings.json`:
+
+```jsonc
+{
+  "files.associations": { "*.ori": "html" }
+}
+```
+
+**VS Code extension.** The Orilet extension has been uploaded to the Visual Studio Marketplace ([listing](https://marketplace.visualstudio.com/items?itemName=orisell.orilet), publisher `orisell`, id `orisell.orilet`). Search for `orisell.orilet` in the Extensions view. With the extension you do not need the setting above (remove it, because it takes priority over the extension). If the search does not find it yet, the Marketplace is still checking it and the setting is all you need.
+
 ## What is inside
 
 ```text
 theme/
   theme.json     name, version, theme settings and style presets
-  layouts/       base.html, the shell of every page
+  layouts/       base.ori, the shell of every page
   templates/     22 page templates (home, product, collection, cart, checkout, account, blog ...)
   groups/        header and footer
   sections/      40 sections
@@ -64,12 +78,12 @@ theme/
 | I want to change | Look in |
 |---|---|
 | Colours, fonts, spacing defaults | `theme.json` |
-| How settings become CSS variables | `snippets/tokens.html` |
+| How settings become CSS variables | `snippets/tokens.ori` |
 | The overall look | `assets/theme.css` |
 | One section's look | `assets/section-<name>.css` |
 | What is on the home page | `templates/home.json` |
-| Header and footer | `sections/header.html`, `sections/footer.html`, `groups/` |
-| Product cards | `snippets/product-card.html`, `snippets/catalog-card.html` |
+| Header and footer | `sections/header.ori`, `sections/footer.ori`, `groups/` |
+| Product cards | `snippets/product-card.ori`, `snippets/catalog-card.ori` |
 | Fixed texts | `locales/en.json`, `locales/ur.json` |
 
 Most files begin with a comment that explains what they do and which settings they use.

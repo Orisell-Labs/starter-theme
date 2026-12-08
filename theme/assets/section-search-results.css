@@ -1,4 +1,4 @@
-/* Orisell starter: search page (sections/search-results.html). Search box, type tabs, non-product hit list, suggestions.
+/* Orisell starter: search page (sections/search-results.ori). Search box, type tabs, non-product hit list, suggestions.
    Product cards use section-collection-card.css; the pager reuses .col-pager from section-collection-products.css
    (declared again here so the page does not depend on that file). Tokens only; logical properties (RTL safe). */
 .srch-form{display:flex;gap:.6rem;max-inline-size:38rem;margin-block-end:1.25rem}

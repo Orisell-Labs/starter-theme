@@ -1,4 +1,4 @@
-/* Orisell starter: collection page (sections/collection-products.html; behaviour in section-collection-products.js).
+/* Orisell starter: collection page (sections/collection-products.ori; behaviour in section-collection-products.js).
    Toolbar (sort, in-stock switch, count), active sort chip, product grid options, pager and the empty state.
    The product cards themselves are styled in section-collection-card.css. Tokens only; logical properties (RTL safe). */
 .col:not(.is-js) .js-only{display:none}

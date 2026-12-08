@@ -20,7 +20,7 @@
 {! endschema !}
 {! #
   Product grid block: a grid or carousel of product cards from one collection (or all products) inside any section that accepts blocks.
-  Data: products / collections_by_handle. Cards: snippets/catalog-card.html (styles in section-collection-card.css);
+  Data: products / collections_by_handle. Cards: snippets/catalog-card.ori (styles in section-collection-card.css);
   the carousel arrows come from assets/section-collection-products.js, the swipe is plain CSS scroll-snap.
   Customise: collection handle, count, layout, columns and picture shape are settings; colours come from the theme tokens. !}
 {! if block.settings.handle !}{! set col = collections_by_handle[block.settings.handle] !}{! set list = col.products !}{! else !}{! set list = products !}{! end !}

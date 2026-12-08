@@ -1,7 +1,7 @@
 /* Orisell starter: gallery styles. Used by the legacy "Gallery" section (.gallery, grid / masonry / bento layouts) and by the
    Bento grid block (.bt-*).
 
-   Bento (blocks/bento.html): a CSS grid with fixed row heights; the first cells get the large sizes of the chosen pattern
+   Bento (blocks/bento.ori): a CSS grid with fixed row heights; the first cells get the large sizes of the chosen pattern
    (nth-child rules below) and `grid-auto-flow: dense` fills the holes. Edit the span rules to invent your own pattern, or the
    --bt-row heights to make the whole grid taller. Phones get two columns, the first cell spanning both.
    Masonry uses CSS columns, so images keep their natural shape with no JavaScript. */

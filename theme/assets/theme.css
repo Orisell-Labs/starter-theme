@@ -1,7 +1,7 @@
 /* ORISELL STARTER: THE DESIGN SYSTEM (loaded on every page, ~15 KB).
    ------------------------------------------------------------------------------------------------
-   Everything here is driven by CSS custom properties ("tokens"). layouts/base.html prints them from
-   Theme settings (snippets/tokens.html) BEFORE this file, so this file only USES them, never sets them
+   Everything here is driven by CSS custom properties ("tokens"). layouts/base.ori prints them from
+   Theme settings (snippets/tokens.ori) BEFORE this file, so this file only USES them, never sets them
    (except the derived ones in :root below). Customise the look from Theme settings, not by editing CSS.
 
    TOKENS     --c-bg --c-surface --c-text --c-muted --c-border --c-primary --c-primary-text --c-sale
@@ -119,7 +119,7 @@ small,.small{font-size:.875rem}
 :root[dir=rtl] .link-arrow::after{content:"←"}
 .link-arrow:hover::after{transform:translateX(calc(.25em*var(--dir)))}
 
-/* ---- 5 forms: <div class="field"><label>..</label><input>[<p class="field-hint">]</div>; snippets/field.html builds it ---- */
+/* ---- 5 forms: <div class="field"><label>..</label><input>[<p class="field-hint">]</div>; snippets/field.ori builds it ---- */
 .field{display:grid;gap:.35rem}
 .field label,.label{font-weight:600;font-size:.9rem}
 .field-req{font-weight:400;color:var(--c-muted)}
@@ -169,7 +169,7 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:2.4rem;backgro
 .pay li{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.3rem .6rem;border:1px solid var(--c-border);border-radius:calc(var(--radius)/2);color:var(--c-muted)}
 .ft-bg-dark .pay li{color:inherit}
 
-/* ---- 7 product card (snippets/product-card.html) ---- */
+/* ---- 7 product card (snippets/product-card.ori) ---- */
 .product-card{display:grid;gap:.5rem;align-content:start;position:relative}
 .product-card-link{color:inherit;text-decoration:none;display:grid;gap:.7rem}
 .product-card-media{position:relative;display:block;aspect-ratio:var(--media-ratio);overflow:hidden;border-radius:var(--card-radius);background:var(--c-wash)}

@@ -1,4 +1,4 @@
-/* Orisell starter: product page script (sections/product-detail.html + section-product-detail.css). Written compactly because the whole theme shares an 8 KiB script budget.
+/* Orisell starter: product page script (sections/product-detail.ori + section-product-detail.css). Written compactly because the whole theme shares an 8 KiB script budget.
    Optional: without it the page is a swipe strip + variant dropdown + plain form. Does: thumbnails/arrows, option pickers -> variant (live price, stock, button, image, ?variant=),
    quantity buttons, sticky bar, full screen viewer with click-to-zoom, copy link. Strings come from data-t-* attributes. Variant data sits in the hidden select's <option> data-* (o values, p/c price, pct, a available, q stock, m image, s sku). */
 (()=>{const q=(s,r=document)=>r.querySelector(s),Q=(s,r=document)=>[...r.querySelectorAll(s)],E=(n,c,x)=>{const e=document.createElement(n);e.className=c;e.textContent=x;return e},T=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);

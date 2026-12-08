@@ -1,4 +1,4 @@
-/* Orisell starter: blog styles (sections/blog-posts.html and sections/article.html). Post cards are a picture above the text; the
+/* Orisell starter: blog styles (sections/blog-posts.ori and sections/article.ori). Post cards are a picture above the text; the
    list layout puts the picture beside it from 700px. The picture link is hidden from assistive technology on purpose (the title link
    right below it goes to the same place), so each post is announced once.
    Customising: image shape = .post-r-* (aspect-ratio of .post-media), card spacing = .post gap, article column width = .article-body. */

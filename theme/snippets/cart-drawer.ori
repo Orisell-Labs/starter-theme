@@ -1,4 +1,4 @@
-{! # CART DRAWER CONTENT (rendered inside a native popover by sections/header.html, so it opens and closes with no JavaScript). Arg: id (the popover id, required). It reads the global `cart` object, so the page that uses it declares "cart" in its schema needs (the header does). Lines can be removed with their own small form (POST update_cart remove=<line id>); Checkout posts the same form the cart page uses. The drawer shows the cart as it was when the page loaded. !}
+{! # CART DRAWER CONTENT (rendered inside a native popover by sections/header.ori, so it opens and closes with no JavaScript). Arg: id (the popover id, required). It reads the global `cart` object, so the page that uses it declares "cart" in its schema needs (the header does). Lines can be removed with their own small form (POST update_cart remove=<line id>); Checkout posts the same form the cart page uses. The drawer shows the cart as it was when the page loaded. !}
 <div id="{! id !}" popover class="drawer drawer-end cart-drawer" role="dialog" aria-labelledby="{! id !}-title">
   <div class="drawer-head">
     <h2 class="h3" id="{! id !}-title">{! "cart_drawer.title" | t !}</h2>

@@ -1,4 +1,4 @@
-/* Orisell starter: countdown timer (sections/countdown.html and blocks/countdown.html).
+/* Orisell starter: countdown timer (sections/countdown.ori and blocks/countdown.ori).
    Markup contract: a [data-countdown] element with data-end (an ISO date with a time zone offset, which the template writes with the date filter so the
    moment is the same for every visitor), a [data-countdown-grid] with four [data-unit="d|h|m|s"] numbers and an optional
    [data-countdown-expired] message. Without JavaScript the end date printed next to the grid stays readable. The grid is hidden from

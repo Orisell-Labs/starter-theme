@@ -1,6 +1,6 @@
 /* Orisell starter: logo strip styles. Used by the legacy "Logo list" section (.logos) and the Marquee block (.mq-*).
 
-   Marquee (blocks/marquee.html): the template draws the items twice inside .mq-track; the track slides by exactly one copy
+   Marquee (blocks/marquee.ori): the template draws the items twice inside .mq-track; the track slides by exactly one copy
    (-50%) and starts over, so the loop has no jump. Change the speed in the --mq-t rules, the logo height in --mq-h, the gap
    in --mq-gap. Direction: start/end flip the animation; right-to-left pages use the mirrored keyframes automatically.
    Reduced motion (and the editor) show a static, wrapping row and hide the second copy. */

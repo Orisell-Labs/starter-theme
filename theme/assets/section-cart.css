@@ -1,4 +1,4 @@
-/* Cart page (sections/cart.html). Mobile first: each line is a 3-row grid, two columns from 900px with a sticky summary.
+/* Cart page (sections/cart.ori). Mobile first: each line is a 3-row grid, two columns from 900px with a sticky summary.
    Only theme tokens (--c-*, --radius, --gap, --shadow) and logical properties, so dark mode and RTL follow the theme. */
 .cart-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem}
 .cart-count{color:var(--c-muted)}

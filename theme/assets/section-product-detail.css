@@ -1,4 +1,4 @@
-/* Orisell starter: product page (sections/product-detail.html; behaviour in section-product-detail.js).
+/* Orisell starter: product page (sections/product-detail.ori; behaviour in section-product-detail.js).
    Mobile first: one column, swipeable gallery, sticky buy bar. From 900px the gallery and buy box sit side by side.
    Customise: colours, radius and spacing come from the theme tokens (--c-*, --radius, --btn-radius, --space-scale);
    the picture shape is the "Picture shape" setting (pd-r-square / pd-r-portrait / pd-r-contain).

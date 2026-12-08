@@ -1,4 +1,4 @@
-/* Orisell starter: countdown styles (sections/countdown.html and blocks/countdown.html). Four boxes (days, hours, minutes, seconds)
+/* Orisell starter: countdown styles (sections/countdown.ori and blocks/countdown.ori). Four boxes (days, hours, minutes, seconds)
    with tabular figures so the digits do not jitter every second. Customising: box size = the minmax() in .countdown-grid,
    number size = the clamp() on dd, box look = the border rule. Boxes use currentColor, so they follow light, dark and brand backgrounds. */
 .countdown-date{margin-block-end:1rem;font-weight:600}

@@ -1,4 +1,4 @@
-{! # Address form fields (used by sections/addresses.html for "add" and "edit"). Arguments: addr (an address object, or forms.address.values to refill), pfx (unique id prefix). Field names are the platform's: first_name last_name company phone line1 line2 city region postal_code country is_default. !}
+{! # Address form fields (used by sections/addresses.ori for "add" and "edit"). Arguments: addr (an address object, or forms.address.values to refill), pfx (unique id prefix). Field names are the platform's: first_name last_name company phone line1 line2 city region postal_code country is_default. !}
 <div class="acct-two">
   <div class="field"><label for="{! pfx !}-first">{! "pages.account.first_name" | t !}</label><input id="{! pfx !}-first" name="first_name" type="text" autocomplete="given-name" required value="{! addr.first_name !}"></div>
   <div class="field"><label for="{! pfx !}-last">{! "pages.account.last_name" | t !}</label><input id="{! pfx !}-last" name="last_name" type="text" autocomplete="family-name" value="{! addr.last_name !}"></div>

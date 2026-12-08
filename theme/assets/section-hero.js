@@ -1,4 +1,4 @@
-/* Orisell starter: slideshow and banner-video behaviour (blocks/slideshow.html, blocks/banner.html, sections/hero.html).
+/* Orisell starter: slideshow and banner-video behaviour (blocks/slideshow.ori, blocks/banner.ori, sections/hero.ori).
    The markup works without this file: the slides are a scroll-snap strip (swipe, wheel, keyboard) and a video banner shows
    its poster. This script adds: previous/next buttons, dots, optional autoplay with a pause button, slide labels for screen
    readers, and playing the background video. Texts come from data-l-* attributes the template fills with the `t` filter.

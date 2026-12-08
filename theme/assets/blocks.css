@@ -1,11 +1,11 @@
-/* ORISELL STARTER: LIBRARY BLOCKS (blocks/*.html), loaded only on pages that draw a block.
+/* ORISELL STARTER: LIBRARY BLOCKS (blocks/*.ori), loaded only on pages that draw a block.
    Every block root is a .blk; the prefix of a block is blk-<type>. Alignment (blk-align-*) and size
-   (blk-size-*) modifiers are shared. Everything reads the tokens printed by snippets/tokens.html
+   (blk-size-*) modifiers are shared. Everything reads the tokens printed by snippets/tokens.ori
    (var(--c-*), --radius, --space-scale ...), so colour presets and dark mode apply with no extra CSS.
    Logical properties only, so right-to-left languages (Urdu) mirror correctly. The star glyphs of
    the rating block are styled by .stars in theme.css. Editor wrappers are selected as [data-gc\-block]
    on purpose: the CSS escape matches the same attribute but keeps the literal editor marker text out of
-   this file, which the static theme preview builder refuses to publish. To add a block: create blocks/<type>.html with
+   this file, which the static theme preview builder refuses to publish. To add a block: create blocks/<type>.ori with
    a schema, then add its blk-<type> rules here. */
 .blk{min-inline-size:0}
 .blk+.blk,[data-gc\-block]+[data-gc\-block]>.blk{margin-block-start:calc(1rem*var(--space-scale))}

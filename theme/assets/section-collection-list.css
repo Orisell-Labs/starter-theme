@@ -1,4 +1,4 @@
-/* Orisell starter: collection list (sections/collection-list.html).
+/* Orisell starter: collection list (sections/collection-list.ori).
    Two card styles: "below" (title under the picture) and "overlay" (title over a darkened picture).
    Picture shape: clist-r-landscape | square | portrait. Tokens only; logical properties (RTL safe). */
 .clist{list-style:none;margin:0;padding:0}

@@ -36,7 +36,7 @@
 {! endschema !}
 {! #
   Featured products: a grid or a swipeable carousel of product cards from one collection (handle in the settings).
-  Data: collections_by_handle (the platform loads the catalogue once per page). Cards: snippets/catalog-card.html.
+  Data: collections_by_handle (the platform loads the catalogue once per page). Cards: snippets/catalog-card.ori.
   The carousel is plain CSS scroll-snap; assets/section-collection-products.js only adds the arrow buttons.
   Customise: layout, columns, picture shape and which card details show are settings; colours come from tokens. !}
 {! set col = collections_by_handle[section.settings.collection] !}

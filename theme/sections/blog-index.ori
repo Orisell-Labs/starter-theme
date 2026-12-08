@@ -27,7 +27,7 @@
   "assets": ["section-article.css"]
 }
 {! endschema !}
-{! # Blog listing. blog.articles is one page (12) of the blog; pagination is keyset (only next_url). ?tag=<handle> filters; tag chips are collected from the posts on this page. The newest post is shown large on the first unfiltered page. Cards come from snippets/article-card.html. !}
+{! # Blog listing. blog.articles is one page (12) of the blog; pagination is keyset (only next_url). ?tag=<handle> filters; tag chips are collected from the posts on this page. The newest post is shown large on the first unfiltered page. Cards come from snippets/article-card.ori. !}
 {! assign tag = blog.tag ?? request.query.tag !}
 {! # pagination only exists on the real blog route, so it is read inside conditions (no warning when absent) !}
 {! assign first_page = true !}{! if pagination.cursor or tag !}{! assign first_page = false !}{! end !}

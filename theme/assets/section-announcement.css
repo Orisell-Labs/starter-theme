@@ -1,4 +1,4 @@
-/* SECTION: ANNOUNCEMENT BAR (sections/announcement-bar.html).
+/* SECTION: ANNOUNCEMENT BAR (sections/announcement-bar.ori).
    Rotation without JavaScript: all messages share one grid cell, each runs the same keyframes shifted
    by a negative animation-delay (--i = position, --sp = seconds per message, --T = whole cycle).
    Customise: --sp from the "Seconds per message" setting; colours from the section settings.

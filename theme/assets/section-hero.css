@@ -2,8 +2,8 @@
 
    Three things live here, each with its own class prefix:
    .hero-*  the old typed hero section (kept so existing stores render unchanged)
-   .bn-*    blocks/banner.html  : a full-width band with an image or background video, an overlay and content
-   .ss-*    blocks/slideshow.html: a scroll-snap carousel; any blocks can be slides (banners, quotes, images ...)
+   .bn-*    blocks/banner.ori  : a full-width band with an image or background video, an overlay and content
+   .ss-*    blocks/slideshow.ori: a scroll-snap carousel; any blocks can be slides (banners, quotes, images ...)
 
    Customising: every colour comes from the theme tokens (--c-*), so recolouring the theme recolours the hero.
    Change the heights in the --bn-h rules, the overlay strengths in the --bn-ov rules, the arrow size in .ss-btn.

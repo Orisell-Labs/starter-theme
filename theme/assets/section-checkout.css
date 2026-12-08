@@ -1,4 +1,4 @@
-/* Checkout, order confirmation and guest order status (sections/checkout.html, thank-you.html, order-track.html).
+/* Checkout, order confirmation and guest order status (sections/checkout.ori, thank-you.ori, order-track.ori).
    Mobile first: one column, the summary under the form; two columns from 900px with a sticky summary.
    Only theme tokens (--c-*, --radius, --gap, --shadow) and logical properties, so dark mode and RTL follow the theme.
    The cart summary classes (.cart-row, .cart-code, .cart-chip, .cart-trust) come from section-cart.css, which is

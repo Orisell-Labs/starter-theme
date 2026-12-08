@@ -1,4 +1,4 @@
-/* SECTION: HEADER (sections/header.html). Loaded only when the header is on the page.
+/* SECTION: HEADER (sections/header.ori). Loaded only when the header is on the page.
    Customise: --hd-h is the bar height; colours come from the tokens. Layouts: .hd-classic, .hd-centered,
    .hd-minimal. Sub-menus: .hd-mega-on (full-width panel) or .hd-dd (small dropdown).
    Phone menu, search box and cart are native popovers styled by .drawer in theme.css. */
