@@ -42,6 +42,18 @@ Or in Windows File Explorer, right-click the `theme` folder and compress it to a
 - **Do not upload the "Download ZIP" file from GitHub.** It contains this README next to the theme. Zip the `theme` folder yourself.
 - **Do not use `Compress-Archive` in Windows PowerShell 5.1.** It writes backslashes inside the ZIP, which the platform refuses.
 
+## Or preview with the command line
+
+With [`@orisell/cli`](https://github.com/Orisell-Labs/cli) (needs Node.js 22 or newer) you can skip the ZIP while you work. Run these in your copy of this repository; the tool picks up the `theme` folder.
+
+```bash
+npm install -g @orisell/cli
+orisell login
+orisell theme dev --store your-test-store
+```
+
+It works with sandbox stores only, and only you can see the preview.
+
 ## Editor setup
 
 Any text editor works. Orilet is HTML with `{! ... !}` tags, so tell your editor to treat `.ori` files as HTML. In VS Code, add this to your `settings.json`:
@@ -52,7 +64,7 @@ Any text editor works. Orilet is HTML with `{! ... !}` tags, so tell your editor
 }
 ```
 
-**VS Code extension.** The Orilet extension has been uploaded to the Visual Studio Marketplace ([listing](https://marketplace.visualstudio.com/items?itemName=orisell.orilet), publisher `orisell`, id `orisell.orilet`). Search for `orisell.orilet` in the Extensions view. With the extension you do not need the setting above (remove it, because it takes priority over the extension). If the search does not find it yet, the Marketplace is still checking it and the setting is all you need.
+**VS Code extension.** The Orilet extension is on the Visual Studio Marketplace ([listing](https://marketplace.visualstudio.com/items?itemName=orisell.orilet), publisher `orisell`, id `orisell.orilet`). Search for `orisell.orilet` in the Extensions view. With the extension you do not need the setting above (remove it, because it takes priority over the extension).
 
 ## What is inside
 
